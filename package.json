@@ -48,12 +48,12 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/suarify/kuih-tts-js.git"
+    "url": "git+https://github.com/suarifyos/kuih-tts-js.git"
   },
   "bugs": {
-    "url": "https://github.com/suarify/kuih-tts-js/issues"
+    "url": "https://github.com/suarifyos/kuih-tts-js/issues"
   },
-  "homepage": "https://github.com/suarify/kuih-tts-js#readme",
+  "homepage": "https://github.com/suarifyos/kuih-tts-js#readme",
   "publishConfig": {
     "access": "public"
   },
