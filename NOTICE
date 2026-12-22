@@ -1,0 +1,14 @@
+@suarify/kuih-tts
+Copyright 2026 Suarify (https://suarify.my). Code licensed under Apache-2.0
+(see LICENSE).
+
+Model weights are not included in this npm package. They are downloaded
+at runtime from the private Suarify Hugging Face repositories listed in
+src/voices.js (or supplied by you via modelUrl/modelPath). Do not
+redistribute the weights beyond the terms Suarify publishes for them.
+
+Frontend dictionary data in src/frontend-data/ is derived from the data
+files shipped with Suarify's Python Kuih frontend. Third-party dictionary
+components remain under their respective licenses; see LICENSE.
+
+This is synthetic speech. Please disclose it when used.

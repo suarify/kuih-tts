@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {
+  VOICES, DEFAULT_VOICE, DEFAULT_SIZE, listVoices, resolveVoice, resolveModel,
+  encodeWav, concatFloat32, runtimeInfo, checkOnnxRuntime,
+} from '../src/index.js';
+import { localize, ALL } from '../src/g2p/local_layer.js';
+import { enNormalize } from '../src/g2p/en_norm.js';
+import { normalize as msNorm } from '../src/g2p/ms_norm.js';
+import { romanize } from '../src/g2p/tamil.js';
+import eqData from '../src/eq-data.json' with { type: 'json' };
+import idFixtures from './id-fixtures.json' with { type: 'json' };
+import tamilFixtures from './tamil-fixtures.json' with { type: 'json' };
+
+assert.equal(Object.keys(VOICES).length, 8);
+assert.deepEqual(Object.keys(VOICES.yashini.sizes), ['2m', '9m']);
+assert.deepEqual(Object.keys(VOICES.yeeling.sizes), ['2m']);
+assert.equal(listVoices().length, 8);
+assert.equal(resolveVoice('lenglui').key, 'yeeling');
+assert.equal(resolveVoice('lengchai', '9m').sizeKey, '9m');
+assert.throws(() => resolveVoice('yeeling', '9m'), /9m is not published/);
+assert.equal(resolveModel('yana', { size: '9m' }).file, 'yana_v1_int8.onnx');
+assert.equal(eqData['yana-2m'].hz.length, 20);
+
+// WAV encoder: 44-byte header + 2 bytes/sample
+const wav = new Uint8Array(encodeWav(new Float32Array([0, 0.5, -0.5, 1]), 24000));
+assert.equal(wav.length, 44 + 8);
+assert.equal(String.fromCharCode(...wav.slice(0, 4)), 'RIFF');
+const merged = concatFloat32([Float32Array.of(1, 2), Float32Array.of(3)]);
+assert.deepEqual([...merged], [1, 2, 3]);
+
+// local_layer: EN th/substitutions and nonrhotic
+const [ids, lgs] = localize([101, 102], [1, 1], ALL); // placeholder check only for API shape
+assert.equal(ids.length, lgs.length);
+
+// normalizers
+assert.equal(msNorm('RM12.50'), 'dua belas ringgit lima puluh sen');
+assert.equal(enNormalize('RM12.50'), 'twelve ringgit and fifty sen');
+assert.equal(romanize('என்ன மச்சான்'), 'enna machan');
+assert.equal(idFixtures.length, 14);
+assert.equal(tamilFixtures.length, 3);
+
+const info = runtimeInfo();
+assert.equal(typeof info.backend, 'string');
+const chk = await checkOnnxRuntime();
+assert.equal(typeof chk.ok, 'boolean');
+console.log('smoke OK · 8 voices ·', chk.ok ? 'native ONNX available' : 'browser-only runtime');

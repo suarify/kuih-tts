@@ -1,0 +1,64 @@
+{
+  "name": "@suarify/kuih-tts",
+  "version": "0.1.0",
+  "description": "Malaysian rojak text-to-speech (Singlish/BM/Mandarin/Tamil) in the browser or Node.js with Suarify Kuih TTS 2M and 9M ONNX voices",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./frontend": "./src/frontend.js",
+    "./wav": "./src/wav.js",
+    "./runtime": "./src/runtime.js"
+  },
+  "files": [
+    "src",
+    "examples",
+    "SKILL.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/smoke.mjs && node test/frontend.mjs && node --test test/en.mjs && node test/zh.mjs",
+    "test:smoke": "node test/smoke.mjs",
+    "test:frontend": "node test/frontend.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-node": "^1.21.0",
+    "onnxruntime-web": "^1.20.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "tts",
+    "text-to-speech",
+    "malay",
+    "bahasa-melayu",
+    "singlish",
+    "mandarin",
+    "tamil",
+    "onnx",
+    "wasm",
+    "kuih-tts",
+    "suarify"
+  ],
+  "author": "Suarify",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suarify/kuih-tts-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/suarify/kuih-tts-js/issues"
+  },
+  "homepage": "https://github.com/suarify/kuih-tts-js#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "directories": {
+    "example": "examples",
+    "test": "test"
+  }
+}

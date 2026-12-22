@@ -1,0 +1,1098 @@
+{
+ "source": "misaki.en.G2P(british=False, fallback=None), US gold/silver grown lexicons",
+ "words": [
+  {
+   "input": "hello",
+   "phonemes": "həlˈO",
+   "tokens": [
+    {
+     "text": "hello",
+     "phonemes": "həlˈO"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "world",
+   "phonemes": "wˈɜɹld",
+   "tokens": [
+    {
+     "text": "world",
+     "phonemes": "wˈɜɹld"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "the",
+   "phonemes": "ðə",
+   "tokens": [
+    {
+     "text": "the",
+     "phonemes": "ðə"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "a",
+   "phonemes": "ɐ",
+   "tokens": [
+    {
+     "text": "a",
+     "phonemes": "ɐ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "an",
+   "phonemes": "ɐn",
+   "tokens": [
+    {
+     "text": "an",
+     "phonemes": "ɐn"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "to",
+   "phonemes": "tu",
+   "tokens": [
+    {
+     "text": "to",
+     "phonemes": "tu"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "in",
+   "phonemes": "ˈɪn",
+   "tokens": [
+    {
+     "text": "in",
+     "phonemes": "ˈɪn"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "of",
+   "phonemes": "ʌv",
+   "tokens": [
+    {
+     "text": "of",
+     "phonemes": "ʌv"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "and",
+   "phonemes": "ænd",
+   "tokens": [
+    {
+     "text": "and",
+     "phonemes": "ænd"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "is",
+   "phonemes": "ɪz",
+   "tokens": [
+    {
+     "text": "is",
+     "phonemes": "ɪz"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "are",
+   "phonemes": "ɑɹ",
+   "tokens": [
+    {
+     "text": "are",
+     "phonemes": "ɑɹ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "was",
+   "phonemes": "wʌz",
+   "tokens": [
+    {
+     "text": "was",
+     "phonemes": "wʌz"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "were",
+   "phonemes": "wɜɹ",
+   "tokens": [
+    {
+     "text": "were",
+     "phonemes": "wɜɹ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "be",
+   "phonemes": "bˈi",
+   "tokens": [
+    {
+     "text": "be",
+     "phonemes": "bˈi"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "been",
+   "phonemes": "bˌɪn",
+   "tokens": [
+    {
+     "text": "been",
+     "phonemes": "bˌɪn"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "being",
+   "phonemes": "bˈiɪŋ",
+   "tokens": [
+    {
+     "text": "being",
+     "phonemes": "bˈiɪŋ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "I",
+   "phonemes": "ˌI",
+   "tokens": [
+    {
+     "text": "I",
+     "phonemes": "ˌI"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "you",
+   "phonemes": "ju",
+   "tokens": [
+    {
+     "text": "you",
+     "phonemes": "ju"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "we",
+   "phonemes": "wi",
+   "tokens": [
+    {
+     "text": "we",
+     "phonemes": "wi"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "they",
+   "phonemes": "ðA",
+   "tokens": [
+    {
+     "text": "they",
+     "phonemes": "ðA"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "he",
+   "phonemes": "hi",
+   "tokens": [
+    {
+     "text": "he",
+     "phonemes": "hi"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "she",
+   "phonemes": "ʃi",
+   "tokens": [
+    {
+     "text": "she",
+     "phonemes": "ʃi"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "it",
+   "phonemes": "ɪt",
+   "tokens": [
+    {
+     "text": "it",
+     "phonemes": "ɪt"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "my",
+   "phonemes": "mˈI",
+   "tokens": [
+    {
+     "text": "my",
+     "phonemes": "mˈI"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "your",
+   "phonemes": "jʊɹ",
+   "tokens": [
+    {
+     "text": "your",
+     "phonemes": "jʊɹ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "our",
+   "phonemes": "ˌWəɹ",
+   "tokens": [
+    {
+     "text": "our",
+     "phonemes": "ˌWəɹ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "their",
+   "phonemes": "ðɛɹ",
+   "tokens": [
+    {
+     "text": "their",
+     "phonemes": "ðɛɹ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "this",
+   "phonemes": "ðˈɪs",
+   "tokens": [
+    {
+     "text": "this",
+     "phonemes": "ðˈɪs"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "that",
+   "phonemes": "ðæt",
+   "tokens": [
+    {
+     "text": "that",
+     "phonemes": "ðæt"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "these",
+   "phonemes": "ðˈiz",
+   "tokens": [
+    {
+     "text": "these",
+     "phonemes": "ðˈiz"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "those",
+   "phonemes": "ðˈOz",
+   "tokens": [
+    {
+     "text": "those",
+     "phonemes": "ðˈOz"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "dog",
+   "phonemes": "dˈɔɡ",
+   "tokens": [
+    {
+     "text": "dog",
+     "phonemes": "dˈɔɡ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "dogs",
+   "phonemes": "dˈɔɡz",
+   "tokens": [
+    {
+     "text": "dogs",
+     "phonemes": "dˈɔɡz"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "cat",
+   "phonemes": "kˈæt",
+   "tokens": [
+    {
+     "text": "cat",
+     "phonemes": "kˈæt"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "cats",
+   "phonemes": "kˈæts",
+   "tokens": [
+    {
+     "text": "cats",
+     "phonemes": "kˈæts"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "walked",
+   "phonemes": "wˈɔkt",
+   "tokens": [
+    {
+     "text": "walked",
+     "phonemes": "wˈɔkt"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "walking",
+   "phonemes": "wˈɔkɪŋ",
+   "tokens": [
+    {
+     "text": "walking",
+     "phonemes": "wˈɔkɪŋ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "runs",
+   "phonemes": "ɹˈʌnz",
+   "tokens": [
+    {
+     "text": "runs",
+     "phonemes": "ɹˈʌnz"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "running",
+   "phonemes": "ɹˈʌnɪŋ",
+   "tokens": [
+    {
+     "text": "running",
+     "phonemes": "ɹˈʌnɪŋ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "played",
+   "phonemes": "plˈAd",
+   "tokens": [
+    {
+     "text": "played",
+     "phonemes": "plˈAd"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "playing",
+   "phonemes": "plˈAɪŋ",
+   "tokens": [
+    {
+     "text": "playing",
+     "phonemes": "plˈAɪŋ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "play",
+   "phonemes": "plˈA",
+   "tokens": [
+    {
+     "text": "play",
+     "phonemes": "plˈA"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "hope",
+   "phonemes": "hˈOp",
+   "tokens": [
+    {
+     "text": "hope",
+     "phonemes": "hˈOp"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "hoping",
+   "phonemes": "hˈOpɪŋ",
+   "tokens": [
+    {
+     "text": "hoping",
+     "phonemes": "hˈOpɪŋ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "hoped",
+   "phonemes": "hˈOpt",
+   "tokens": [
+    {
+     "text": "hoped",
+     "phonemes": "hˈOpt"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "make",
+   "phonemes": "mˌAk",
+   "tokens": [
+    {
+     "text": "make",
+     "phonemes": "mˌAk"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "making",
+   "phonemes": "mˈAkɪŋ",
+   "tokens": [
+    {
+     "text": "making",
+     "phonemes": "mˈAkɪŋ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "made",
+   "phonemes": "mˌAd",
+   "tokens": [
+    {
+     "text": "made",
+     "phonemes": "mˌAd"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "take",
+   "phonemes": "tˈAk",
+   "tokens": [
+    {
+     "text": "take",
+     "phonemes": "tˈAk"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "taken",
+   "phonemes": "tˈAkən",
+   "tokens": [
+    {
+     "text": "taken",
+     "phonemes": "tˈAkən"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "give",
+   "phonemes": "ɡˈɪv",
+   "tokens": [
+    {
+     "text": "give",
+     "phonemes": "ɡˈɪv"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "given",
+   "phonemes": "ɡˈɪvən",
+   "tokens": [
+    {
+     "text": "given",
+     "phonemes": "ɡˈɪvən"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "computer",
+   "phonemes": "kəmpjˈuTəɹ",
+   "tokens": [
+    {
+     "text": "computer",
+     "phonemes": "kəmpjˈuTəɹ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "phone",
+   "phonemes": "fˈOn",
+   "tokens": [
+    {
+     "text": "phone",
+     "phonemes": "fˈOn"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "water",
+   "phonemes": "wˈɔTəɹ",
+   "tokens": [
+    {
+     "text": "water",
+     "phonemes": "wˈɔTəɹ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "coffee",
+   "phonemes": "kˈɔfi",
+   "tokens": [
+    {
+     "text": "coffee",
+     "phonemes": "kˈɔfi"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "money",
+   "phonemes": "mˈʌni",
+   "tokens": [
+    {
+     "text": "money",
+     "phonemes": "mˈʌni"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "time",
+   "phonemes": "tˈIm",
+   "tokens": [
+    {
+     "text": "time",
+     "phonemes": "tˈIm"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "people",
+   "phonemes": "pˈipᵊl",
+   "tokens": [
+    {
+     "text": "people",
+     "phonemes": "pˈipᵊl"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "please",
+   "phonemes": "plˈiz",
+   "tokens": [
+    {
+     "text": "please",
+     "phonemes": "plˈiz"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "thank",
+   "phonemes": "θˈæŋk",
+   "tokens": [
+    {
+     "text": "thank",
+     "phonemes": "θˈæŋk"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "sorry",
+   "phonemes": "sˈɔɹi",
+   "tokens": [
+    {
+     "text": "sorry",
+     "phonemes": "sˈɔɹi"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "yes",
+   "phonemes": "jˈɛs",
+   "tokens": [
+    {
+     "text": "yes",
+     "phonemes": "jˈɛs"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "no",
+   "phonemes": "nˈO",
+   "tokens": [
+    {
+     "text": "no",
+     "phonemes": "nˈO"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "good",
+   "phonemes": "ɡˈʊd",
+   "tokens": [
+    {
+     "text": "good",
+     "phonemes": "ɡˈʊd"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "morning",
+   "phonemes": "mˈɔɹnɪŋ",
+   "tokens": [
+    {
+     "text": "morning",
+     "phonemes": "mˈɔɹnɪŋ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "friend",
+   "phonemes": "fɹˈɛnd",
+   "tokens": [
+    {
+     "text": "friend",
+     "phonemes": "fɹˈɛnd"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "name",
+   "phonemes": "nˈAm",
+   "tokens": [
+    {
+     "text": "name",
+     "phonemes": "nˈAm"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "what",
+   "phonemes": "wˌʌt",
+   "tokens": [
+    {
+     "text": "what",
+     "phonemes": "wˌʌt"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "where",
+   "phonemes": "wˌɛɹ",
+   "tokens": [
+    {
+     "text": "where",
+     "phonemes": "wˌɛɹ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "when",
+   "phonemes": "wˌɛn",
+   "tokens": [
+    {
+     "text": "when",
+     "phonemes": "wˌɛn"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "why",
+   "phonemes": "wˌI",
+   "tokens": [
+    {
+     "text": "why",
+     "phonemes": "wˌI"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "how",
+   "phonemes": "hˌW",
+   "tokens": [
+    {
+     "text": "how",
+     "phonemes": "hˌW"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "nation",
+   "phonemes": "nˈAʃən",
+   "tokens": [
+    {
+     "text": "nation",
+     "phonemes": "nˈAʃən"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "question",
+   "phonemes": "kwˈɛsʧᵊn",
+   "tokens": [
+    {
+     "text": "question",
+     "phonemes": "kwˈɛsʧᵊn"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "music",
+   "phonemes": "mjˈuzɪk",
+   "tokens": [
+    {
+     "text": "music",
+     "phonemes": "mjˈuzɪk"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "family",
+   "phonemes": "fˈæmᵊli",
+   "tokens": [
+    {
+     "text": "family",
+     "phonemes": "fˈæmᵊli"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "tomorrow",
+   "phonemes": "təmˈɑɹO",
+   "tokens": [
+    {
+     "text": "tomorrow",
+     "phonemes": "təmˈɑɹO"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "today",
+   "phonemes": "tədˈA",
+   "tokens": [
+    {
+     "text": "today",
+     "phonemes": "tədˈA"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "yesterday",
+   "phonemes": "jˈɛstəɹdˌA",
+   "tokens": [
+    {
+     "text": "yesterday",
+     "phonemes": "jˈɛstəɹdˌA"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "beautiful",
+   "phonemes": "bjˈuTəfəl",
+   "tokens": [
+    {
+     "text": "beautiful",
+     "phonemes": "bjˈuTəfəl"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "important",
+   "phonemes": "ɪmpˈɔɹtᵊnt",
+   "tokens": [
+    {
+     "text": "important",
+     "phonemes": "ɪmpˈɔɹtᵊnt"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "different",
+   "phonemes": "dˈɪfəɹənt",
+   "tokens": [
+    {
+     "text": "different",
+     "phonemes": "dˈɪfəɹənt"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "exercise",
+   "phonemes": "ˈɛksəɹsˌIz",
+   "tokens": [
+    {
+     "text": "exercise",
+     "phonemes": "ˈɛksəɹsˌIz"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "information",
+   "phonemes": "ˌɪnfəɹmˈAʃən",
+   "tokens": [
+    {
+     "text": "information",
+     "phonemes": "ˌɪnfəɹmˈAʃən"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "sushi",
+   "phonemes": "sˈuʃi",
+   "tokens": [
+    {
+     "text": "sushi",
+     "phonemes": "sˈuʃi"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "pizza",
+   "phonemes": "pˈitsə",
+   "tokens": [
+    {
+     "text": "pizza",
+     "phonemes": "pˈitsə"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "burger",
+   "phonemes": "bˈɜɹɡəɹ",
+   "tokens": [
+    {
+     "text": "burger",
+     "phonemes": "bˈɜɹɡəɹ"
+    }
+   ],
+   "known": true
+  },
+  {
+   "input": "biryani",
+   "phonemes": "bˌɪɹiˈɑni",
+   "tokens": [
+    {
+     "text": "biryani",
+     "phonemes": "bˌɪɹiˈɑni"
+    }
+   ],
+   "known": true
+  }
+ ],
+ "overrides": [
+  {
+   "input": "[shopee](/ʃˈɑpi/)",
+   "phonemes": "ʃˈɑpi",
+   "tokens": [
+    {
+     "text": "shopee",
+     "phonemes": "ʃˈɑpi"
+    }
+   ],
+   "known": null
+  },
+  {
+   "input": "[foo](/fˈu/)",
+   "phonemes": "fˈu",
+   "tokens": [
+    {
+     "text": "foo",
+     "phonemes": "fˈu"
+    }
+   ],
+   "known": null
+  },
+  {
+   "input": "[I](/aI/)",
+   "phonemes": "aI",
+   "tokens": [
+    {
+     "text": "I",
+     "phonemes": "aI"
+    }
+   ],
+   "known": null
+  },
+  {
+   "input": "hello [shopee](/ʃˈɑpi/) world",
+   "phonemes": "həlˈO ʃˈɑpi wˈɜɹld",
+   "tokens": [
+    {
+     "text": "hello",
+     "phonemes": "həlˈO"
+    },
+    {
+     "text": "shopee",
+     "phonemes": "ʃˈɑpi"
+    },
+    {
+     "text": "world",
+     "phonemes": "wˈɜɹld"
+    }
+   ],
+   "known": null
+  },
+  {
+   "input": "[I](/aI/) love [you](/ju/)",
+   "phonemes": "aI lˈʌv ju",
+   "tokens": [
+    {
+     "text": "I",
+     "phonemes": "aI"
+    },
+    {
+     "text": "love",
+     "phonemes": "lˈʌv"
+    },
+    {
+     "text": "you",
+     "phonemes": "ju"
+    }
+   ],
+   "known": null
+  },
+  {
+   "input": "[blorptastic](/blˈɔɹptˌæstɪk/)",
+   "phonemes": "blˈɔɹptˌæstɪk",
+   "tokens": [
+    {
+     "text": "blorptastic",
+     "phonemes": "blˈɔɹptˌæstɪk"
+    }
+   ],
+   "known": null
+  }
+ ],
+ "known_checks": {
+  "hello": true,
+  "running": true,
+  "walked": true,
+  "dogs": true,
+  "boxes": true,
+  "cities": false,
+  "happily": true,
+  "teacher": true,
+  "baked": true,
+  "stopped": true,
+  "making": true,
+  "hoped": true,
+  "cat's": true,
+  "programming": true,
+  "quickly": true,
+  "zzzplorp": false,
+  "blorptastic": false,
+  "kuihify": false,
+  "shopee": false,
+  "lazada": false,
+  "facebook": true
+ },
+ "oov": [
+  "blorptastic",
+  "kuihify",
+  "zzzplorp",
+  "florpify",
+  "quuxosphere"
+ ]
+}

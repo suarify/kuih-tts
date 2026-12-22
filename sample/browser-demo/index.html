@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuih TTS WASM — local in-browser streaming demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16303d;--teal:#1d7a74;--paper:#fafcfd}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Patrick Hand',cursive,sans-serif;color:var(--ink);background:radial-gradient(ellipse 65% 50% at 10% 10%,rgba(209,236,232,.72),transparent 60%),radial-gradient(ellipse 55% 45% at 88% 12%,rgba(212,226,240,.75),transparent 60%),linear-gradient(160deg,#f7fbfc,#f2f7f9 50%,#f8fbfc);background-attachment:fixed;min-height:100vh}
+.font-heading{font-family:'Architects Daughter',cursive,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 40px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:3px 4px 0 rgba(22,48,61,.18);padding:20px}
+.pill{border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font-family:inherit;cursor:pointer;background:#fff}
+.pill:hover{background:#dff2ef}
+.btn{background:var(--teal);color:#fff;border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:3px 3px 0 var(--ink);font-family:inherit;font-weight:700;padding:8px 22px;font-size:1.1rem;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:wait}
+textarea,select,input{border:2px solid var(--ink);border-radius:12px;background:#fff;font-family:inherit;font-size:1rem;padding:8px 10px}
+textarea{width:100%;font-size:1.15rem}
+#wave{width:100%;height:56px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:#496676}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px">
+    <h1 class="font-heading" style="font-size:2rem;margin:0">Kuih TTS <span style="color:var(--teal)">WASM</span></h1>
+    <span class="muted">In-browser · no Python server</span>
+  </header>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:14px">
+      <label>Voice <select id="voice"></select></label>
+      <label>Size <select id="size"><option value="2m">2M compact</option><option value="9m">9M full</option></select></label>
+      <label>EQ <select id="eq"><option value="match">match</option><option value="bright">bright</option><option value="off">off</option></select></label>
+      <span id="modelMeta" class="muted"></span>
+    </div>
+    <div class="row" style="margin-bottom:14px">
+      <label>Model URL <input id="modelUrl" type="url" style="width:340px" placeholder="https://.../kuih-tts-2m-yana-0.1.onnx"></label>
+      <label>HF token (optional) <input id="hfToken" type="password" style="width:180px" placeholder="hf_..."></label>
+    </div>
+    <p class="muted" style="margin:0 0 14px">The Kuih repos are private. Paste a direct model URL (or an HF token to fetch from the listed repo) before generating. The ONNX file is cached in memory after the first load.</p>
+
+    <label for="text" class="font-heading" style="font-size:1.15rem;font-weight:700">What should Kuih say?</label>
+    <textarea id="text" rows="3">我帮你check一下，kalau boleh, I call you back later lah.</textarea>
+    <div class="row" style="margin:12px 0">
+      <span class="muted">Try</span>
+      <button class="pill" data-preset="singlish">Singlish</button>
+      <button class="pill" data-preset="bm">BM</button>
+      <button class="pill" data-preset="mandarin">Mandarin</button>
+      <button class="pill" data-preset="rojak">Rojak</button>
+      <button class="pill" data-preset="tamil">Tamil</button>
+    </div>
+    <div class="row" style="margin-bottom:14px">
+      <label>Speed <input id="speed" type="range" min="0.5" max="1.5" step="0.05" value="1"></label>
+      <label>Pitch <input id="pitch" type="range" min="-4" max="4" step="0.5" value="0"></label>
+      <label>Range <input id="range" type="range" min="0.5" max="1.5" step="0.05" value="1"></label>
+    </div>
+    <div class="row">
+      <button id="go" class="btn">Generate &amp; stream</button>
+      <button id="stop" class="pill">Stop</button>
+      <span id="status" class="muted">Ready.</span>
+    </div>
+    <div style="height:2px;margin:16px 0;opacity:.2;background-image:repeating-linear-gradient(to right,#16303d 0,#16303d 8px,transparent 8px,transparent 14px)"></div>
+    <canvas id="wave"></canvas>
+    <div class="row" style="margin-top:10px">
+      <span id="time" class="muted">0:00 / 0:00</span>
+      <button id="download" class="pill" disabled>Download WAV ↓</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { VOICES, DEFAULT_VOICE, loadTTS, encodeWav, concatFloat32 } from '../../src/index.js';
+
+const $ = (s) => document.querySelector(s);
+const PRESETS = {
+  singlish: 'Already close meh? Can wait lah.',
+  bm: 'Kalau hujan nanti, saya ambil awak dekat stesen.',
+  mandarin: '明天早上十点，我们在楼下见，可以吗？',
+  rojak: '我帮你check一下，kalau boleh, I call you back later lah.',
+  tamil: 'வணக்கம், நீங்க எப்படி இருக்கீங்க?',
+};
+const voiceSel = $('#voice');
+for (const [key, info] of Object.entries(VOICES)) {
+  const o = document.createElement('option'); o.value = key; o.textContent = info.name; voiceSel.appendChild(o);
+}
+voiceSel.value = DEFAULT_VOICE;
+function sync() {
+  const info = VOICES[voiceSel.value], size = $('#size').value;
+  const has9 = !!info.sizes['9m'];
+  $('#size option[value="9m"]').disabled = !has9;
+  if (!has9) $('#size').value = '2m';
+  const cfg = info.sizes[$('#size').value];
+  $('#modelMeta').textContent = `${cfg.bytes.toLocaleString()} bytes · ${cfg.repo}/${cfg.file}`;
+  $('#pitch').value = String(cfg.pitch);
+  $('#eq').disabled = !cfg.eq;
+}
+voiceSel.onchange = sync; $('#size').onchange = sync; sync();
+
+let ctx = null, sources = [], playing = false, chunks = [], wavBlob = null, stopped = false;
+function stopAudio() {
+  stopped = true;
+  for (const s of sources) { try { s.stop(); } catch {} }
+  sources = []; playing = false;
+}
+$('#stop').onclick = stopAudio;
+function drawWave(level = 0) {
+  const c = $('#wave'), box = c.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  c.width = Math.round(box.width * dpr); c.height = Math.round(box.height * dpr);
+  const x = c.getContext('2d'), W = c.width, H = c.height;
+  x.clearRect(0, 0, W, H);
+  x.lineWidth = (playing ? 4.5 : 2) * dpr; x.lineCap = 'round';
+  const bars = Math.max(24, Math.floor(W / (9 * dpr)));
+  for (let i = 0; i < bars; i++) {
+    const peak = chunks.length ? 0.1 + 0.5 * Math.abs(Math.sin(i * 1.7 + level) * Math.sin(i * 0.43)) : 0.12;
+    const h = Math.min(H - 8 * dpr, peak * (H - 10 * dpr));
+    const cx = (i + 0.5) * (W / bars), cy = H / 2;
+    x.strokeStyle = playing ? '#1d7a74' : 'rgba(22,48,61,.55)';
+    x.beginPath(); x.moveTo(cx, cy - h / 2); x.lineTo(cx, cy + h / 2); x.stroke();
+  }
+}
+function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+async function playChunk(pcm, sampleRate) {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate });
+  if (ctx.state === 'suspended') await ctx.resume();
+  // ORT gives float32 [-1,1]; AudioBuffer supports float32 directly.
+  const buf = ctx.createBuffer(1, pcm.length, sampleRate);
+  buf.copyToChannel(pcm, 0);
+  const src = ctx.createBufferSource();
+  src.buffer = buf; src.connect(ctx.destination);
+  sources.push(src);
+  const start = ctx.currentTime;
+  await new Promise((resolve) => {
+    src.onended = resolve;
+    src.start(start);
+  });
+  sources = sources.filter((s) => s !== src);
+  $('#time').textContent = fmt(start + buf.duration) + ' / streaming';
+}
+
+document.querySelectorAll('[data-preset]').forEach((b) => b.onclick = () => { $('#text').value = PRESETS[b.dataset.preset]; });
+
+$('#go').onclick = async () => {
+  stopAudio();
+  stopped = false; chunks = []; wavBlob = null; $('#download').disabled = true;
+  const btn = $('#go'); btn.disabled = true;
+  const line = $('#text').value.trim();
+  if (!line) { $('#status').textContent = 'Enter some text.'; btn.disabled = false; return; }
+  const voice = voiceSel.value, size = $('#size').value;
+  const info = VOICES[voice], cfg = info.sizes[size];
+  const url = $('#modelUrl').value.trim() || undefined;
+  const hfToken = $('#hfToken').value.trim() || undefined;
+  const t0 = performance.now();
+  try {
+    $('#status').textContent = `Loading ${voice} ${size.toUpperCase()} in WASM…`;
+    await new Promise((r) => requestAnimationFrame(r));
+    const tts = await loadTTS({ voice, size, modelUrl: url, hfToken });
+    const loadMs = Math.round(performance.now() - t0);
+    $('#status').textContent = `Model loaded in ${loadMs} ms · streaming…`;
+    let firstMs = null, total = 0;
+    for await (const pcm of tts.stream(line, {
+      speed: Number($('#speed').value), pitch: Number($('#pitch').value),
+      range: Number($('#range').value), eq: $('#eq').value,
+    })) {
+      if (stopped) break;
+      if (firstMs === null) firstMs = Math.round(performance.now() - t0);
+      chunks.push(pcm); total += pcm.length;
+      playing = true; drawWave(total / 24000);
+      await playChunk(pcm, 24000);
+    }
+    playing = false;
+    if (chunks.length) {
+      const wav = encodeWav(concatFloat32(chunks), 24000);
+      wavBlob = new Blob([wav], { type: 'audio/wav' });
+      $('#download').disabled = false;
+      $('#time').textContent = `0:00 / ${fmt(total / 24000)}`;
+      $('#status').textContent = `Done · first audio ${firstMs} ms · ${cfg.rtf} RTF (${cfg.speedX}× realtime)`;
+    } else $('#status').textContent = 'Stopped.';
+    drawWave();
+  } catch (e) {
+    $('#status').textContent = 'Error: ' + (e?.message || e);
+    console.error(e);
+  } finally { btn.disabled = false; }
+};
+
+$('#download').onclick = () => {
+  if (!wavBlob) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(wavBlob);
+  a.download = `kuih-tts-${$('#size').value}-${voiceSel.value}.wav`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+drawWave();
+</script>
+</body>
+</html>
