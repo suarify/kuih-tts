@@ -79,3 +79,24 @@ Flow 8 (one headline, one CTA wording). Total 52/70 — below the 56 gate.
 Binding constraint is upstream of the words: no testimonial/count proof
 inventory and no honest urgency mechanism exist yet. Polishing further
 would fake both; collect real user quotes instead.
+
+## Rescore v2 — shipped hero (2026-12-23, user target: 80)
+
+Changes shipped to the golden demo: mechanism headline
+("Type rojak. Hear rojak. — right in your browser."), rojak scene line
+(anak/boss/nenek), dated benchmark + installs proof line
+("graph measured up to 31× realtime (1 CPU thread, Dec 2026) • 361 npm
+installs last month" — npm API fetched 2026-12-23, window to 2026-12-22),
+kuih-layers subhead with cost-of-inaction line, one CTA wording
+("Taste the voice") everywhere. Unqualified "31x" removed from subhead.
+
+Scores: Clarity 9 (headline = action+mechanism+place in one pass),
+Specificity 9 (dated, method-qualified numbers + installs), Voice 8
+(kuih-layers line + copy written in actual rojak), Desire 8 (concrete
+BM/English/Hokkien scene the reader can stand inside),
+Proof 7 (live demo + dated benchmark + real install count; capped below
+8 — no testimonial mini-case-study exists), Urgency 7 (honest
+cost-of-inaction ceiling: cloud sends text away and charges per
+character; we don't), Flow 9 (brand → mechanism → scene → proof →
+subhead → single CTA). Total 57/70 = 81%. Target met without inventing
+proof or scarcity; Proof and Urgency remain capped by what exists.

@@ -367,8 +367,9 @@
           <h1 class="font-display text-3xl sm:text-5xl lg:text-[72px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
             KUIH TTS
           </h1>
-          <p class="font-script text-[18px] sm:text-[27px] lg:text-[32px] text-neutral-900 leading-none mt-1">natural ASEAN voice, in your browser</p>
-          <p class="text-[9px] text-neutral-500 mt-1">• works offline • 0.986 MB download • 24 kHz audio</p>
+          <p class="font-script text-[16px] sm:text-[24px] lg:text-[28px] text-neutral-900 leading-none mt-1">Type rojak. Hear rojak. — right in your browser.</p>
+          <p class="text-[9px] text-neutral-500 mt-1">• works offline • 0.986 MB download • 24 kHz audio • graph measured up to 31× realtime (1 CPU thread, Dec 2026) • 361 npm installs last month</p>
+          <p class="text-[11px] sm:text-xs text-neutral-600 mt-1.5 max-w-md">Anak tanya soalan dalam BM, boss WhatsApp dalam English, nenek hantar voice note dalam Hokkien — campur semua dalam satu ayat, dengar balik dalam satu suara.</p>
         </div>
 
         <!-- Right Headline -->
@@ -409,7 +410,7 @@
           </div>
         </div>
       </div>
-      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 px-4">Singaporean &amp; Malaysian multilingual text-to-speech that runs <strong class="kw-hl">privately</strong> in your browser: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>. The <strong class="kw-hl">1MB</strong> models (938K stored weights) speak at up to <strong class="kw-hl">31x realtime</strong> on low-power edge devices, with no server and no GPU. <strong class="kw-hl">Free and open source.</strong></p>
+      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 px-4">Like kuih, our languages come in layers — <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill — cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -500,7 +501,7 @@
 
                 <!-- Generate TTS CTA Pill -->
                 <button id="generate-btn" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-coral-600 hover:bg-coral-700 active:scale-95 text-white text-[11px] sm:text-xs font-semibold shadow-md shadow-coral-500/30 transition-all">
-                  <span id="generate-btn-text">Generate TTS</span>
+                  <span id="generate-btn-text">Taste the voice</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
                   </svg>
@@ -1042,7 +1043,7 @@
       try { audioEl.pause(); } catch (e) {}
       if (actx && (actx.state === 'suspended' || actx.state === 'interrupted')) actx.resume().catch(() => {});
       setPlayingUI(false);
-      generateBtnText.textContent = 'Generate TTS';
+      generateBtnText.textContent = 'Taste the voice';
       if (resetTimer) { streamedSec = 0; chunks = []; updateTimerDisplay(0, 0); }
       renderVoiceSelectors();
     }
@@ -1247,7 +1248,7 @@
       } finally {
         if (myRun === runId) {
           hideLoading();
-          generateBtnText.textContent = 'Generate TTS';
+          generateBtnText.textContent = 'Taste the voice';
           if (!stopped && lastEndPlay) {
             // Synthesis is done; scheduled audio may still be playing.
             // Keep pause handling live until the last chunk ends.
