@@ -133,6 +133,10 @@
     #model-badge-btn{animation:badgeBlink 2.2s ease-in-out infinite}
     @keyframes badgeBlink{0%,100%{box-shadow:0 0 0 0 rgba(245,105,93,.45)}50%{box-shadow:0 0 0 9px rgba(245,105,93,0)}}
     #searchModal .hand-card{border-color:rgba(22,48,61,.35) !important;background-image:repeating-linear-gradient(180deg,rgba(249,213,207,.35) 0 22px,rgba(255,243,238,.35) 22px 44px,rgba(191,227,192,.28) 44px 66px,rgba(255,243,238,.35) 66px 88px)}
+    #infoModal .hand-card{border-color:rgba(38,92,54,.45) !important;background-image:repeating-linear-gradient(180deg,rgba(211,238,211,.6) 0 20px,rgba(255,255,255,.8) 20px 40px,rgba(175,224,178,.5) 40px 60px,rgba(255,255,255,.8) 60px 80px)}
+    .info-bar-row{display:flex;align-items:center;gap:.5rem;font-size:11px;color:#16303d}
+    .info-bar{height:12px;border-radius:6px;border:1.5px solid #16303d;flex:none}
+    .kw-chip{display:inline-block;padding:.1rem .5rem;border-radius:999px;border:1.5px solid #265c36;background:rgba(255,255,255,.85);color:#265c36;font-size:10px;font-weight:700}
     #searchModal.open .hand-card{animation:searchPop .35s cubic-bezier(.22,1,.36,1)}
     @keyframes searchPop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
     .hand-check{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;border:2px solid #16303d;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:#fff;cursor:pointer;position:relative;margin:0}
@@ -351,6 +355,11 @@
           </span>
           <span style="opacity:.01">1MB · 938K MODEL</span>
         </button>
+        <button id="info-btn" class="inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors" aria-label="About Kuih TTS">
+          <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
         <button id="search-btn" class="inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors" aria-label="Search">
           <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
@@ -368,8 +377,7 @@
             KUIH TTS
           </h1>
           <p class="font-script text-[16px] sm:text-[24px] lg:text-[28px] text-neutral-900 leading-none mt-1">Type rojak. Hear rojak. — right in your browser.</p>
-          <p class="text-[9px] text-neutral-500 mt-1">• works offline • 0.986 MB download • 24 kHz audio • graph measured up to 31× realtime (1 CPU thread, Dec 2026) • 361 npm installs last month</p>
-          <p class="text-[11px] sm:text-xs text-neutral-600 mt-1.5 max-w-md">Anak tanya soalan dalam BM, boss WhatsApp dalam English, nenek hantar voice note dalam Hokkien — campur semua dalam satu ayat, dengar balik dalam satu suara.</p>
+          <p class="text-[9px] text-neutral-500 mt-1">• works offline • 0.986 MB download • 24 kHz audio</p>
         </div>
 
         <!-- Right Headline -->
@@ -678,6 +686,41 @@
   </div>
 
   <!-- Voice settings modal -->
+  <!-- Info modal: keywords, size/speed visualisation, live generation timings -->
+  <div id="infoModal" class="hidden fixed inset-0 z-[93] items-center justify-center p-4 bg-[rgba(22,48,61,0.28)]" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="hand-card bg-white relative w-full max-w-[560px] p-5 sm:p-6 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="infoTitle" class="text-xl font-bold text-neutral-900">Why Kuih is different</h3>
+        <button type="button" id="infoClose" aria-label="Close" style="font-size:1.4rem;line-height:1;background:none;border:none;cursor:pointer;color:#265c36">×</button>
+      </div>
+      <p class="font-script text-xl sm:text-2xl leading-tight mt-1" style="color:#265c36">World-first: Malaysian multilingual under 1MB.</p>
+      <p class="text-[13px] text-neutral-700 mt-2">One tiny voice that <strong>switches language mid-sentence</strong> — the way Singaporeans and Malaysians actually talk. Type BM, Mandarin and English in a single sentence; hear it back in a single voice, generated privately in your browser.</p>
+      <div class="flex flex-wrap gap-1.5 mt-3">
+        <span class="kw-chip">language switching</span><span class="kw-chip">code-switching</span><span class="kw-chip">English</span><span class="kw-chip">Bahasa Malaysia</span><span class="kw-chip">Mandarin</span><span class="kw-chip">Tamil</span><span class="kw-chip">Manglish</span><span class="kw-chip">Singlish</span><span class="kw-chip">Hokkien</span><span class="kw-chip">0.986MB</span><span class="kw-chip">works offline</span><span class="kw-chip">private</span><span class="kw-chip">24 kHz</span><span class="kw-chip">no per-character bill</span>
+      </div>
+
+      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Model file size (smaller is better)</p>
+      <div class="flex flex-col gap-1.5">
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:1%;min-width:4px;background:#6fbf73"></span></span><b>0.986 MB</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee-8M int8</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:2.7%;min-width:8px;background:#f6c445"></span></span><b>8.46 MB</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M weights</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>312 MB</b></div>
+      </div>
+
+      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Seconds to generate ~7s of speech, 1 CPU thread, graph only (lower is better)</p>
+      <div class="flex flex-col gap-1.5">
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:47%;background:#6fbf73"></span></span><b>0.24s</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee Malay merged</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#f6c445"></span></span><b>0.50s</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro voice (Elena)*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:45%;background:#ef8a7a"></span></span><b>0.23s</b></div>
+      </div>
+      <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness.</p>
+
+      <p class="text-[11px] font-bold mt-4 mb-1" style="color:#265c36">Time taken for each generation (this tab)</p>
+      <div id="genLog"><p class="text-[11px] text-neutral-500">No generations yet in this tab — press a language pill or Taste the voice, then timings appear here.</p></div>
+
+      <p class="text-[9px] text-neutral-500 mt-3">361 npm installs in the month to 22 Dec 2026 • Apache-2.0 code, models public on Hugging Face • Inspired by kuih: languages in layers, sometimes in a single sentence.</p>
+    </div>
+  </div>
+
   <div id="settingsModal" class="hidden fixed inset-0 z-[92] items-center justify-center p-4 bg-[rgba(22,48,61,0.45)]" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="hand-card bg-white relative w-full max-w-[440px] p-5 sm:p-7">
       <div class="flex items-start justify-between gap-3">
@@ -1168,6 +1211,22 @@
     for (const el of [settingsSpeed, settingsPitch, settingsRange]) el?.addEventListener('input', syncSettingsLabels);
     syncSettingsLabels();
 
+    const genLog = [];
+    function renderGenLog() {
+      const el = document.getElementById('genLog');
+      if (!el) return;
+      el.innerHTML = genLog.length
+        ? genLog.slice(-8).reverse().map((g) => `<div class="info-bar-row" style="justify-content:space-between;gap:.75rem;border-bottom:1px dashed rgba(38,92,54,.3);padding:.2rem 0"><span class="shrink-0">${g.time} · ${g.voice} ${g.size}</span><span class="text-right"><b>${g.audioSec}s audio</b> · first sound ${g.firstSec}s · generated in ${g.synthSec}s (${g.factor}× realtime)</span></div>`).join('')
+        : '<p class="text-[11px] text-neutral-500">No generations yet in this tab — press a language pill or Taste the voice, then timings appear here.</p>';
+    }
+    const infoModal = document.getElementById('infoModal');
+    function openInfo() { renderGenLog(); infoModal.classList.remove('hidden'); infoModal.classList.add('flex'); }
+    function closeInfo() { infoModal.classList.add('hidden'); infoModal.classList.remove('flex'); }
+    document.getElementById('info-btn')?.addEventListener('click', openInfo);
+    document.getElementById('infoClose')?.addEventListener('click', closeInfo);
+    infoModal?.addEventListener('click', (e) => { if (e.target === infoModal) closeInfo(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInfo(); });
+
     let loadTimer = null, loadIdx = 0;
     function showLoading() {
       const m = document.getElementById('loadModal'), slot = document.getElementById('loadKuih');
@@ -1186,6 +1245,8 @@
 
     async function startSpeech() {
       const text = ttsInput.value.trim();
+      const genT0 = performance.now();
+      let firstAt = null, synthDoneAt = null;
       if (!text) { showToast('Please enter some text first!'); return; }
       stopPlayback(true);
       ensureCtx(); // create/resume the AudioContext now, inside the click gesture (before any await)
@@ -1222,7 +1283,7 @@
             await new Promise((r) => setTimeout(r, 100));
           }
           if (stopped || myRun !== runId) break;
-          if (firstChunk) { firstChunk = false; hideLoading(); } // model loaded: hand over to streaming playback
+          if (firstChunk) { firstChunk = false; firstAt = performance.now(); hideLoading(); } // model loaded: hand over to streaming playback
           chunks.push(pcm);
           const dur = pcm.length / 24000;
           cumSec += dur; streamedSec = cumSec;
@@ -1233,12 +1294,26 @@
           const pcmCopy = pcm, cumCopy = cumSec;
           setTimeout(() => { if (myRun === runId && !stopped) { updateBars(pcmCopy); updateTimerDisplay(cumCopy, cumCopy); } }, delayMs);
         }
+        synthDoneAt = performance.now();
         if (!stopped && myRun === runId && chunks.length) {
           const wav = encodeWav(concatFloat32(chunks), 24000);
           const newUrl = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
           audioEl.src = newUrl;
           if (wavUrl) URL.revokeObjectURL(wavUrl);
           wavUrl = newUrl;
+          if (synthDoneAt) {
+            const synthMs = synthDoneAt - genT0;
+            genLog.push({
+              time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+              voice: active.name, size: currentSize.toUpperCase(),
+              voiceKey: active.key, chars: text.length,
+              audioSec: streamedSec.toFixed(1),
+              firstSec: ((firstAt ?? synthDoneAt) - genT0) / 1000 > 99 ? '—' : (((firstAt ?? synthDoneAt) - genT0) / 1000).toFixed(2),
+              synthSec: (synthMs / 1000).toFixed(2),
+              factor: synthMs > 0 ? (streamedSec / (synthMs / 1000)).toFixed(1) : '—',
+            });
+            renderGenLog();
+          }
           updateTimerDisplay(streamedSec, streamedSec);
         }
       } catch (e) {
