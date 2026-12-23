@@ -428,7 +428,7 @@
           </div>
         </div>
       </div>
-      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 px-4">Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
+      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 mb-3 sm:mb-4 px-4">Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -781,11 +781,11 @@
         <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M weights</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>312 MB</b></div>
       </div>
 
-      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Seconds to generate ~7s of speech, 1 CPU thread, graph only (lower is better)</p>
+      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Speed: time to generate ~7s of speech, 1 CPU thread, graph only (seconds lower is better, RTF factor higher is faster)</p>
       <div class="flex flex-col gap-1.5">
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:47%;background:#6fbf73"></span></span><b>0.24s</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee Malay merged</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#f6c445"></span></span><b>0.50s</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro voice (Elena)*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:45%;background:#ef8a7a"></span></span><b>0.23s</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:47%;background:#6fbf73"></span></span><b>0.24s · 30x</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee Malay merged</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#f6c445"></span></span><b>0.50s · 14x</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro voice (Elena)*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:45%;background:#ef8a7a"></span></span><b>0.23s · 31x</b></div>
       </div>
       <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness.</p>
       <p class="text-[11px] mt-2 leading-snug" style="color:#16303d"><b>RTF calculation:</b> RTF = compute seconds / audio seconds (lower is faster). Speed factor = 1 / RTF. Worked example from the bars above: Kuih 1MB RTF 0.033, so 7.17s of speech takes 7.17 x 0.033 = 0.24s (about 30x). Paradee Malay merged RTF 0.070, so 0.50s (about 14x). Kokoro Elena voice RTF 0.032, so 0.23s (about 31x). Warm browser generation in this tab is measured live in the log below (about 9 to 11x, frontend included).</p>
