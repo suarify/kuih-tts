@@ -134,7 +134,6 @@
     @keyframes badgeBlink{0%,100%{box-shadow:0 0 0 0 rgba(245,105,93,.45)}50%{box-shadow:0 0 0 9px rgba(245,105,93,0)}}
     #searchModal .hand-card{border-color:rgba(22,48,61,.35) !important;background-image:repeating-linear-gradient(180deg,rgba(249,213,207,.35) 0 22px,rgba(255,243,238,.35) 22px 44px,rgba(191,227,192,.28) 44px 66px,rgba(255,243,238,.35) 66px 88px)}
     #infoModal .hand-card{border-color:rgba(38,92,54,.16) !important;background-image:repeating-linear-gradient(180deg,rgba(211,238,211,.14) 0 20px,rgba(255,255,255,.32) 20px 40px,rgba(175,224,178,.1) 40px 60px,rgba(255,255,255,.32) 60px 80px)}
-    #infoModal .mesmer-row{display:none !important}
     .info-bar-row{display:flex;align-items:center;gap:.5rem;font-size:11px;color:#16303d}
     .info-bar{height:12px;border-radius:6px;border:1.5px solid #16303d;flex:none}
     .kw-chip{display:inline-block;padding:.1rem .5rem;border-radius:999px;border:1.5px solid #265c36;background:rgba(255,255,255,.85);color:#265c36;font-size:10px;font-weight:700}
@@ -706,7 +705,6 @@
           <tr>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)"></th>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kuih 1MB</th>
-            <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Mesmer Heart</th>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Paradee-8M</th>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kokoro-82M</th>
           </tr>
@@ -715,28 +713,24 @@
           <tr>
             <td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Language switching mid-sentence</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>Yes:</b> BM + Mandarin + English in one sentence, one voice</td>
-            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">No: one voice, English</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">No: one voice per language</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">No: one voice per language</td>
           </tr>
           <tr>
             <td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Multilingual support</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>7 layers:</b> English, BM, Mandarin, Tamil, Manglish, Singlish, Hokkien</td>
-            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">English only (US/UK voices)</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">English Kokoro voices; Malay only as a separate merged model</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">8 languages, 54 voices, pick one per voice</td>
           </tr>
           <tr>
             <td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Time to first sound (browser)</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>About 0.6s warm here</b>, generation measured 9 to 11x realtime in this tab (live log below)</td>
-            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">1.3ms warm claimed (slice streaming)</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">3.6s cold on onnxruntime-web (their bench page)</td>
-            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">Below realtime in browser (93MB q8 race lane, Mesmer)</td>
+            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">Below realtime in browser (93MB quantized lane)</td>
           </tr>
           <tr>
             <td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Accent</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>Malaysian / Singaporean</b> character voices</td>
-            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">American / British</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">American / British (Kokoro voices)</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">American / British and more voice styles</td>
           </tr>
@@ -746,7 +740,6 @@
       <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Model file size (smaller is better)</p>
       <div class="flex flex-col gap-1.5">
         <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:1%;min-width:4px;background:#6fbf73"></span></span><b>0.986 MB</b></div>
-        <div class="info-bar-row mesmer-row"><span class="w-36 shrink-0">Mesmer Heart v4 app*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:1%;min-width:4px;background:#7fb3e0"></span></span><b>0.74 MB</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Paradee-8M int8</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:2.7%;min-width:8px;background:#f6c445"></span></span><b>8.46 MB</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M weights</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>312 MB</b></div>
       </div>
@@ -756,15 +749,12 @@
         <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:47%;background:#6fbf73"></span></span><b>0.24s</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Paradee Malay merged</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#f6c445"></span></span><b>0.50s</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro voice (Elena)*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:45%;background:#ef8a7a"></span></span><b>0.23s</b></div>
-        <div class="info-bar-row mesmer-row"><span class="w-36 shrink-0">Mesmer Heart v4 (claimed)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:2%;min-width:8px;background:#7fb3e0"></span></span><b>&lt;0.01s</b></div>
       </div>
-      <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness. Mesmer rows are claims from mesmer.tools (Heart v4 on their pdn v3 engine, one desktop i7 core: 0.74MB total cold app compressed, up to 1326x realtime, 1.3ms first sound). Paradee v1.1 on onnxruntime-web is their baseline at 15x realtime with 3.6s cold first sound, most of it compiling the 21.6MB runtime.</p>
+      <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness.</p>
+      <p class="text-[11px] mt-2 leading-snug" style="color:#16303d"><b>RTF calculation:</b> RTF = compute seconds / audio seconds (lower is faster). Speed factor = 1 / RTF. Worked example from the bars above: Kuih 1MB RTF 0.033, so 7.17s of speech takes 7.17 x 0.033 = 0.24s (about 30x). Paradee Malay merged RTF 0.070, so 0.50s (about 14x). Kokoro Elena voice RTF 0.032, so 0.23s (about 31x). Warm browser generation in this tab is measured live in the log below (about 9 to 11x, frontend included).</p>
 
       <p class="text-[11px] font-bold mt-4 mb-1" style="color:#265c36">Time taken for each generation (this tab)</p>
       <div id="genLog"><p class="text-[11px] text-neutral-500">No generations yet in this tab. Press a language pill or Taste the voice, then timings appear here.</p></div>
-
-      <p class="text-[11px] font-bold mt-4 mb-1" style="color:#265c36">Why first sound can feel slower here</p>
-      <p class="text-[11px] text-neutral-600 leading-snug">Cold tab: downloading the 0.986MB model and compiling the onnxruntime-web WASM runtime (21.6MB, same runtime class as the Paradee v1.1 baseline above) takes about 2.5s on our test setup. After that it is cached, and warm generations start in about 0.6 to 0.7s, as the log above shows. Sentence at a time: our graph renders a whole sentence before any audio can play, while Mesmer's pdn engine streams slices, so its warm first sound is milliseconds. Frontend: our rojak phonemizer (BM rules, Mandarin pinyin, English) runs over the full text before synthesis, where their compact phonemizer and engine ship inside a 0.74MB total app.</p>
 
       <p class="text-[9px] text-neutral-500 mt-3">361 npm installs in the month to 22 Dec 2026 • Apache-2.0 code, models public on Hugging Face • Inspired by kuih: languages in layers, sometimes in a single sentence.</p>
     </div>
