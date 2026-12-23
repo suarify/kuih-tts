@@ -448,6 +448,7 @@
 
               <!-- Language Pill Toggles -->
               <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-2.5" id="lang-pills">
+                <button data-lang="English" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">English</button>
                 <button data-lang="Malay" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-[#FFF0EE] text-coral-600 border-coral-500/30">Malay</button>
                 <button data-lang="Chinese" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Chinese</button>
                 <button data-lang="Tamil" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Tamil</button>
@@ -552,7 +553,7 @@
           </div>
 
           <!-- CENTER COLUMN: Borderless Seamless Overlapping Character Cutout -->
-          <div id="portrait-zone" class="relative flex-1 min-w-[140px] max-w-[330px] flex flex-col items-center justify-end self-stretch -mt-10 sm:-mt-20 lg:-mt-28 z-20 select-none">
+          <div id="portrait-zone" class="relative flex-1 min-w-[140px] max-w-[330px] flex flex-col items-center justify-center sm:justify-end self-stretch -mt-10 sm:-mt-20 lg:-mt-28 z-20 select-none">
             <!-- Soft radial glow behind transparent character -->
             <div aria-hidden="true" class="absolute bottom-4 w-44 h-44 sm:w-64 sm:h-64 rounded-full bg-white/20 blur-2xl pointer-events-none"></div>
             <!-- Kuih-shape patches behind character (colors change per character) -->
@@ -769,12 +770,13 @@
     ];
 
     const LANG_SAMPLES = {
-      Malay: 'Kalau hujan nanti, saya ambil awak dekat stesen.',
-      Chinese: '明天早上十点，我们在楼下见，可以吗？',
-      Tamil: 'வணக்கம், நீங்க எப்படி இருக்கீங்க?',
-      Hokkien: '汝今仔日欲去佗位？',
-      Singlish: 'Aiyah, closing already meh? Can wait lah, shop close soon leh. You want takeaway or not? Confirm nice one lor, very cheap mah!',
-      Mix: '我帮你check一下，kalau boleh, I call you back later lah.',
+      English: 'Good morning, everyone... welcome to Kuala Lumpur! Today, we will tapau some kuih, enjoy the rainy weather, and talk about everything — work, family, and our weekend plans!',
+      Malay: 'Alhamdulillah, waalaikumsalam warahmatullahi wabarakatuh... Hujan lebat betul hari ini, jalan pun sesak sangat! Awak dah makan ke belum? Kalau belum, jom singgah kejap, saya belanja teh tarik satu!',
+      Chinese: '明天早上十点，我们在楼下见，可以吗？... 记得带伞哦，今天可能会下雨！然后我们一起去吃好吃的，好不好？',
+      Tamil: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? ... இன்னைக்கு மழை ரொம்ப ஜாஸ்தி, ஜாக்கிரதையா வாங்க!',
+      Hokkien: '汝今仔日欲去佗位？... 汝食饱未？',
+      Singlish: 'Aiyah, closing already meh? Can wait lah, shop close soon leh... You want takeaway or not hor? Confirm nice one lor, very cheap mah! Wah, really sia!',
+      Mix: '我帮你check一下... kalau boleh, I call you back later lah. Alhamdulillah, semua okay mah! You want takeaway or not?',
     };
 
     let currentIndex = 0;
@@ -1003,7 +1005,7 @@
       return actx;
     }
 
-    function playChunk(pcm) {
+    function playChunk(pcm, when) {
       if (!pcm || !pcm.length) return Promise.resolve();
       const ctx = ensureCtx();
       const buf = ctx.createBuffer(1, pcm.length, 24000);
@@ -1017,7 +1019,7 @@
         const finish = () => { if (!done) { done = true; sources = sources.filter((s) => s !== src); resolve(); } };
         src._resolve = finish;
         src.onended = finish;
-        try { src.start(); } catch (e) { finish(); }
+        try { if (when) src.start(when); else src.start(); } catch (e) { finish(); }
       });
     }
 
@@ -1135,7 +1137,7 @@
         const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0];
         const idx = { Malay: 1, Chinese: 2, Tamil: 3, Hokkien: 4 }[lang];
         const ok = lang === 'Mix' ? !!(sup[0] && sup[1] && sup[2])
-          : lang === 'Singlish' ? !!sup[0] : !!sup[idx];
+          : (lang === 'Singlish' || lang === 'English') ? !!sup[0] : !!sup[idx];
         pill.disabled = !ok;
         pill.style.opacity = ok ? '1' : '.4';
       });
@@ -1196,6 +1198,7 @@
       generateBtnText.textContent = 'Loading model…';
       showLoading();
       const active = VOICES[currentIndex];
+      let lastEndPlay = Promise.resolve();
       showToast(`Playing ${active.name} (${active.label})`);
       try {
         const cfg = PKG_VOICES[active.key].sizes[currentSize];
@@ -1207,15 +1210,27 @@
         if (stopped || myRun !== runId) return;
         generateBtnText.textContent = 'Streaming…';
         let firstChunk = true;
+        let playAt = 0, cumSec = 0;
+        const ctx0 = ensureCtx();
         for await (const pcm of tts.stream(text, { speed: Number(settingsSpeed?.value || 1), pitch: Number(settingsPitch?.value ?? cfg.pitch), range: Number(settingsRange?.value || 1), eq: settingsEq?.value || 'match' })) {
+          if (stopped || myRun !== runId) break;
+          // Decouple synthesis from playback: synth runs ahead (max ~2.5s of
+          // audio queued) instead of waiting for each chunk to finish playing.
+          while (playAt && playAt - ctx0.currentTime > 2.5) {
+            if (stopped || myRun !== runId) break;
+            await new Promise((r) => setTimeout(r, 100));
+          }
           if (stopped || myRun !== runId) break;
           if (firstChunk) { firstChunk = false; hideLoading(); } // model loaded: hand over to streaming playback
           chunks.push(pcm);
-          streamedSec += pcm.length / 24000;
-          updateBars(pcm);
-          updateTimerDisplay(streamedSec, streamedSec);
-          await playChunk(pcm);
-          if (stopped || myRun !== runId) break;
+          const dur = pcm.length / 24000;
+          cumSec += dur; streamedSec = cumSec;
+          const startAt = Math.max(ctx0.currentTime + 0.06, playAt);
+          lastEndPlay = playChunk(pcm, startAt);
+          playAt = startAt + dur;
+          const delayMs = Math.max(0, (startAt - ctx0.currentTime) * 1000);
+          const pcmCopy = pcm, cumCopy = cumSec;
+          setTimeout(() => { if (myRun === runId && !stopped) { updateBars(pcmCopy); updateTimerDisplay(cumCopy, cumCopy); } }, delayMs);
         }
         if (!stopped && myRun === runId && chunks.length) {
           const wav = encodeWav(concatFloat32(chunks), 24000);
@@ -1232,10 +1247,18 @@
       } finally {
         if (myRun === runId) {
           hideLoading();
-          streaming = false;
-          if (!stopped) setPlayingUI(false);
           generateBtnText.textContent = 'Generate TTS';
-          renderVoiceSelectors();
+          if (!stopped && lastEndPlay) {
+            // Synthesis is done; scheduled audio may still be playing.
+            // Keep pause handling live until the last chunk ends.
+            lastEndPlay.then(() => {
+              if (myRun === runId && !stopped) { streaming = false; setPlayingUI(false); renderVoiceSelectors(); }
+            });
+          } else {
+            streaming = false;
+            if (!stopped) setPlayingUI(false);
+            renderVoiceSelectors();
+          }
         }
       }
     }

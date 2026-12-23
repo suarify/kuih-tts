@@ -1,20 +1,21 @@
 // Generate one "strength" sample per voice (1MB model) into docs/audio/.
-// Each line leans on what that voice does best: its home language mix.
+// Each line leans on what that voice does best: its home language mix,
+// with pauses and harder sentences (religious greetings, particles, ...).
 // Run: node scripts/make-showcase-audio.mjs   (Node 20+)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { speak } from '../src/index.js';
 
 const SHOWCASE = {
-  yeeling: '明天早上十点，我们在楼下见，可以吗？',
-  yiklun: 'Kalau hujan nanti, saya ambil awak dekat stesen.',
-  yamini: 'Already close meh? Can wait lah.',
-  yogesh: 'Dei macha, listen to this, one megabyte only, power ah!',
-  yana: 'Wey bro, jom tapau kuih seri muka! Then lepak mamak later, can?',
-  yazir: 'Selamat pagi semua! Hari ini cuaca baik, sesuai sangat pekena teh tarik.',
-  yashini: 'வணக்கம், நீங்க எப்படி இருக்கீங்க?',
-  yogeshan: 'வணக்கம் machan, நாளைக்கு kita jumpa di stesen, boleh吗？',
-  yeelian: '汝今仔日欲去佗位？',
-  yiklung: '汝食飽未？',
+  yeeling: '明天早上十点，我们在楼下见，可以吗？... 记得带伞哦，今天可能会下雨！然后我们一起去吃好吃的，好不好？',
+  yiklun: 'Alhamdulillah, waalaikumsalam warahmatullahi wabarakatuh... Hujan lebat betul hari ini, jalan pun sesak sangat!',
+  yamini: 'Aiyah, closing already meh? Can wait lah, shop close soon leh... You want takeaway or not hor? Confirm nice one lor, very cheap mah!',
+  yogesh: 'Dei macha... dengar ni, satu megabyte saja, power gila! You want takeaway or not hor? Confirm sedap one lor!',
+  yana: 'Wey bro... jom tapau kuih seri muka! Lepas tu lepak mamak, boleh? Confirm best one lah!',
+  yazir: 'Alhamdulillah, selamat pagi semua... Hari ini cuaca baik betul, sesuai sangat pekena teh tarik panas-panas!',
+  yashini: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? ... இன்னைக்கு மழை ரொம்ப ஜாஸ்தி, ஜாக்கிரதையா வாங்க!',
+  yogeshan: 'வணக்கம் machan... நாளைக்கு kita jumpa di stesen, jangan lambat okay? Boleh吗？',
+  yeelian: '汝今仔日欲去佗位？... 汝食飽未？',
+  yiklung: '汝食飽未？汝今仔日欲去佗位？',
 };
 
 mkdirSync(new URL('../docs/audio/', import.meta.url), { recursive: true });
