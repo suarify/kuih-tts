@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuih TTS WASM — 1MB Multilingual Malaysian &amp; Singlish Voice</title>
+  <title>Kuih TTS — 1MB Multilingual Malaysian TTS: Singlish, English, Bahasa Malaysia, Mandarin, Tamil, Manglish &amp; Hokkien</title>
+  <meta name="description" content="Kuih TTS is a Malaysian multilingual text-to-speech model that runs entirely in your browser. 1MB voices speak English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish and Hokkien at up to 31x realtime, offline on low-power edge devices, with no server or GPU.">
+  <meta name="keywords" content="Malaysian TTS, Singlish text to speech, Bahasa Malaysia TTS, Mandarin TTS, Tamil TTS, Manglish, Hokkien TTS, 1MB TTS, offline text to speech, browser TTS, edge TTS">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kuih TTS — 1MB Multilingual Malaysian Text-to-Speech">
+  <meta property="og:description" content="English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien voices that run in your browser at up to 31x realtime. No server, no GPU.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kuih TTS","applicationCategory":"MultimediaApplication","operatingSystem":"Web, Windows, macOS, Linux","description":"Malaysian multilingual text-to-speech (English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish, Hokkien) running locally in the browser with 1MB ONNX voices.","offers":{"@type":"Offer","price":"0"}}</script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter, Anton (bold condensed), Pacifico (cursive) -->
@@ -287,6 +293,7 @@
           </h2>
         </div>
       </div>
+      <p class="text-center text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Malaysian multilingual text-to-speech that runs in your browser: English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien. The 1MB models speak at up to 31x realtime on low-power edge devices, with no server and no GPU.</p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -385,8 +392,9 @@
                 <!-- <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)"> -->
                 <input id="hf-token" type="password" class="w-[140px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="HF token (private repos)">
               </div>
+              <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): 1MB ONNX voices, offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread.</p>
             </div>
-            <p id="supported-langs" class="text-[11px] sm:text-xs font-semibold text-white/95 px-1 mt-2.5"></p>
+            <div id="supported-langs" class="flex flex-wrap items-center gap-1.5 px-1 mt-2.5"></div>
 
             <!-- Character Voices Pill Chips Strip -->
             <div class="px-0.5">
@@ -503,6 +511,9 @@
         </div>
       </div>
     </main>
+    <footer class="max-w-3xl mx-auto px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-neutral-500">
+      Disclaimer: all character images shown here are AI-generated, and all voices are synthetic mash-ups. Any resemblance to real people is purely coincidental.
+    </footer>
   </div>
 
   <!-- Toast Notification -->
@@ -527,16 +538,16 @@
     const anim = (v) => `../../assets/voices/${charOf(v)[0]}/${charOf(v)[1]}.webp`;
 
     const VOICES = [
-      { key: 'yeeling', name: 'Yeeling', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Chinese', sample: '明天早上十点，我们在楼下见，可以吗？' },
+      { key: 'yeeling', name: 'Yeeling', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Chinese', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
       { key: 'yeelian', name: 'Yeelian', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '汝今仔日欲去佗位？' },
-      { key: 'yiklun', name: 'Yiklun', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen.' },
-      { key: 'yiklun', name: 'Yiklung', label: 'M-Malay', chipLabel: 'M-Malay (Yiklung)', desc: 'Yiklun voice · alt look', lang: 'Malay', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen.', char: ['yiklun', 'yiklung'] },
-      { key: 'yamini', name: 'Yamini', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Vanakkam! Want some fresh jalebi and hot masala chai this evening?' },
-      { key: 'yogesh', name: 'Yogesh', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Dei macha, listen to this voice quality. One megabyte only, power ah!' },
+      { key: 'yiklun', name: 'Yiklun', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?' },
+      { key: 'yiklun', name: 'Yiklung', label: 'M-Malay', chipLabel: 'M-Malay (Yiklung)', desc: 'Yiklun voice · alt look', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?', char: ['yiklun', 'yiklung'] },
+      { key: 'yamini', name: 'Yamini', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Already close meh? Can wait lah, 我等下check一下好吗？' },
+      { key: 'yashini', name: 'Yashini', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1M voice · RTF 0.033 · Tamil', lang: 'Tamil', sample: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? Kalau boleh, 我等下call你。' },
+      { key: 'yogesh', name: 'Yogesh', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
+      { key: 'yogeshan', name: 'Yogeshan', label: 'F-Tamil', chipLabel: 'F-Tamil (Yogeshan)', desc: '1M voice · RTF 0.041 · Tamil', lang: 'Tamil', sample: 'வணக்கம் machan, நாளைக்கு kita jumpa di stesen, boleh吗？' },
       { key: 'yana', name: 'Yana', label: 'F-Malay', chipLabel: 'F-Malay (Yana)', desc: '1M voice · RTF 0.034 · 30x realtime', lang: 'Malay', sample: 'Wey bro, jom tapau kuih seri muka! Then lepak mamak later, can?' },
       { key: 'yazir', name: 'Yazir', label: 'M-Malay', chipLabel: 'M-Malay (Yazir)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: 'Selamat pagi semua! Hari ini cuaca baik, sesuai sangat pekena teh tarik.' },
-      { key: 'yashini', name: 'Yashini', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1M voice · RTF 0.033 · Tamil', lang: 'Tamil', sample: 'வணக்கம், நீங்க எப்படி இருக்கீங்க?' },
-      { key: 'yogeshan', name: 'Yogeshan', label: 'F-Tamil', chipLabel: 'F-Tamil (Yogeshan)', desc: '1M voice · RTF 0.041 · Tamil', lang: 'Tamil', sample: 'என்ன மச்சான், சாப்பாடு சாப்பிட்டியா?' },
     ];
 
     const LANG_SAMPLES = {
@@ -571,17 +582,20 @@
       document.querySelectorAll('#kuih-patches .kp-lapis rect').forEach((el, i) => el.setAttribute('fill', pal[i % 2 ? 1 : 2]));
       document.querySelectorAll('#kuih-patches .kp-ondeh circle').forEach((el, i) => el.setAttribute('fill', pal[[2, 1, 0][i % 3]]));
     }
-    const LANGS = {
-      yeeling: 'English · Bahasa Malaysia · Mandarin',
-      yeelian: 'Hokkien (Hanzi)',
-      yiklun: 'English · Bahasa Malaysia · Mandarin',
-      yamini: 'English · Bahasa Malaysia · Mandarin',
-      yogesh: 'English · Bahasa Malaysia · Mandarin',
-      yana: 'English · Bahasa Malaysia · Mandarin',
-      yazir: 'English · Bahasa Malaysia · Mandarin',
-      yashini: 'English · Bahasa Malaysia · Mandarin · Tamil (experimental)',
-      yogeshan: 'English · Bahasa Malaysia · Mandarin · Tamil (experimental)',
+    const LANG_LIST = [['en', 'English'], ['bm', 'Bahasa Malaysia'], ['zh', 'Mandarin'], ['ta', 'Tamil'], ['ho', 'Hokkien']];
+    const LANG_SUPPORT = {
+      yeeling: [1, 1, 1, 0, 0], yeelian: [0, 0, 0, 0, 1], yiklun: [1, 1, 1, 0, 0],
+      yamini: [1, 1, 1, 0, 0], yogesh: [1, 1, 1, 0, 0], yana: [1, 1, 1, 0, 0],
+      yazir: [1, 1, 1, 0, 0], yashini: [1, 1, 1, 1, 0], yogeshan: [1, 1, 1, 1, 0],
     };
+    function renderLangTicks(active) {
+      const el = document.getElementById('supported-langs');
+      if (!el) return;
+      const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0];
+      el.innerHTML = `<span class="text-white/95">${active.name} supports:</span>` + LANG_LIST.map(([code, label], i) => sup[i]
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 text-neutral-800 text-[10px] font-semibold">✓ ${label}</span>`
+        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-white/50 text-[10px] font-semibold">✕ ${label}</span>`).join('');
+    }
     const audioEl = document.createElement('audio');
     audioEl.hidden = true;
     document.body.appendChild(audioEl);
@@ -815,9 +829,8 @@
         charStage.classList.remove('switching');
         if (window.gsap) gsap.fromTo('#charImg', { x: 36, opacity: 0.4 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power2.out' });
       }, 140);
-      if (!userEditedText) ttsInput.value = active.sample;
-      const langsEl = document.getElementById('supported-langs');
-      if (langsEl) langsEl.textContent = `${active.name} supports: ${LANGS[active.key]}`;
+      ttsInput.value = active.sample; userEditedText = false;
+      renderLangTicks(active);
       scrollFrame = -1;
       applyPalette();
       document.querySelectorAll('.lang-pill').forEach(pill => {
