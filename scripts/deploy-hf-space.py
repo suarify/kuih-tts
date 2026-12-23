@@ -5,6 +5,9 @@ Creates/updates space Suarify/kuih-tts (static HTML) with:
   index.html        root-adjusted demo (paths ./src, ./assets)
   src/**            the npm package source
   assets/voices/**  character stills/animations/frames
+  docs/**           README screenshot + sample WAVs (public media URLs for
+                    the npm/GitHub READMEs, which cannot use relative paths
+                    because this GitHub repo is private)
 
 Token: HF_TOKEN env var, else the stored git credential for huggingface.co,
 else `hf auth login`. Usage: python scripts/deploy-hf-space.py [space-name]
@@ -50,6 +53,15 @@ def main():
                       repo_id=SPACE, repo_type="space", ignore_patterns=["node_modules/*"])
     api.upload_folder(folder_path=str(ROOT / "assets" / "voices"), path_in_repo="assets/voices",
                       repo_id=SPACE, repo_type="space")
+    shot = ROOT / "docs" / "screenshot-kuih.jpg"
+    if shot.is_file():
+        api.upload_file(path_or_fileobj=str(shot), path_in_repo="docs/screenshot-kuih.jpg",
+                        repo_id=SPACE, repo_type="space",
+                        commit_message="README screenshot (public media)")
+    audio_dir = ROOT / "docs" / "audio"
+    if audio_dir.is_dir():
+        api.upload_folder(folder_path=str(audio_dir), path_in_repo="docs/audio",
+                          repo_id=SPACE, repo_type="space")
     print("uploaded. Space:", "https://huggingface.co/spaces/" + SPACE)
     return 0
 
