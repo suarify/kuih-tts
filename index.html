@@ -151,6 +151,7 @@
     .char-kuih{width:44px;height:33px;display:block;line-height:0}
     .char-kuih svg{width:100%;height:100%;display:block}
     .char-face{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;margin-top:-28px;position:relative;z-index:2;box-shadow:0 4px 10px rgba(22,48,61,.28);outline:2px solid rgba(255,255,255,.9)}
+    .voice-chip.bg-white .char-face{width:68px;height:68px}
     .char-face img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 8%;transform:scale(1.65);transform-origin:50% 16%}
     .model-kuih{display:inline-block;width:36px;height:27px;vertical-align:-7px;margin-right:7px;line-height:0}
     .model-kuih svg{width:100%;height:100%;display:block}
@@ -441,7 +442,7 @@
           <div id="tts-box" class="flex-[1.35] min-w-0 flex flex-col gap-3 pb-4 sm:pb-6 z-10">
             <!-- Character Voices Pill Chips Strip -->
             <div class="px-0.5">
-              <p class="text-[11px] sm:text-xs font-semibold text-white/95 mb-1.5">Character Voices</p>
+              <p class="text-[11px] sm:text-xs font-semibold text-white/95 mb-1.5">Character Voices <span id="voice-counter" class="font-bold opacity-90">1/10</span></p>
               <div class="flex items-center gap-1.5">
                 <button id="chip-prev" aria-label="Previous voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -850,11 +851,11 @@
     const kuihFor = (v) => KUIH_ART[v.kuih] || KUIH_ART.lapis;
 
     const VOICES = [
-      { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Chinese', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
+      { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Mix', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
       { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？' },
       { key: 'yiklun', name: 'Yiklun', kuih: 'serimuka', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?', char: ['yiklun', 'yiklung'] },
       { key: 'yiklung', name: 'Yiklung', kuih: 'apam', label: 'M-Hokkien', chipLabel: 'M-Hokkien (Yiklung)', desc: '1M Hokkien voice · RTF 0.056', lang: 'Hokkien', sample: '汝食飽未？若未食，我煮好食的粿條互汝食！我今仔日真歡喜，因為今仔日天氣真好，明仔載我閣欲去巴剎買菜。', char: ['yiklun', 'yiklun'] },
-      { key: 'yamini', name: 'Yamini', kuih: 'achu', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Already close meh? Can wait lah, 我等下check一下好吗？' },
+      { key: 'yamini', name: 'Yamini', kuih: 'achu', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Aiyah, shop closing already leh... You want takeaway or not ah? Confirm nice one lor, very cheap mah! Wah, finish liow meh? Can wait lah, bah!' },
       { key: 'yashini', name: 'Yashini', kuih: 'murukku', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1M voice · RTF 0.033 · Tamil', lang: 'Tamil', sample: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? Kalau boleh, 我等下call你。' },
       { key: 'yogesh', name: 'Yogesh', kuih: 'ladu', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
       { key: 'yogeshan', name: 'Yogeshan', kuih: 'adirasam', label: 'F-Tamil', chipLabel: 'F-Tamil (Yogeshan)', desc: '1M voice · RTF 0.041 · Tamil', lang: 'Tamil', sample: 'வணக்கம் machan, நாளைக்கு kita jumpa di stesen, boleh吗？' },
@@ -868,7 +869,7 @@
       Chinese: '明天早上十点，我们在楼下见，可以吗？... 记得带伞哦，今天可能会下雨！然后我们一起去吃好吃的，好不好？',
       Tamil: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? ... இன்னைக்கு மழை ரொம்ப ஜாஸ்தி, ஜாக்கிரதையா வாங்க!',
       Hokkien: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？',
-      Singlish: 'Aiyah, closing already meh? Can wait lah, shop close soon leh... You want takeaway or not hor? Confirm nice one lor, very cheap mah! Wah, really sia!',
+      Singlish: 'Aiyah, shop closing already leh... You want takeaway or not ah? Confirm nice one lor, very cheap mah! Wah, finish liow meh? Can wait lah, bah!',
       Mix: '我帮你check一下... kalau boleh, I call you back later lah. Alhamdulillah, semua okay mah! You want takeaway or not?',
     };
 
@@ -1036,6 +1037,8 @@
 
     function renderVoiceSelectors() {
       const active = VOICES[currentIndex];
+      const vc = document.getElementById('voice-counter');
+      if (vc) vc.textContent = `${currentIndex + 1}/${VOICES.length}`;
       characterChipsEl.innerHTML = VOICES.map((v, idx) => {
         const isActive = idx === currentIndex;
         return `
