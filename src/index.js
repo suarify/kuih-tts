@@ -125,7 +125,7 @@ export function resolveModel(voice = DEFAULT_VOICE, { size = DEFAULT_SIZE, model
     file: file || r.cfg.file,
     card: r.cfg.card,
     standard: r.key === 'yeeling' && r.sizeKey === '9m'
-      ? 'kuih-tts-9m-yeeling-0.3'
+      ? 'kuih-tts-9m-yeeling-0.2'
       : `kuih-tts-${r.sizeKey}-${r.key}-${r.sizeKey === '9m' ? '1.0' : '0.1'}`,
   };
 }

@@ -1,6 +1,6 @@
 {
   "name": "@suarify/kuih-tts",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Malaysian rojak text-to-speech (Singlish/BM/Mandarin/Tamil) in the browser or Node.js with Suarify Kuih TTS 2M and 9M ONNX voices",
   "type": "module",
   "main": "./src/index.js",

@@ -177,7 +177,13 @@ export function eqTableFor(key) {
 export async function runGraph(ort, session, ids, { speed = 1, pitch = 0, range = 1, eq = 'match', eqTable = null } = {}) {
   const input = new ort.Tensor('int64', BigInt64Array.from(ids, (v) => BigInt(v)), [1, ids.length]);
   const f = (v) => new ort.Tensor('float32', Float32Array.of(v), [1]);
-  const out = await session.run({ input_ids: input, speed: f(speed), pitch: f(pitch), range: f(range) });
+  // Some graphs declare fewer inputs (e.g. Yeeling 9M v0.2 has no pitch/range);
+  // only feed the controls the session actually declares.
+  const names = session.inputNames || [];
+  const feeds = { input_ids: input, speed: f(speed) };
+  if (!names.length || names.includes('pitch')) feeds.pitch = f(pitch);
+  if (!names.length || names.includes('range')) feeds.range = f(range);
+  const out = await session.run(feeds);
   const wave = out.waveform.data;
   let peak = 0;
   for (const x of wave) peak = Math.max(peak, Math.abs(x));

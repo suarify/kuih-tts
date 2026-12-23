@@ -15,14 +15,15 @@ const rojak = (n, kind, f2, f9, p1, r1, p2, r2, p9, r9, eq, pitch = 0, repo9) =>
     (n === 'yiklun' || n === 'yogesh' || n === 'yazir' || n === 'yogeshan') ? 986248 : 986120, pitch, eq, p1, r1),
   '2m': size(R(n, kind, '2mb'), f2, ({ yeeling: 1998285, yiklun: 1998759, yamini: 1998267, yogesh: 1998395, yana: 1998239, yazir: 1998413, yashini: 1998267, yogeshan: 1998395 })[n], pitch, eq, p2, r2),
   '9m': size(repo9 || R(n, kind, '9mb'), f9,
-    (n === 'yiklun' || n === 'yogesh' || n === 'yazir' || n === 'yogeshan') ? 9271074 : 9270946, pitch, eq, p9, r9),
+    (n === 'yiklun' || n === 'yogesh' || n === 'yazir' || n === 'yogeshan') ? 9271074
+      : n === 'yeeling' ? 9271151 : 9270946, pitch, eq, p9, r9),
 });
 
 export const VOICES = Object.freeze({
   yeeling: Object.freeze({
     name: 'Yeeling', gender: 'female', tamil: false,
-    sizes: rojak('yeeling', 'rojak', 'kuih-tts-2m-lenglui-0.1.onnx', 'yeeling_v0.3_int8.onnx',
-      0.033, 30.4, 0.039, 25.9, 0.043, 23.3, false, 1, R('yeeling', 'rojak', '9mb', '0.3')),
+    sizes: rojak('yeeling', 'rojak', 'kuih-tts-2m-lenglui-0.1.onnx', 'yeeling_v0.2_int8.onnx',
+      0.033, 30.4, 0.039, 25.9, 0.047, 21.4, false, 1, R('yeeling', 'rojak', '9mb', '0.2')),
   }),
   yiklun: Object.freeze({
     name: 'Yiklun', gender: 'male', tamil: false,
