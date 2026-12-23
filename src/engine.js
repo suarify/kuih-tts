@@ -174,7 +174,7 @@ export function eqTableFor(key) {
 }
 
 // Run the graph once for one token-id chunk. Returns mono float32 samples.
-export async function runGraph(ort, session, ids, { speed = 1, pitch = 0, range = 1, eq = 'match', eqTable = null } = {}) {
+export async function runGraph(ort, session, ids, { speed = 1, pitch = 0, range = 1, eq = 'match', eqTable = null, volume = 1 } = {}) {
   const input = new ort.Tensor('int64', BigInt64Array.from(ids, (v) => BigInt(v)), [1, ids.length]);
   const f = (v) => new ort.Tensor('float32', Float32Array.of(v), [1]);
   // Some graphs declare fewer inputs (e.g. Yeeling 9M v0.2 has no pitch/range);
@@ -188,5 +188,12 @@ export async function runGraph(ort, session, ids, { speed = 1, pitch = 0, range 
   let peak = 0;
   for (const x of wave) peak = Math.max(peak, Math.abs(x));
   if (!wave.length || !Number.isFinite(peak)) throw new Error('Invalid waveform from model');
-  return applyEq(wave, eq, eqTable);
+  const audio = applyEq(wave, eq, eqTable);
+  const v = Number.isFinite(Number(volume)) ? Math.max(0, Number(volume)) : 1;
+  if (v === 1) return audio;
+  const scaled = new Float32Array(audio.length);
+  let pk = 0;
+  for (let i = 0; i < audio.length; i++) { scaled[i] = audio[i] * v; pk = Math.max(pk, Math.abs(scaled[i])); }
+  if (pk > 0.99) { const s = 0.99 / pk; for (let i = 0; i < scaled.length; i++) scaled[i] *= s; }
+  return scaled;
 }

@@ -8,6 +8,7 @@ import { enNormalize } from '../src/g2p/en_norm.js';
 import { normalize as msNorm } from '../src/g2p/ms_norm.js';
 import { romanize } from '../src/g2p/tamil.js';
 import eqData from '../src/eq-data.json' with { type: 'json' };
+import { runGraph } from '../src/engine.js';
 import idFixtures from './id-fixtures.json' with { type: 'json' };
 import tamilFixtures from './tamil-fixtures.json' with { type: 'json' };
 
@@ -28,6 +29,20 @@ assert.equal(resolveVoice('yeeling').sizeKey, '1m');
 assert.equal(resolveVoice('lenglui').sizeKey, '2m');
 assert.equal(resolveModel('yana', { size: '9m' }).file, 'yana_v1_int8.onnx');
 assert.equal(eqData['yana-2m'].hz.length, 20);
+
+// Volume boost: scales samples, peak-safe (never above 0.99)
+{
+  const stubOrt = { Tensor: class { constructor(type, data, shape) { this.type = type; this.data = data; this.shape = shape; } } };
+  const stubSession = {
+    inputNames: ['input_ids', 'speed', 'pitch', 'range'],
+    run: async () => ({ waveform: { data: Float32Array.of(0.1, -0.2, 0.05) } }),
+  };
+  const boosted = await runGraph(stubOrt, stubSession, [0, 1, 0], { eq: 'off', eqTable: null, volume: 1.2 });
+  assert.ok(Math.abs(boosted[0] - 0.12) < 1e-6 && Math.abs(boosted[1] + 0.24) < 1e-6, 'volume 1.2 scales samples');
+  const clamped = await runGraph(stubOrt, stubSession, [0, 1, 0], { eq: 'off', eqTable: null, volume: 10 });
+  const pk = Math.max(...[...clamped].map(Math.abs));
+  assert.ok(pk <= 0.9901 && Math.abs(pk - 0.99) < 1e-4, 'volume peak-clamped to 0.99');
+}
 
 // WAV encoder: 44-byte header + 2 bytes/sample
 const wav = new Uint8Array(encodeWav(new Float32Array([0, 0.5, -0.5, 1]), 24000));

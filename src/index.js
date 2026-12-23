@@ -67,9 +67,9 @@ export class KuihTTS {
     return this.frontend.ids(text);
   }
 
-  async synthChunk(ids, { speed = 1, pitch = this.cfg.pitch, range = 1, eq = 'match' } = {}) {
+  async synthChunk(ids, { speed = 1, pitch = this.cfg.pitch, range = 1, eq = 'match', volume = 1 } = {}) {
     return runGraph(this.ort, this.session, ids, {
-      speed, pitch, range, eq,
+      speed, pitch, range, eq, volume,
       eqTable: this.cfg.eq ? eqTableFor(`${this.voice}-${this.size}`) : null,
     });
   }
@@ -77,13 +77,13 @@ export class KuihTTS {
   // Yields one Float32Array per sentence as soon as it is ready, with a
   // short pause between pieces. The consumer hears the first piece before
   // the rest is synthesised.
-  async *stream(text, { speed = 1, pitch = this.cfg.pitch, range = 1, eq = 'match', pause = 0.12 } = {}) {
+  async *stream(text, { speed = 1, pitch = this.cfg.pitch, range = 1, eq = 'match', volume = 1, pause = 0.12 } = {}) {
     const gap = new Float32Array(Math.round(pause * SAMPLE_RATE));
     let emitted = false;
     for (const ids of this.phonemize(text)) {
       if (!ids.length) continue;
       if (emitted) yield gap.slice();
-      yield await this.synthChunk(ids, { speed, pitch, range, eq });
+      yield await this.synthChunk(ids, { speed, pitch, range, eq, volume });
       emitted = true;
     }
   }
@@ -136,11 +136,11 @@ function splitOptions(options) {
   const {
     voice, size, model, modelUrl, modelPath, hfToken, provider, wasmPaths,
     progressCallback, frontend, warmup,
-    speed = 1, pitch, range = 1, eq = 'match', pause = 0.12,
+    speed = 1, pitch, range = 1, eq = 'match', volume = 1, pause = 0.12,
   } = options;
   return {
     load: { voice, size, model, modelUrl, modelPath, hfToken, provider, wasmPaths, progressCallback, frontend, warmup },
-    synth: { speed, pitch, range, eq, pause },
+    synth: { speed, pitch, range, eq, volume, pause },
   };
 }
 

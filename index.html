@@ -787,6 +787,10 @@
             <option value="off">off</option>
           </select>
         </div>
+        <div>
+          <div class="flex justify-between items-baseline"><label for="settingsVolume" class="font-bold text-sm">Volume</label><span id="volumeVal" class="text-sm text-coral-600 font-bold">120%</span></div>
+          <input id="settingsVolume" type="range" min="0.5" max="1.5" step="0.05" value="1.2" class="w-full" style="accent-color:#E05244">
+        </div>
       </div>
       <button type="button" id="settingsDone" class="mt-5 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-coral-600 hover:bg-coral-700 active:scale-95 text-white text-[11px] sm:text-xs font-semibold shadow-md transition-all">Done</button>
     </div>
@@ -1236,11 +1240,13 @@
     const settingsPitch = document.getElementById('settingsPitch');
     const settingsRange = document.getElementById('settingsRange');
     const settingsEq = document.getElementById('settingsEq');
+    const settingsVolume = document.getElementById('settingsVolume');
     function syncSettingsLabels() {
-      const sv = document.getElementById('speedVal'), pv = document.getElementById('pitchVal'), rv = document.getElementById('rangeVal');
+      const sv = document.getElementById('speedVal'), pv = document.getElementById('pitchVal'), rv = document.getElementById('rangeVal'), vv = document.getElementById('volumeVal');
       if (sv && settingsSpeed) sv.textContent = Number(settingsSpeed.value).toFixed(2) + '×';
       if (pv && settingsPitch) { const v = Number(settingsPitch.value); pv.textContent = (v > 0 ? '+' : '') + v.toFixed(1); }
       if (rv && settingsRange) rv.textContent = Number(settingsRange.value).toFixed(2) + '×';
+      if (vv && settingsVolume) vv.textContent = Math.round(Number(settingsVolume.value) * 100) + '%';
     }
     function openSettings() { syncSettingsLabels(); settingsModal.classList.remove('hidden'); settingsModal.classList.add('flex'); }
     function closeSettings() { settingsModal.classList.add('hidden'); settingsModal.classList.remove('flex'); }
@@ -1249,7 +1255,7 @@
     document.getElementById('settingsDone')?.addEventListener('click', closeSettings);
     settingsModal?.addEventListener('click', (e) => { if (e.target === settingsModal) closeSettings(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
-    for (const el of [settingsSpeed, settingsPitch, settingsRange]) el?.addEventListener('input', syncSettingsLabels);
+    for (const el of [settingsSpeed, settingsPitch, settingsRange, settingsVolume]) el?.addEventListener('input', syncSettingsLabels);
     syncSettingsLabels();
 
     const genLog = [];
@@ -1329,7 +1335,7 @@
         let firstChunk = true;
         let playAt = 0, cumSec = 0;
         const ctx0 = ensureCtx();
-        for await (const pcm of tts.stream(text, { speed: Number(settingsSpeed?.value || 1), pitch: Number(settingsPitch?.value ?? cfg.pitch), range: Number(settingsRange?.value || 1), eq: settingsEq?.value || 'match' })) {
+        for await (const pcm of tts.stream(text, { speed: Number(settingsSpeed?.value || 1), pitch: Number(settingsPitch?.value ?? cfg.pitch), range: Number(settingsRange?.value || 1), eq: settingsEq?.value || 'match', volume: Number(settingsVolume?.value || 1.2) })) {
           if (stopped || myRun !== runId) break;
           // Decouple synthesis from playback: synth runs ahead (max ~2.5s of
           // audio queued) instead of waiting for each chunk to finish playing.
