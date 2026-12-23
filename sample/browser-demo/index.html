@@ -156,7 +156,7 @@
     #tts-highlight{position:absolute;top:1px;left:1px;right:1px;bottom:1px;overflow:hidden;pointer-events:none}
     #hlInner{white-space:pre-wrap;word-break:break-word}
     #tts-highlight-wrap.hl-on textarea{color:transparent;background:transparent;caret-color:#16303d}
-    #tts-highlight-wrap.hl-on .hl-word{pointer-events:auto;cursor:pointer}
+    #tts-highlight-wrap.hl-live .hl-word{pointer-events:auto;cursor:text}
     .hl-word{border-radius:4px;padding:0 1px}
     .hl-word.hl-now{background:#F5695D;color:#fff}
     .model-kuih{display:inline-block;width:36px;height:27px;vertical-align:-7px;margin-right:7px;line-height:0}
@@ -1230,13 +1230,14 @@
       hlMode = 'live';
       waveformContainer.style.cursor = 'pointer';
       const wrap = document.getElementById('tts-highlight-wrap');
-      if (wrap) wrap.classList.add('hl-on');
+      if (wrap) wrap.classList.add('hl-on', 'hl-live');
       hlRebuildTimeline();
       if (!hlRaf) hlRaf = requestAnimationFrame(hlTick);
     }
     function stopHighlight() {
       hlActive = false;
       hlMode = '';
+      document.getElementById('tts-highlight-wrap')?.classList.remove('hl-live');
       if (hlRaf) { cancelAnimationFrame(hlRaf); hlRaf = null; }
       for (const sp of hlSpanEls) sp.classList.remove('hl-now');
       hlCurLocal = -1;
@@ -1257,6 +1258,7 @@
       hlActive = true;
       hlCurLocal = -1;
       waveformContainer.style.cursor = 'pointer';
+      document.getElementById('tts-highlight-wrap')?.classList.add('hl-on', 'hl-live');
       hlRebuildTimeline();
       if (!hlRaf) hlRaf = requestAnimationFrame(hlTick);
     }
