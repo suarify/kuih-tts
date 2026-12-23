@@ -645,7 +645,7 @@
     let actx = null, masterGain = null, sources = [], chunks = [];
     let streaming = false, stopped = false, streamedSec = 0, wavUrl = null, runId = 0;
     let pendingDir = 1, pendingDelta = 0, slotEls = null, carouselTimer = null, carouselFinish = null;
-    const SLOT_T = { main: 'translateX(0%) scale(1)', prev: 'translateX(-20%) scale(0.62)', next: 'translateX(20%) scale(0.62)' };
+    const SLOT_T = { main: 'translateX(0%) scale(1)', prev: 'translateX(-20%) translateY(-25%) scale(0.62)', next: 'translateX(20%) translateY(-25%) scale(0.62)' };
     let scrollFrame = -1;
     const FRAME_COUNTS = { yeeling1: 5, yeeling2: 5, yeelian1: 5, yeelian2: 5, yiklun: 10, yiklung: 10, yamini: 10, yashini: 10, yana: 10, yazir: 10, yogesh: 5, yogesh1: 5, yogeshan: 5 };
     const PALETTE = {
@@ -929,7 +929,7 @@
         incoming = L.next; outgoing = L.main; recycled = L.prev;
         setSlot(incoming, SLOT_T.main, 1, 10);
         setSlot(outgoing, SLOT_T.prev, .65, 0);
-        setSlot(recycled, 'translateX(-30%) scale(0.62)', 0, 0);
+        setSlot(recycled, 'translateX(-30%) translateY(-25%) scale(0.62)', 0, 0);
         carouselFinish = () => {
           const nv = VOICES[(currentIndex + 1) % n];
           const rimg = recycled.querySelector('img');
@@ -946,7 +946,7 @@
         incoming = L.prev; outgoing = L.main; recycled = L.next;
         setSlot(incoming, SLOT_T.main, 1, 10);
         setSlot(outgoing, SLOT_T.next, .65, 0);
-        setSlot(recycled, 'translateX(30%) scale(0.62)', 0, 0);
+        setSlot(recycled, 'translateX(30%) translateY(-25%) scale(0.62)', 0, 0);
         carouselFinish = () => {
           const pv = VOICES[(currentIndex - 1 + n) % n];
           const rimg = recycled.querySelector('img');
