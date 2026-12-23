@@ -490,6 +490,12 @@
                   </svg>
                 </button>
               </div>
+              <div class="mt-2 flex justify-end">
+                <button id="settingsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[11px] font-semibold transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></svg>
+                  Settings
+                </button>
+              </div>
               <!-- Model URL + HF token fields (hidden; models are public):
               <div class="mt-2.5 flex flex-wrap items-center gap-2">
                 <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)">
@@ -645,6 +651,39 @@
       <p class="mt-4 text-[9px] leading-snug text-neutral-400">
         Like kuih, languages come in layers — no single character speaks all of them, so switch characters when you need another layer (Yamini for English/BM/Mandarin, Yashini or Yogeshan when Tamil is needed, Yeelian for Hokkien). Each model is only about 1MB, so switching is quick and light.
       </p>
+    </div>
+  </div>
+
+  <!-- Voice settings modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-[92] items-center justify-center p-4 bg-[rgba(22,48,61,0.45)]" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="hand-card bg-white relative w-full max-w-[440px] p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="settingsTitle" class="text-xl font-bold text-neutral-900">Voice settings</h3>
+        <button type="button" id="settingsClose" aria-label="Close" style="font-size:1.4rem;line-height:1;background:none;border:none;cursor:pointer;color:#16303d">×</button>
+      </div>
+      <div class="mt-4 flex flex-col gap-4">
+        <div>
+          <div class="flex justify-between items-baseline"><label for="settingsSpeed" class="font-bold text-sm">Speed</label><span id="speedVal" class="text-sm text-coral-600 font-bold">1.00×</span></div>
+          <input id="settingsSpeed" type="range" min="0.5" max="1.5" step="0.05" value="1" class="w-full" style="accent-color:#E05244">
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline"><label for="settingsPitch" class="font-bold text-sm">Tone (pitch)</label><span id="pitchVal" class="text-sm text-coral-600 font-bold">0.0</span></div>
+          <input id="settingsPitch" type="range" min="-4" max="4" step="0.5" value="0" class="w-full" style="accent-color:#E05244">
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline"><label for="settingsRange" class="font-bold text-sm">Pitch range</label><span id="rangeVal" class="text-sm text-coral-600 font-bold">1.00×</span></div>
+          <input id="settingsRange" type="range" min="0.5" max="1.5" step="0.05" value="1" class="w-full" style="accent-color:#E05244">
+        </div>
+        <div>
+          <label for="settingsEq" class="font-bold text-sm">EQ</label>
+          <select id="settingsEq" class="w-full mt-1 rounded-xl border border-neutral-200 bg-neutral-50/70 px-2.5 py-1.5 text-sm">
+            <option value="match">match</option>
+            <option value="bright">bright</option>
+            <option value="off">off</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="settingsDone" class="mt-5 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-coral-600 hover:bg-coral-700 active:scale-95 text-white text-[11px] sm:text-xs font-semibold shadow-md transition-all">Done</button>
     </div>
   </div>
 
@@ -871,6 +910,9 @@
         }`;
       });
       sizeMeta.textContent = `${cfg.bytes.toLocaleString()} bytes · RTF ${cfg.rtf} · ${cfg.speedX}x realtime`;
+      if (settingsPitch) settingsPitch.value = String(cfg.pitch);
+      if (settingsEq) settingsEq.disabled = !cfg.eq;
+      syncSettingsLabels();
       const mn = document.getElementById('model-name');
       if (mn) { const _v = VOICES[currentIndex], _k = kuihFor(_v); mn.innerHTML = `<span class="model-kuih" title="${_k.name}">${_k.svg}</span>${_v.name} · ${currentSize.toUpperCase()}B`; }
       if (modelUrlInput) modelUrlInput.placeholder = `Model URL (optional) — e.g. ${cfg.file}`;
@@ -1081,6 +1123,27 @@
       if (autoPlay) startSpeech();
     }
 
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsSpeed = document.getElementById('settingsSpeed');
+    const settingsPitch = document.getElementById('settingsPitch');
+    const settingsRange = document.getElementById('settingsRange');
+    const settingsEq = document.getElementById('settingsEq');
+    function syncSettingsLabels() {
+      const sv = document.getElementById('speedVal'), pv = document.getElementById('pitchVal'), rv = document.getElementById('rangeVal');
+      if (sv && settingsSpeed) sv.textContent = Number(settingsSpeed.value).toFixed(2) + '×';
+      if (pv && settingsPitch) { const v = Number(settingsPitch.value); pv.textContent = (v > 0 ? '+' : '') + v.toFixed(1); }
+      if (rv && settingsRange) rv.textContent = Number(settingsRange.value).toFixed(2) + '×';
+    }
+    function openSettings() { syncSettingsLabels(); settingsModal.classList.remove('hidden'); settingsModal.classList.add('flex'); }
+    function closeSettings() { settingsModal.classList.add('hidden'); settingsModal.classList.remove('flex'); }
+    document.getElementById('settingsBtn')?.addEventListener('click', openSettings);
+    document.getElementById('settingsClose')?.addEventListener('click', closeSettings);
+    document.getElementById('settingsDone')?.addEventListener('click', closeSettings);
+    settingsModal?.addEventListener('click', (e) => { if (e.target === settingsModal) closeSettings(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
+    for (const el of [settingsSpeed, settingsPitch, settingsRange]) el?.addEventListener('input', syncSettingsLabels);
+    syncSettingsLabels();
+
     let loadTimer = null, loadIdx = 0;
     function showLoading() {
       const m = document.getElementById('loadModal'), slot = document.getElementById('loadKuih');
@@ -1123,7 +1186,7 @@
         if (stopped || myRun !== runId) return;
         generateBtnText.textContent = 'Streaming…';
         let firstChunk = true;
-        for await (const pcm of tts.stream(text, { pitch: cfg.pitch, eq: 'match' })) {
+        for await (const pcm of tts.stream(text, { speed: Number(settingsSpeed?.value || 1), pitch: Number(settingsPitch?.value ?? cfg.pitch), range: Number(settingsRange?.value || 1), eq: settingsEq?.value || 'match' })) {
           if (stopped || myRun !== runId) break;
           if (firstChunk) { firstChunk = false; hideLoading(); } // model loaded: hand over to streaming playback
           chunks.push(pcm);
