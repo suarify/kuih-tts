@@ -130,6 +130,7 @@
   <style>
     .hand-card{font-family:'Patrick Hand',cursive,sans-serif !important;border:2px solid #16303d !important;border-radius:255px 15px 225px 15px/15px 225px 15px 255px !important;box-shadow:3px 4px 0 rgba(22,48,61,.18) !important}
     .hand-card h3,.hand-card label{font-family:'Architects Daughter',cursive,sans-serif}
+    .kw-hl{color:#E05244;background:#FFE9E5;padding:0 .3em;border-radius:.45em;font-weight:700}
     #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#FBE4DE,#F9F1E7 45%,#E9F1E6);transition:opacity .55s ease}
     #splash.splash-hide{opacity:0;pointer-events:none}
     .splash-kuih{animation:kuihBob 1.6s ease-in-out infinite}
@@ -341,7 +342,7 @@
           </h2>
         </div>
       </div>
-      <p class="text-center text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Malaysian multilingual text-to-speech that runs privately in your browser: English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien. The 1MB models (938K stored weights) speak at up to 31x realtime on low-power edge devices, with no server and no GPU. Free and open source.</p>
+      <p class="text-center text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Malaysian multilingual text-to-speech that runs <strong class="kw-hl">privately</strong> in your browser: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong> and <strong class="kw-hl">Hokkien</strong>. The <strong class="kw-hl">1MB</strong> models (938K stored weights) speak at up to <strong class="kw-hl">31x realtime</strong> on low-power edge devices, with no server and no GPU. <strong class="kw-hl">Free and open source.</strong></p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -367,7 +368,7 @@
                 </h3>
                 <span class="shrink-0 w-2 h-2 rounded-full bg-emerald-400" title="Engine Ready"></span>
               </div>
-              <p id="model-name" class="text-[11px] sm:text-xs font-semibold text-coral-600 mb-1"></p>
+              <p id="model-name" class="text-base sm:text-lg font-semibold text-coral-600 mb-1" style="font-family:'Architects Daughter',cursive"></p>
 
               <!-- Model Size Pills -->
               <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-2.5">
@@ -385,6 +386,7 @@
                 <button data-lang="Tamil" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Tamil</button>
                 <button data-lang="Hokkien" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Hokkien</button>
                 <button data-lang="Singlish" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Singlish</button>
+                <button data-lang="Mix" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Mix</button>
               </div>
 
               <!-- Label & Textarea -->
@@ -604,6 +606,7 @@
       Tamil: 'வணக்கம், நீங்க எப்படி இருக்கீங்க?',
       Hokkien: '汝今仔日欲去佗位？',
       Singlish: 'Already close meh? Can wait lah.',
+      Mix: '我帮你check一下，kalau boleh, I call you back later lah.',
     };
 
     let currentIndex = 0;
@@ -770,10 +773,10 @@
       characterChipsEl.innerHTML = VOICES.map((v, idx) => {
         const isActive = idx === currentIndex;
         return `
-          <button data-index="${idx}" class="voice-chip shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[9px] sm:text-[10.5px] font-semibold transition-all ${
+          <button data-index="${idx}" class="voice-chip shrink-0 inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 px-2 sm:px-2.5 py-1 rounded-full text-[9px] sm:text-[10.5px] font-semibold transition-all ${
             isActive ? 'bg-white text-coral-600 shadow-sm scale-[1.03]' : 'bg-white/25 text-white hover:bg-white/40'
           }">
-            ${v.chipLabel}
+            <img src="${still(v)}" class="w-6 h-6 rounded-full object-cover shrink-0" style="object-position:50% 15%" alt="">${v.chipLabel}
           </button>
         `;
       }).join('');
@@ -814,6 +817,8 @@
       featuredAvatar.innerHTML = avatarImg(active);
       featuredName.textContent = `${active.name} - ${active.label}`;
       featuredDesc.textContent = active.desc;
+      const actChip = characterChipsEl.querySelector(`[data-index="${currentIndex}"]`);
+      if (actChip) characterChipsEl.scrollTo({ left: actChip.offsetLeft - characterChipsEl.clientWidth / 2 + actChip.clientWidth / 2, behavior: 'smooth' });
     }
 
     function ensureCtx() {
@@ -953,6 +958,15 @@
                 : 'bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100'
         }`;
       });
+      document.querySelectorAll('.lang-pill').forEach(pill => {
+        const lang = pill.dataset.lang;
+        const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0];
+        const idx = { Malay: 1, Chinese: 2, Tamil: 3, Hokkien: 4 }[lang];
+        const ok = lang === 'Mix' ? !!(sup[0] && sup[1] && sup[2])
+          : lang === 'Singlish' ? !!sup[0] : !!sup[idx];
+        pill.disabled = !ok;
+        pill.style.opacity = ok ? '1' : '.4';
+      });
       syncSizePills();
       renderVoiceSelectors();
       if (autoPlay) startSpeech();
@@ -1046,6 +1060,7 @@
 
     document.querySelectorAll('.lang-pill').forEach(pill => {
       pill.addEventListener('click', () => {
+        if (pill.disabled) return;
         const lang = pill.dataset.lang;
         document.querySelectorAll('.lang-pill').forEach(p => {
           const isActive = p === pill;
@@ -1073,8 +1088,8 @@
 
     document.getElementById('swipe-prev').addEventListener('click', () => selectVoice(currentIndex - 1));
     document.getElementById('swipe-next').addEventListener('click', () => selectVoice(currentIndex + 1));
-    document.getElementById('chip-prev').addEventListener('click', () => selectVoice(currentIndex - 1));
-    document.getElementById('chip-next').addEventListener('click', () => selectVoice(currentIndex + 1));
+    document.getElementById('chip-prev').addEventListener('click', () => characterChipsEl.scrollBy({ left: -180, behavior: 'smooth' }));
+    document.getElementById('chip-next').addEventListener('click', () => characterChipsEl.scrollBy({ left: 180, behavior: 'smooth' }));
 
     document.addEventListener('keydown', (e) => {
       if (document.activeElement === ttsInput) return;
