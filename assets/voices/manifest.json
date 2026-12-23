@@ -1,0 +1,318 @@
+{
+ "yeeling/yeeling1": {
+  "source": "yeeling/yeeling1.png",
+  "grid": [
+   5,
+   1
+  ],
+  "frames": 5,
+  "canvas": [
+   269,
+   415
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp"
+  ],
+  "still_frame": 1,
+  "still": "yeeling1-still.webp",
+  "animated": "yeeling1.webp"
+ },
+ "yeeling/yeeling2": {
+  "source": "yeeling/yeeling2.png",
+  "grid": [
+   5,
+   1
+  ],
+  "frames": 5,
+  "canvas": [
+   269,
+   422
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp"
+  ],
+  "still_frame": 3,
+  "still": "yeeling2-still.webp",
+  "animated": "yeeling2.webp"
+ },
+ "yeeling/yeelian1": {
+  "source": "yeeling/yeelian1.png",
+  "grid": [
+   5,
+   1
+  ],
+  "frames": 5,
+  "canvas": [
+   269,
+   421
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp"
+  ],
+  "still_frame": 2,
+  "still": "yeelian1-still.webp",
+  "animated": "yeelian1.webp"
+ },
+ "yeeling/yeelian2": {
+  "source": "yeeling/yeelian2.png",
+  "grid": [
+   5,
+   1
+  ],
+  "frames": 5,
+  "canvas": [
+   269,
+   419
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp"
+  ],
+  "still_frame": 1,
+  "still": "yeelian2-still.webp",
+  "animated": "yeelian2.webp"
+ },
+ "yiklun/yiklun": {
+  "source": "yiklun/yiklun.png",
+  "grid": [
+   5,
+   2
+  ],
+  "frames": 10,
+  "canvas": [
+   235,
+   378
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp",
+   "frame-06.webp",
+   "frame-07.webp",
+   "frame-08.webp",
+   "frame-09.webp",
+   "frame-10.webp"
+  ],
+  "still_frame": 3,
+  "still": "yiklun-still.webp",
+  "animated": "yiklun.webp"
+ },
+ "yiklun/yiklung": {
+  "source": "yiklun/yiklung.png",
+  "grid": [
+   5,
+   2
+  ],
+  "frames": 10,
+  "canvas": [
+   245,
+   378
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp",
+   "frame-06.webp",
+   "frame-07.webp",
+   "frame-08.webp",
+   "frame-09.webp",
+   "frame-10.webp"
+  ],
+  "still_frame": 3,
+  "still": "yiklung-still.webp",
+  "animated": "yiklung.webp"
+ },
+ "yamini/yamini": {
+  "source": "yamini/yamini.png",
+  "grid": [
+   5,
+   2
+  ],
+  "frames": 10,
+  "canvas": [
+   242,
+   352
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp",
+   "frame-06.webp",
+   "frame-07.webp",
+   "frame-08.webp",
+   "frame-09.webp",
+   "frame-10.webp"
+  ],
+  "still_frame": 3,
+  "still": "yamini-still.webp",
+  "animated": "yamini.webp"
+ },
+ "yashini/yashini": {
+  "source": "yamini/yashini.png",
+  "grid": [
+   5,
+   2
+  ],
+  "frames": 10,
+  "canvas": [
+   243,
+   352
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp",
+   "frame-06.webp",
+   "frame-07.webp",
+   "frame-08.webp",
+   "frame-09.webp",
+   "frame-10.webp"
+  ],
+  "still_frame": 3,
+  "still": "yashini-still.webp",
+  "animated": "yashini.webp"
+ },
+ "yana/yana": {
+  "source": "yana/yana.png",
+  "grid": [
+   5,
+   2
+  ],
+  "frames": 10,
+  "canvas": [
+   232,
+   342
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp",
+   "frame-06.webp",
+   "frame-07.webp",
+   "frame-08.webp",
+   "frame-09.webp",
+   "frame-10.webp"
+  ],
+  "still_frame": 3,
+  "still": "yana-still.webp",
+  "animated": "yana.webp"
+ },
+ "yazir/yazir": {
+  "source": "yazir/yazir.png",
+  "grid": [
+   5,
+   2
+  ],
+  "frames": 10,
+  "canvas": [
+   242,
+   378
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp",
+   "frame-06.webp",
+   "frame-07.webp",
+   "frame-08.webp",
+   "frame-09.webp",
+   "frame-10.webp"
+  ],
+  "still_frame": 3,
+  "still": "yazir-still.webp",
+  "animated": "yazir.webp"
+ },
+ "yogesh/yogesh": {
+  "source": "yogesh/yogesh.png",
+  "grid": [
+   5,
+   1
+  ],
+  "frames": 5,
+  "canvas": [
+   205,
+   525
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp"
+  ],
+  "still_frame": 3,
+  "still": "yogesh-still.webp",
+  "animated": "yogesh.webp"
+ },
+ "yogesh/yogesh1": {
+  "source": "yogesh/yogesh1.png",
+  "grid": [
+   5,
+   1
+  ],
+  "frames": 5,
+  "canvas": [
+   269,
+   685
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp"
+  ],
+  "still_frame": 3,
+  "still": "yogesh1-still.webp",
+  "animated": "yogesh1.webp"
+ },
+ "yogeshan/yogeshan": {
+  "source": "yogesh/yogeshan.png",
+  "grid": [
+   5,
+   1
+  ],
+  "frames": 5,
+  "canvas": [
+   269,
+   684
+  ],
+  "files": [
+   "frame-01.webp",
+   "frame-02.webp",
+   "frame-03.webp",
+   "frame-04.webp",
+   "frame-05.webp"
+  ],
+  "still_frame": 3,
+  "still": "yogeshan-still.webp",
+  "animated": "yogeshan.webp"
+ }
+}

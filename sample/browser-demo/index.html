@@ -43,6 +43,7 @@ textarea{width:100%;font-size:1.15rem}
       <label>HF token (optional) <input id="hfToken" type="password" style="width:180px" placeholder="hf_..."></label>
     </div>
     <p class="muted" style="margin:0 0 14px">The Kuih repos are private. Paste a direct model URL (or an HF token to fetch from the listed repo) before generating. The ONNX file is cached in memory after the first load.</p>
+    <div style="text-align:center;margin-bottom:12px"><img id="charImg" alt="Kuih voice character" style="height:230px;object-fit:contain"></div>
 
     <label for="text" class="font-heading" style="font-size:1.15rem;font-weight:700">What should Kuih say?</label>
     <textarea id="text" rows="3">我帮你check一下，kalau boleh, I call you back later lah.</textarea>
@@ -89,6 +90,11 @@ for (const [key, info] of Object.entries(VOICES)) {
   const o = document.createElement('option'); o.value = key; o.textContent = info.name; voiceSel.appendChild(o);
 }
 voiceSel.value = DEFAULT_VOICE;
+const CHAR = { yeeling:['yeeling','yeeling1'], yiklun:['yiklun','yiklun'], yamini:['yamini','yamini'], yogesh:['yogesh','yogesh1'], yana:['yana','yana'], yazir:['yazir','yazir'], yashini:['yashini','yashini'], yogeshan:['yogeshan','yogeshan'] };
+function setChar(animated) {
+  const c = CHAR[voiceSel.value]; if (!c) return;
+  $('#charImg').src = `../../assets/voices/${c[0]}/${animated ? c[1] + '.webp' : c[1] + '-still.webp'}`;
+}
 function sync() {
   const info = VOICES[voiceSel.value], size = $('#size').value;
   const has9 = !!info.sizes['9m'];
@@ -98,6 +104,7 @@ function sync() {
   $('#modelMeta').textContent = `${cfg.bytes.toLocaleString()} bytes · ${cfg.repo}/${cfg.file}`;
   $('#pitch').value = String(cfg.pitch);
   $('#eq').disabled = !cfg.eq;
+  setChar(false);
 }
 voiceSel.onchange = sync; $('#size').onchange = sync; sync();
 
@@ -107,7 +114,7 @@ function stopAudio() {
   for (const s of sources) { try { s.stop(); } catch {} }
   sources = []; playing = false;
 }
-$('#stop').onclick = stopAudio;
+$('#stop').onclick = () => { stopAudio(); setChar(false); };
 function drawWave(level = 0) {
   const c = $('#wave'), box = c.getBoundingClientRect();
   const dpr = window.devicePixelRatio || 1;
@@ -163,6 +170,7 @@ $('#go').onclick = async () => {
     const tts = await loadTTS({ voice, size, modelUrl: url, hfToken });
     const loadMs = Math.round(performance.now() - t0);
     $('#status').textContent = `Model loaded in ${loadMs} ms · streaming…`;
+    setChar(true);
     let firstMs = null, total = 0;
     for await (const pcm of tts.stream(line, {
       speed: Number($('#speed').value), pitch: Number($('#pitch').value),
@@ -186,7 +194,7 @@ $('#go').onclick = async () => {
   } catch (e) {
     $('#status').textContent = 'Error: ' + (e?.message || e);
     console.error(e);
-  } finally { btn.disabled = false; }
+  } finally { btn.disabled = false; setChar(false); }
 };
 
 $('#download').onclick = () => {
