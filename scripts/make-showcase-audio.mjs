@@ -14,8 +14,8 @@ const SHOWCASE = {
   yazir: 'Alhamdulillah, selamat pagi semua... Hari ini cuaca baik betul, sesuai sangat pekena teh tarik panas-panas!',
   yashini: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? ... இன்னைக்கு மழை ரொம்ப ஜாஸ்தி, ஜாக்கிரதையா வாங்க!',
   yogeshan: 'வணக்கம் machan... நாளைக்கு kita jumpa di stesen, jangan lambat okay? Boleh吗？',
-  yeelian: '汝今仔日欲去佗位？... 汝食飽未？',
-  yiklung: '汝食飽未？汝今仔日欲去佗位？',
+  yeelian: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？',
+  yiklung: '汝食飽未？若未食，我煮好食的粿條互汝食！我今仔日真歡喜，因為今仔日天氣真好，明仔載我閣欲去巴剎買菜。',
 };
 
 mkdirSync(new URL('../docs/audio/', import.meta.url), { recursive: true });

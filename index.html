@@ -133,7 +133,8 @@
     #model-badge-btn{display:none !important;animation:badgeBlink 2.2s ease-in-out infinite}
     @keyframes badgeBlink{0%,100%{box-shadow:0 0 0 0 rgba(245,105,93,.45)}50%{box-shadow:0 0 0 9px rgba(245,105,93,0)}}
     #searchModal .hand-card{border-color:rgba(22,48,61,.35) !important;background-image:repeating-linear-gradient(180deg,rgba(249,213,207,.35) 0 22px,rgba(255,243,238,.35) 22px 44px,rgba(191,227,192,.28) 44px 66px,rgba(255,243,238,.35) 66px 88px)}
-    #infoModal .hand-card{border-color:rgba(38,92,54,.16) !important;background-image:repeating-linear-gradient(180deg,rgba(211,238,211,.14) 0 20px,rgba(255,255,255,.32) 20px 40px,rgba(175,224,178,.1) 40px 60px,rgba(255,255,255,.32) 60px 80px)}
+    #infoModal .hand-card{border-color:rgba(120,72,40,.22) !important;background-image:repeating-linear-gradient(180deg,rgba(240,150,140,.20) 0 18px,rgba(255,255,255,.42) 18px 36px,rgba(246,196,69,.22) 36px 54px,rgba(255,255,255,.42) 54px 72px,rgba(150,205,150,.18) 72px 90px,rgba(255,255,255,.42) 90px 108px,rgba(180,130,90,.16) 108px 126px,rgba(255,255,255,.42) 126px 144px);background-size:100% 288px;animation:infoLapisShift 14s linear infinite}
+    @keyframes infoLapisShift{from{background-position:0 0}to{background-position:0 144px}}
     .info-bar-row{display:flex;align-items:center;gap:.5rem;font-size:11px;color:#16303d}
     .info-bar{height:12px;border-radius:6px;border:1.5px solid #16303d;flex:none}
     .kw-chip{display:inline-block;padding:.1rem .5rem;border-radius:999px;border:1.5px solid #265c36;background:rgba(255,255,255,.85);color:#265c36;font-size:10px;font-weight:700}
@@ -355,11 +356,6 @@
           </span>
           <span style="opacity:.01">1MB · 938K MODEL</span>
         </button>
-        <button id="info-btn" class="inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors" aria-label="About Kuih TTS">
-          <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>
-          </svg>
-        </button>
         <button id="search-btn" class="inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors" aria-label="Search">
           <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
@@ -382,6 +378,12 @@
 
         <!-- Right Headline -->
         <div class="text-right flex flex-col items-end">
+          <div class="flex items-center gap-1.5">
+          <button id="info-btn" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors shrink-0" aria-label="About Kuih TTS">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
           <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-10px;position:relative;top:-7px;z-index:5" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
             <ellipse cx="75" cy="50" rx="68" ry="6" fill="#ffffff" opacity="0.9"/>
             <g class="splash-kuih">
@@ -410,6 +412,7 @@
             <path d="M48 8 l0 9 M43.5 12.5 l9 0" stroke="#F5695D" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
             <path d="M100 6 l0 9 M95.5 10.5 l9 0" stroke="#F5695D" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
           </svg>
+          </div>
           <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-end gap-0.5 sm:gap-3">
             <p class="font-script text-[13px] sm:text-[20px] lg:text-[23px] text-neutral-900 leading-none">Taste the</p>
             <h2 class="font-display text-[17px] sm:text-[26px] lg:text-[40px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
@@ -788,8 +791,8 @@
           </select>
         </div>
         <div>
-          <div class="flex justify-between items-baseline"><label for="settingsVolume" class="font-bold text-sm">Volume</label><span id="volumeVal" class="text-sm text-coral-600 font-bold">120%</span></div>
-          <input id="settingsVolume" type="range" min="0.5" max="1.5" step="0.05" value="1.2" class="w-full" style="accent-color:#E05244">
+          <div class="flex justify-between items-baseline"><label for="settingsVolume" class="font-bold text-sm">Volume</label><span id="volumeVal" class="text-sm text-coral-600 font-bold">125%</span></div>
+          <input id="settingsVolume" type="range" min="0.5" max="1.5" step="0.05" value="1.25" class="w-full" style="accent-color:#E05244">
         </div>
       </div>
       <button type="button" id="settingsDone" class="mt-5 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-coral-600 hover:bg-coral-700 active:scale-95 text-white text-[11px] sm:text-xs font-semibold shadow-md transition-all">Done</button>
@@ -847,9 +850,9 @@
 
     const VOICES = [
       { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Chinese', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
-      { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '汝今仔日欲去佗位？' },
+      { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？' },
       { key: 'yiklun', name: 'Yiklun', kuih: 'serimuka', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?' },
-      { key: 'yiklung', name: 'Yiklung', kuih: 'apam', label: 'M-Hokkien', chipLabel: 'M-Hokkien (Yiklung)', desc: '1M Hokkien voice · RTF 0.056', lang: 'Hokkien', sample: '汝今仔日欲去佗位？', char: ['yiklun', 'yiklung'] },
+      { key: 'yiklung', name: 'Yiklung', kuih: 'apam', label: 'M-Hokkien', chipLabel: 'M-Hokkien (Yiklung)', desc: '1M Hokkien voice · RTF 0.056', lang: 'Hokkien', sample: '汝食飽未？若未食，我煮好食的粿條互汝食！我今仔日真歡喜，因為今仔日天氣真好，明仔載我閣欲去巴剎買菜。', char: ['yiklun', 'yiklung'] },
       { key: 'yamini', name: 'Yamini', kuih: 'achu', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Already close meh? Can wait lah, 我等下check一下好吗？' },
       { key: 'yashini', name: 'Yashini', kuih: 'murukku', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1M voice · RTF 0.033 · Tamil', lang: 'Tamil', sample: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? Kalau boleh, 我等下call你。' },
       { key: 'yogesh', name: 'Yogesh', kuih: 'ladu', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
@@ -863,7 +866,7 @@
       Malay: 'Alhamdulillah, waalaikumsalam warahmatullahi wabarakatuh... Hujan lebat betul hari ini, jalan pun sesak sangat! Awak dah makan ke belum? Kalau belum, jom singgah kejap, saya belanja teh tarik satu!',
       Chinese: '明天早上十点，我们在楼下见，可以吗？... 记得带伞哦，今天可能会下雨！然后我们一起去吃好吃的，好不好？',
       Tamil: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? ... இன்னைக்கு மழை ரொம்ப ஜாஸ்தி, ஜாக்கிரதையா வாங்க!',
-      Hokkien: '汝今仔日欲去佗位？... 汝食饱未？',
+      Hokkien: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？',
       Singlish: 'Aiyah, closing already meh? Can wait lah, shop close soon leh... You want takeaway or not hor? Confirm nice one lor, very cheap mah! Wah, really sia!',
       Mix: '我帮你check一下... kalau boleh, I call you back later lah. Alhamdulillah, semua okay mah! You want takeaway or not?',
     };
@@ -1335,7 +1338,7 @@
         let firstChunk = true;
         let playAt = 0, cumSec = 0;
         const ctx0 = ensureCtx();
-        for await (const pcm of tts.stream(text, { speed: Number(settingsSpeed?.value || 1), pitch: Number(settingsPitch?.value ?? cfg.pitch), range: Number(settingsRange?.value || 1), eq: settingsEq?.value || 'match', volume: Number(settingsVolume?.value || 1.2) })) {
+        for await (const pcm of tts.stream(text, { speed: Number(settingsSpeed?.value || 1), pitch: Number(settingsPitch?.value ?? cfg.pitch), range: Number(settingsRange?.value || 1), eq: settingsEq?.value || 'match', volume: Number(settingsVolume?.value || 1.25) })) {
           if (stopped || myRun !== runId) break;
           // Decouple synthesis from playback: synth runs ahead (max ~2.5s of
           // audio queued) instead of waiting for each chunk to finish playing.
