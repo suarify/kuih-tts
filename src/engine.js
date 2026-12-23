@@ -36,7 +36,8 @@ async function fetchBytes(url, { token, progressCallback } = {}) {
   const headers = {};
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(url, { headers });
-  if (!res.ok) throw new Error(`Failed to fetch model (${res.status}) from ${url}`);
+  if (!res.ok) throw new Error(`Failed to fetch model (${res.status}) from ${url}` +
+    (res.status === 401 || res.status === 403 ? ' — this repo may be private: pass hfToken or a direct modelUrl' : ''));
   const total = Number(res.headers.get('content-length') || 0);
   if (progressCallback && res.body?.getReader) {
     const reader = res.body.getReader();

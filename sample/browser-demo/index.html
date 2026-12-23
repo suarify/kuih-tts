@@ -322,6 +322,7 @@
                 <button data-lang="Malay" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-[#FFF0EE] text-coral-600 border-coral-500/30">Malay</button>
                 <button data-lang="Chinese" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Chinese</button>
                 <button data-lang="Tamil" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Tamil</button>
+                <button data-lang="Hokkien" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Hokkien</button>
                 <button data-lang="Singlish" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Singlish</button>
               </div>
 
@@ -504,7 +505,7 @@
     import { loadTTS, encodeWav, concatFloat32, VOICES as PKG_VOICES } from '../../src/index.js';
 
     const CHAR = {
-      yeeling: ['yeeling', 'yeeling1'], yiklun: ['yiklun', 'yiklun'],
+      yeeling: ['yeeling', 'yeeling1'], yeelian: ['yeeling', 'yeelian1'], yiklun: ['yiklun', 'yiklun'],
       yamini: ['yamini', 'yamini'], yogesh: ['yogesh', 'yogesh1'],
       yana: ['yana', 'yana'], yazir: ['yazir', 'yazir'],
       yashini: ['yashini', 'yashini'], yogeshan: ['yogeshan', 'yogeshan'],
@@ -514,6 +515,7 @@
 
     const VOICES = [
       { key: 'yeeling', name: 'Yeeling', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Chinese', sample: '明天早上十点，我们在楼下见，可以吗？' },
+      { key: 'yeelian', name: 'Yeelian', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '汝今仔日欲去佗位？' },
       { key: 'yiklun', name: 'Yiklun', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen.' },
       { key: 'yamini', name: 'Yamini', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Vanakkam! Want some fresh jalebi and hot masala chai this evening?' },
       { key: 'yogesh', name: 'Yogesh', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Dei macha, listen to this voice quality. One megabyte only, power ah!' },
@@ -527,6 +529,7 @@
       Malay: 'Kalau hujan nanti, saya ambil awak dekat stesen.',
       Chinese: '明天早上十点，我们在楼下见，可以吗？',
       Tamil: 'வணக்கம், நீங்க எப்படி இருக்கீங்க?',
+      Hokkien: '汝今仔日欲去佗位？',
       Singlish: 'Already close meh? Can wait lah.',
     };
 
@@ -539,6 +542,7 @@
     let streaming = false, stopped = false, streamedSec = 0, wavUrl = null, runId = 0;
     const LANGS = {
       yeeling: 'English · Bahasa Malaysia · Mandarin',
+      yeelian: 'Hokkien (Hanzi)',
       yiklun: 'English · Bahasa Malaysia · Mandarin',
       yamini: 'English · Bahasa Malaysia · Mandarin',
       yogesh: 'English · Bahasa Malaysia · Mandarin',
@@ -647,15 +651,21 @@
     }
 
     function syncSizePills() {
-      const cfg = PKG_VOICES[VOICES[currentIndex].key].sizes[currentSize];
+      const sizes0 = PKG_VOICES[VOICES[currentIndex].key].sizes;
+      if (!sizes0[currentSize]) currentSize = Object.keys(sizes0)[0];
+      const cfg = sizes0[currentSize];
       document.querySelectorAll('.size-pill').forEach((p) => {
         const on = p.dataset.size === currentSize;
+        const dis = !sizes0[p.dataset.size];
+        p.disabled = dis;
+        p.style.opacity = dis ? '.45' : '1';
         p.className = `size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all ${
           on ? 'bg-[#FFF0EE] text-coral-600 border-coral-500/30'
              : 'bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100'
         }`;
       });
       sizeMeta.textContent = `${cfg.bytes.toLocaleString()} bytes · RTF ${cfg.rtf} · ${cfg.speedX}x realtime`;
+      if (modelUrlInput) modelUrlInput.placeholder = `Model URL (optional) — e.g. ${cfg.file}`;
     }
 
     function renderVoiceSelectors() {
@@ -829,7 +839,7 @@
         }
       } catch (e) {
         if (myRun !== runId) return;
-        showToast('Error: ' + (e?.message || e));
+        showToast(/401|403/.test(e?.message || '') ? 'Model is private (401): add an HF token or paste a direct model URL, then Generate again.' : 'Error: ' + (e?.message || e));
         console.error(e);
       } finally {
         if (myRun === runId) {

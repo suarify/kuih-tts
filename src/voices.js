@@ -25,6 +25,12 @@ export const VOICES = Object.freeze({
       '9m': size(R9Y('0.3'), 'yeeling_v0.3_int8.onnx', 9270946, 1, false, 0.043, 23.3),
     }),
   }),
+  yeelian: Object.freeze({
+    name: 'Yeelian', gender: 'female', tamil: false, hokkien: true,
+    sizes: Object.freeze({
+      '9m': size('Suarify/kuih-tts-9mb-hokkien-yeelian-v0.1', 'yeelian_v1_int8.onnx', 9270946, 0, false, 0.044, 22.9),
+    }),
+  }),
   yiklun: Object.freeze({
     name: 'Yiklun', gender: 'male', tamil: false,
     sizes: Object.freeze({
@@ -93,10 +99,14 @@ export function resolveVoice(voice = DEFAULT_VOICE, sizeName) {
   const keyRaw = String(voice).toLowerCase();
   const aliased = VOICE_ALIASES[keyRaw];
   const key = aliased || keyRaw;
-  const sizeKey = aliased && sizeName === undefined ? '2m' : String(sizeName || DEFAULT_SIZE).toLowerCase();
+  let sizeKey = aliased && sizeName === undefined ? '2m' : String(sizeName || DEFAULT_SIZE).toLowerCase();
   const info = VOICES[key];
   if (!info) throw new Error(`Unknown voice "${voice}". Choose one of: ${Object.keys(VOICES).join(', ')}`);
-  const cfg = info.sizes[sizeKey];
+  let cfg = info.sizes[sizeKey];
+  if (!cfg && Object.keys(info.sizes).length === 1) {
+    sizeKey = Object.keys(info.sizes)[0];
+    cfg = info.sizes[sizeKey];
+  }
   if (!cfg) {
     throw new Error(`Unknown size "${sizeName}" for ${info.name}. Available: ${Object.keys(info.sizes).join(', ')}`);
   }
@@ -109,6 +119,7 @@ export function listVoices() {
     name: info.name,
     gender: info.gender,
     tamil: info.tamil,
+    hokkien: !!info.hokkien,
     sizes: Object.fromEntries(Object.entries(info.sizes).map(([s, c]) => [s, {
       repo: c.repo, file: c.file, bytes: c.bytes, pitch: c.pitch, eq: c.eq,
       rtf: c.rtf, speedX: c.speedX, card: c.card,

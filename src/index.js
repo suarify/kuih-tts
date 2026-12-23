@@ -43,7 +43,7 @@ export class KuihTTS {
     const { ort, session, provider: used } = await createSession(effCfg, {
       modelUrl, modelPath, hfToken, provider, wasmPaths, progressCallback,
     });
-    const rules = frontend || await createFrontend({ tamil: info.tamil });
+    const rules = frontend || await createFrontend({ tamil: info.tamil, hokkien: !!info.hokkien });
     const inst = new KuihTTS({
       ort, session, provider: used, key, sizeKey, cfg: effCfg, info,
       frontend: rules,

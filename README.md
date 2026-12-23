@@ -3,7 +3,8 @@
 Malaysian rojak text-to-speech in the browser or Node.js. Runs Suarify's
 Kuih TTS ONNX voices locally (onnxruntime-web WASM in browsers,
 onnxruntime-node CPU in Node): Singlish, Bahasa Malaysia, Mandarin, code
-switching, plus experimental Tamil on Yashini/Yogeshan. No Python server.
+switching, plus experimental Tamil on Yashini/Yogeshan and a pure-Hokkien
+Yeelian voice. No Python server.
 
 ## Install
 
@@ -48,6 +49,7 @@ Standardized names: `kuih-tts-<size>-<voice>-<version>`.
 | Voice | Sizes (standardized) | Graph RTF / speed* (1M · 2M · 9M) |
 | --- | --- | --- |
 | Yeeling | `kuih-tts-1m-yeeling-0.1`, `kuih-tts-2m-yeeling-0.1`, `kuih-tts-9m-yeeling-0.3` | 0.033 · 30.4× · 0.039 · 25.9× · 0.043 · 23.3× realtime |
+| Yeelian (+ Hokkien) | `kuih-tts-9m-yeelian-1.0` | 0.044 · 22.9× realtime |
 | Yiklun | `kuih-tts-1m-yiklun-0.1`, `kuih-tts-2m-yiklun-0.1`, `kuih-tts-9m-yiklun-1.0` | 0.040 · 24.8× · 0.047 · 21.2× · 0.049 · 20.4× |
 | Yamini | `kuih-tts-1m-yamini-0.1`, `kuih-tts-2m-yamini-0.1`, `kuih-tts-9m-yamini-1.0` | 0.032 · 31.6× · 0.041 · 24.6× · 0.043 · 23.5× |
 | Yogesh | `kuih-tts-1m-yogesh-0.1`, `kuih-tts-2m-yogesh-0.1`, `kuih-tts-9m-yogesh-1.0` | 0.040 · 25.1× · 0.047 · 21.3× · 0.051 · 19.8× |
@@ -91,6 +93,8 @@ Kokoro v1.1 vocab mapping, and the inference-time `local_layer` rules
 
 - Mandarin tone 2 may not rise enough; check numbers, negation and language switches by ear.
 - Tamil script support on Yashini/Yogeshan is experimental (script romanized into Malay letter rules).
+- Yeelian takes Hokkien in Hanzi; simplified-only characters not in the
+  dictionary are reported as errors (same as the Python frontend without OpenCC).
 - No acted emotion or style control; `pitch`/`range` scale pitch inside the graph and do not fix tones.
 - Synthetic speech should be disclosed to listeners.
 

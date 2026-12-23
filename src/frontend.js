@@ -7,7 +7,11 @@ export function splitSentences(text) {
   return String(text || '').split(/(?<=[.!?…。！？])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
 }
 
-let enPromise, zhPromise;
+let enPromise, zhPromise, hokkienPromise;
+async function getHokkien() {
+  if (!hokkienPromise) hokkienPromise = import('./g2p/hokkien.js').then((m) => m.createHokkienFrontend());
+  return hokkienPromise;
+}
 async function getEn() {
   if (!enPromise) enPromise = import('./g2p/en.js').then((m) => m.createEnG2P());
   return enPromise;
@@ -17,7 +21,8 @@ async function getZh() {
   return zhPromise;
 }
 
-export async function createFrontend({ tamil = false, enEngine, zhEngine, ...opts } = {}) {
+export async function createFrontend({ tamil = false, hokkien = false, enEngine, zhEngine, ...opts } = {}) {
+  if (hokkien) return getHokkien();
   const [en, zh] = await Promise.all([
     enEngine || getEn(),
     zhEngine || getZh(),
@@ -25,6 +30,12 @@ export async function createFrontend({ tamil = false, enEngine, zhEngine, ...opt
   return new RojakG2P({ ...opts, tamil, enEngine: en, zhEngine: zh });
 }
 
-export function createFrontendSync({ tamil = false, enEngine, zhEngine, ...opts } = {}) {
+export function createFrontendSync({ tamil = false, hokkien = false, hokkienFrontend, enEngine, zhEngine, ...opts } = {}) {
+  if (hokkien) {
+    if (!hokkienFrontend) throw new Error('createFrontendSync({ hokkien: true }) requires a hokkienFrontend instance');
+    return hokkienFrontend;
+  }
   return new RojakG2P({ ...opts, tamil, enEngine, zhEngine });
 }
+
+export { createHokkienFrontend } from './g2p/hokkien.js';
