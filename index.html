@@ -328,8 +328,8 @@
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <button id="search-btn" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors" aria-label="Search">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="search-btn" class="inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors" aria-label="Search">
+          <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
           </svg>
         </button>
@@ -344,9 +344,33 @@
         </button>
         -->
 
-        <!-- Jumping Malaysian kuih above the 1MB badge: lapis, ondeh-ondeh, ang ku -->
-        <span class="inline-flex flex-col items-center shrink-0">
-          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-7px" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
+
+        <!-- 1MB 938K MODEL Badge -->
+        <button id="model-badge-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-coral-500/40 bg-[#FFF4F2] hover:bg-[#FFE9E5] text-coral-600 text-[10px] sm:text-[11px] font-bold tracking-wide uppercase transition-colors">
+          <span class="w-4 h-4 rounded-full bg-coral-500 text-white inline-flex items-center justify-center">
+            <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L4 6v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V6l-8-4z"/>
+            </svg>
+          </span>
+          <span>1MB · 938K MODEL</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. HERO TYPOGRAPHY HEADER -->
+    <section id="hero" class="relative px-4 sm:px-8 lg:px-10 pt-2 pb-5 sm:pb-7">
+      <div class="flex items-end justify-between gap-2">
+        <!-- Left Headline -->
+        <div class="text-left">
+          <p class="font-script text-2xl sm:text-4xl lg:text-[42px] text-neutral-900 leading-none mb-1">Own the</p>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[72px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
+            KUIH TTS
+          </h1>
+        </div>
+
+        <!-- Right Headline -->
+        <div class="text-right flex flex-col items-end">
+          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-10px;position:relative;z-index:5" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
             <ellipse cx="75" cy="50" rx="68" ry="6" fill="#ffffff" opacity="0.9"/>
             <g class="splash-kuih">
               <rect x="8" y="14" width="34" height="32" rx="4" fill="#fff" stroke="#16303d" stroke-width="1.8"/>
@@ -374,37 +398,12 @@
             <path d="M48 8 l0 9 M43.5 12.5 l9 0" stroke="#F5695D" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
             <path d="M100 6 l0 9 M95.5 10.5 l9 0" stroke="#F5695D" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
           </svg>
-
-        <!-- 1MB 938K MODEL Badge -->
-        <button id="model-badge-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-coral-500/40 bg-[#FFF4F2] hover:bg-[#FFE9E5] text-coral-600 text-[10px] sm:text-[11px] font-bold tracking-wide uppercase transition-colors">
-          <span class="w-4 h-4 rounded-full bg-coral-500 text-white inline-flex items-center justify-center">
-            <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2L4 6v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V6l-8-4z"/>
-            </svg>
-          </span>
-          <span>1MB · 938K MODEL</span>
-        </button>
-        </span>
-      </div>
-    </header>
-
-    <!-- 2. HERO TYPOGRAPHY HEADER -->
-    <section id="hero" class="relative px-4 sm:px-8 lg:px-10 pt-2 pb-5 sm:pb-7">
-      <div class="flex items-end justify-between gap-2">
-        <!-- Left Headline -->
-        <div class="text-left">
-          <p class="font-script text-2xl sm:text-4xl lg:text-[42px] text-neutral-900 leading-none mb-1">Own the</p>
-          <h1 class="font-display text-3xl sm:text-5xl lg:text-[72px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
-            KUIH TTS
-          </h1>
-        </div>
-
-        <!-- Right Headline -->
-        <div class="text-right flex flex-col sm:flex-row sm:items-baseline sm:justify-end gap-0.5 sm:gap-3">
-          <p class="font-script text-2xl sm:text-4xl lg:text-[42px] text-neutral-900 leading-none">Feel the</p>
-          <h2 class="font-display text-3xl sm:text-5xl lg:text-[72px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
-            VOICE
-          </h2>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-end gap-0.5 sm:gap-3">
+            <p class="font-script text-[13px] sm:text-[20px] lg:text-[23px] text-neutral-900 leading-none">Feel the</p>
+            <h2 class="font-display text-[17px] sm:text-[26px] lg:text-[40px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
+              VOICE
+            </h2>
+          </div>
         </div>
       </div>
       <!--
@@ -638,11 +637,17 @@
         </div>
       </div>
     </main>
-    <footer class="max-w-3xl mx-auto px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-neutral-500">
+    <footer class="max-w-3xl px-4 pb-8 pt-2 text-left text-[11px] leading-relaxed text-neutral-500">
+      <div class="flex items-center gap-2 mb-2">
+        <a href="https://www.npmjs.com/package/@suarify/kuih-tts" target="_blank" rel="noopener" title="npm: @suarify/kuih-tts" aria-label="npm package" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/80 border border-neutral-200 shadow-sm hover:scale-105 transition"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/npm.svg" width="17" height="17" alt="npm"></a>
+        <a href="https://github.com/suarify/kuih-tts-js" target="_blank" rel="noopener" title="GitHub: suarify/kuih-tts-js" aria-label="GitHub repository" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/80 border border-neutral-200 shadow-sm hover:scale-105 transition"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg" width="17" height="17" alt="GitHub"></a>
+        <a href="https://huggingface.co/spaces/Suarify/kuih-tts" target="_blank" rel="noopener" title="Hugging Face Space" aria-label="Hugging Face Space" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/80 border border-neutral-200 shadow-sm hover:scale-105 transition"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="5" fill="#FFD21E"/><circle cx="9" cy="12" r="1.6" fill="#111"/><circle cx="15" cy="12" r="1.6" fill="#111"/><path d="M9 15.5 Q12 17.5 15 15.5" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+      </div>
       Disclaimer: all character images shown here are AI-generated, and all voices are synthetic mash-ups. Any resemblance to real people is purely coincidental.
       <p class="mt-1.5 text-[9px] leading-snug text-neutral-400">
         Inspired by kuih — the layered Malaysian rice cakes, where every colour is a layer. Speech in Singapore and Malaysia is layered the same way: English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish and Hokkien can turn up inside a single sentence. Each character here is one layer; switch characters when a line needs another language — every model is only about 1MB, so switching is quick and light.
       </p>
+      <p class="mt-2 text-[9px] text-neutral-400">© 2026 Suarify — Open Source Initiative</p>
     </footer>
   </div>
 
