@@ -1,90 +1,76 @@
-// Kuih TTS voices: 8 speakers, each in 1M (compact), 2M and 9M (full-size)
-// graphs. Standardized local names are kuih-tts-<size>-<voice>-<version>;
+// Kuih TTS voices: 8 rojak speakers (1M/2M/9M) plus 2 pure-Hokkien voices
+// (1M/9M). Repositories are public under Suarify on Hugging Face, named
+// kuih-tts-<voice>-<rojak|rojak-tamil|hokkien>-<1mb|2mb|9mb>-v0.1.
+// Standardized local names are kuih-tts-<size>-<voice>-<version>;
 // `file` is the published HF filename. RTF/speed are local graph-inference
-// measurements (1 thread, median); see README. Models live in private HF
-// repos: pass `hfToken` (or set HF_TOKEN in Node) when loading, or point
-// `modelUrl` / `modelPath` at the ONNX file.
-const R1 = (n) => `Suarify/kuih-tts-1mb-multilingual-singlish-manglish-malay-mandarin-${n}-v0.1`;
-const R1T = (n) => `Suarify/kuih-tts-1mb-multilingual-singlish-manglish-tamil-malay-mandarin-${n}-v0.1`;
-const R2 = (n) => `Suarify/kuih-tts-2mb-multilingual-singlish-manglish-malay-mandarin-${n}-v0.1`;
-const R2T = (n) => `Suarify/kuih-tts-2mb-multilingual-singlish-manglish-tamil-malay-mandarin-${n}-v0.1`;
-const R9 = (n) => `Suarify/kuih-tts-9mb-multilingual-singlish-manglish-malay-mandarin-${n}-v0.1`;
-const R9T = (n) => `Suarify/kuih-tts-9mb-multilingual-singlish-manglish-tamil-malay-mandarin-${n}-v0.1`;
-const R9Y = (v) => `Suarify/kuih-tts-9mb-multilingual-singlish-manglish-malay-mandarin-yeeling-v${v}`;
+// measurements (1 thread, median); see README.
+const R = (n, kind, size, ver = '0.1') => `Suarify/kuih-tts-${n}-${kind}-${size}-v${ver}`;
 const card = (repo) => `https://huggingface.co/${repo}/tree/main`;
 
 const size = (repo, file, bytes, pitch, eq, rtf, speedX) =>
   Object.freeze({ repo, file, bytes, pitch, eq, rtf, speedX, card: card(repo) });
 
+const rojak = (n, kind, f2, f9, p1, r1, p2, r2, p9, r9, eq, pitch = 0, repo9) => Object.freeze({
+  '1m': size(R(n, kind, '1mb'), `kuih-tts-1mb-${n}-v0.1.onnx`,
+    (n === 'yiklun' || n === 'yogesh' || n === 'yazir' || n === 'yogeshan') ? 986248 : 986120, pitch, eq, p1, r1),
+  '2m': size(R(n, kind, '2mb'), f2, ({ yeeling: 1998285, yiklun: 1998759, yamini: 1998267, yogesh: 1998395, yana: 1998239, yazir: 1998413, yashini: 1998267, yogeshan: 1998395 })[n], pitch, eq, p2, r2),
+  '9m': size(repo9 || R(n, kind, '9mb'), f9,
+    (n === 'yiklun' || n === 'yogesh' || n === 'yazir' || n === 'yogeshan') ? 9271074 : 9270946, pitch, eq, p9, r9),
+});
+
 export const VOICES = Object.freeze({
   yeeling: Object.freeze({
     name: 'Yeeling', gender: 'female', tamil: false,
-    sizes: Object.freeze({
-      '1m': size(R1('yeeling'), 'kuih-tts-1mb-yeeling-v0.1.onnx', 986120, 1, false, 0.033, 30.4),
-      '2m': size(R2('yeeling'), 'kuih-tts-2m-lenglui-0.1.onnx', 1998285, 1, false, 0.039, 25.9),
-      '9m': size(R9Y('0.3'), 'yeeling_v0.3_int8.onnx', 9270946, 1, false, 0.043, 23.3),
-    }),
+    sizes: rojak('yeeling', 'rojak', 'kuih-tts-2m-lenglui-0.1.onnx', 'yeeling_v0.3_int8.onnx',
+      0.033, 30.4, 0.039, 25.9, 0.043, 23.3, false, 1, R('yeeling', 'rojak', '9mb', 'v0.3')),
+  }),
+  yiklun: Object.freeze({
+    name: 'Yiklun', gender: 'male', tamil: false,
+    sizes: rojak('yiklun', 'rojak', 'kuih-tts-2m-lengchai-0.1.onnx', 'yeelun_v1_int8.onnx',
+      0.040, 24.8, 0.047, 21.2, 0.049, 20.4, false),
+  }),
+  yamini: Object.freeze({
+    name: 'Yamini', gender: 'female', tamil: false,
+    sizes: rojak('yamini', 'rojak', 'kuih-tts-2m-yamini-0.1.onnx', 'yamini_v1_int8.onnx',
+      0.032, 31.6, 0.041, 24.6, 0.043, 23.5, true),
+  }),
+  yogesh: Object.freeze({
+    name: 'Yogesh', gender: 'male', tamil: false,
+    sizes: rojak('yogesh', 'rojak', 'kuih-tts-2m-yogesh-0.1.onnx', 'yogesh_v1_int8.onnx',
+      0.040, 25.1, 0.047, 21.3, 0.051, 19.8, true),
+  }),
+  yana: Object.freeze({
+    name: 'Yana', gender: 'female', tamil: false,
+    sizes: rojak('yana', 'rojak', 'kuih-tts-2m-yana-0.1.onnx', 'yana_v1_int8.onnx',
+      0.034, 29.9, 0.043, 23.2, 0.043, 23.2, true),
+  }),
+  yazir: Object.freeze({
+    name: 'Yazir', gender: 'male', tamil: false,
+    sizes: rojak('yazir', 'rojak', 'kuih-tts-2m-yazir-0.1.onnx', 'yazir_v1_int8.onnx',
+      0.040, 24.8, 0.047, 21.4, 0.050, 20.1, true),
+  }),
+  yashini: Object.freeze({
+    name: 'Yashini', gender: 'female', tamil: true,
+    sizes: rojak('yashini', 'rojak-tamil', 'kuih-tts-2m-yashini-0.1.onnx', 'yashini_v1_int8.onnx',
+      0.033, 30.4, 0.039, 25.8, 0.042, 24.1, true),
+  }),
+  yogeshan: Object.freeze({
+    name: 'Yogeshan', gender: 'female', tamil: true,
+    sizes: rojak('yogeshan', 'rojak-tamil', 'kuih-tts-2m-yogeshan-0.1.onnx', 'yogeshan_v1_int8.onnx',
+      0.041, 24.3, 0.054, 18.6, 0.054, 18.6, true),
   }),
   yeelian: Object.freeze({
     name: 'Yeelian', gender: 'female', tamil: false, hokkien: true,
     sizes: Object.freeze({
-      '9m': size('Suarify/kuih-tts-9mb-hokkien-yeelian-v0.1', 'yeelian_v1_int8.onnx', 9270946, 0, false, 0.044, 22.9),
+      '1m': size(R('yeelian', 'hokkien', '1mb'), 'kuih-tts-1mb-hokkien-yeelian-v0.1.onnx', 986120, 0, false, 0.045, 22.5),
+      '9m': size(R('yeelian', 'hokkien', '9mb'), 'yeelian_v1_int8.onnx', 9270946, 0, false, 0.044, 22.9),
     }),
   }),
-  yiklun: Object.freeze({
-    name: 'Yiklun', gender: 'male', tamil: false,
+  yiklung: Object.freeze({
+    name: 'Yiklung', gender: 'male', tamil: false, hokkien: true,
     sizes: Object.freeze({
-      '1m': size(R1('yiklun'), 'kuih-tts-1mb-yiklun-v0.1.onnx', 986248, 0, false, 0.040, 24.8),
-      '2m': size(R2('yiklun'), 'kuih-tts-2m-lengchai-0.1.onnx', 1998759, 0, false, 0.047, 21.2),
-      '9m': size(R2('yiklun'), 'original/yeelun_v1_int8.onnx', 9271074, 0, false, 0.049, 20.4),
-    }),
-  }),
-  yamini: Object.freeze({
-    name: 'Yamini', gender: 'female', tamil: false,
-    sizes: Object.freeze({
-      '1m': size(R1('yamini'), 'kuih-tts-1mb-yamini-v0.1.onnx', 986120, 0, true, 0.032, 31.6),
-      '2m': size(R2('yamini'), 'kuih-tts-2m-yamini-0.1.onnx', 1998267, 0, true, 0.041, 24.6),
-      '9m': size(R9('yamini'), 'yamini_v1_int8.onnx', 9270946, 0, true, 0.043, 23.5),
-    }),
-  }),
-  yogesh: Object.freeze({
-    name: 'Yogesh', gender: 'male', tamil: false,
-    sizes: Object.freeze({
-      '1m': size(R1('yogesh'), 'kuih-tts-1mb-yogesh-v0.1.onnx', 986248, 0, true, 0.040, 25.1),
-      '2m': size(R2('yogesh'), 'kuih-tts-2m-yogesh-0.1.onnx', 1998395, 0, true, 0.047, 21.3),
-      '9m': size(R9('yogesh'), 'yogesh_v1_int8.onnx', 9271074, 0, true, 0.051, 19.8),
-    }),
-  }),
-  yana: Object.freeze({
-    name: 'Yana', gender: 'female', tamil: false,
-    sizes: Object.freeze({
-      '1m': size(R1('yana'), 'kuih-tts-1mb-yana-v0.1.onnx', 986120, 0, true, 0.034, 29.9),
-      '2m': size(R2('yana'), 'kuih-tts-2m-yana-0.1.onnx', 1998239, 0, true, 0.043, 23.2),
-      '9m': size(R9('yana'), 'yana_v1_int8.onnx', 9270946, 0, true, 0.043, 23.2),
-    }),
-  }),
-  yazir: Object.freeze({
-    name: 'Yazir', gender: 'male', tamil: false,
-    sizes: Object.freeze({
-      '1m': size(R1('yazir'), 'kuih-tts-1mb-yazir-v0.1.onnx', 986248, 0, true, 0.040, 24.8),
-      '2m': size(R2('yazir'), 'kuih-tts-2m-yazir-0.1.onnx', 1998413, 0, true, 0.047, 21.4),
-      '9m': size(R9('yazir'), 'yazir_v1_int8.onnx', 9271074, 0, true, 0.050, 20.1),
-    }),
-  }),
-  yashini: Object.freeze({
-    name: 'Yashini', gender: 'female', tamil: true,
-    sizes: Object.freeze({
-      '1m': size(R1T('yashini'), 'kuih-tts-1mb-yashini-v0.1.onnx', 986120, 0, true, 0.033, 30.4),
-      '2m': size(R2T('yashini'), 'kuih-tts-2m-yashini-0.1.onnx', 1998267, 0, true, 0.039, 25.8),
-      '9m': size(R9T('yashini'), 'yashini_v1_int8.onnx', 9270946, 0, true, 0.042, 24.1),
-    }),
-  }),
-  yogeshan: Object.freeze({
-    name: 'Yogeshan', gender: 'female', tamil: true,
-    sizes: Object.freeze({
-      '1m': size(R1T('yogeshan'), 'kuih-tts-1mb-yogeshan-v0.1.onnx', 986248, 0, true, 0.041, 24.3),
-      '2m': size(R2T('yogeshan'), 'kuih-tts-2m-yogeshan-0.1.onnx', 1998395, 0, true, 0.054, 18.6),
-      '9m': size(R9T('yogeshan'), 'yogeshan_v1_int8.onnx', 9271074, 0, true, 0.054, 18.6),
+      '1m': size(R('yiklung', 'hokkien', '1mb'), 'kuih-tts-1mb-hokkien-yiklung-v0.1.onnx', 986248, 0, false, 0.056, 17.8),
+      '9m': size(R('yiklung', 'hokkien', '9mb'), 'yiklung_v1_int8.onnx', 9271074, 0, false, 0.076, 13.2),
     }),
   }),
 });

@@ -49,7 +49,7 @@ export class KuihTTS {
       frontend: rules,
     });
     try {
-      await inst.synthChunk(inst.phonemize('Selamat pagi.')[0]); // warm-up surfaces unsupported ops now
+      await inst.synthChunk(inst.phonemize(info.hokkien ? '汝食飽未？' : 'Selamat pagi.')[0]); // warm-up surfaces unsupported ops now
     } catch (e) {
       console.warn('KuihTTS: warm-up synthesis failed', e);
     }

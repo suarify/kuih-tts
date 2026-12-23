@@ -492,7 +492,7 @@
               </div>
               <div class="mt-2.5 flex flex-wrap items-center gap-2">
                 <!-- <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)"> -->
-                <input id="hf-token" type="password" class="w-[140px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="HF token (private repos)">
+                <input id="hf-token" type="password" class="w-[140px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="HF token (optional)">
               </div>
               <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): 1MB ONNX voices (938K stored weights), offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread. Private (audio never leaves your device), free and open source.</p>
             </div>
@@ -689,7 +689,7 @@
       { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Chinese', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
       { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '汝今仔日欲去佗位？' },
       { key: 'yiklun', name: 'Yiklun', kuih: 'serimuka', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?' },
-      { key: 'yiklun', name: 'Yiklung', kuih: 'apam', label: 'M-Malay', chipLabel: 'M-Malay (Yiklung)', desc: 'Yiklun voice · alt look', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?', char: ['yiklun', 'yiklung'] },
+      { key: 'yiklung', name: 'Yiklung', kuih: 'apam', label: 'M-Hokkien', chipLabel: 'M-Hokkien (Yiklung)', desc: '1M Hokkien voice · RTF 0.056', lang: 'Hokkien', sample: '汝今仔日欲去佗位？', char: ['yiklun', 'yiklung'] },
       { key: 'yamini', name: 'Yamini', kuih: 'achu', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Already close meh? Can wait lah, 我等下check一下好吗？' },
       { key: 'yashini', name: 'Yashini', kuih: 'murukku', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1M voice · RTF 0.033 · Tamil', lang: 'Tamil', sample: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? Kalau boleh, 我等下call你。' },
       { key: 'yogesh', name: 'Yogesh', kuih: 'ladu', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
@@ -720,7 +720,7 @@
     const FRAME_COUNTS = { yeeling1: 5, yeeling2: 5, yeelian1: 5, yeelian2: 5, yiklun: 10, yiklung: 10, yamini: 10, yashini: 10, yana: 10, yazir: 10, yogesh: 5, yogesh1: 5, yogeshan: 5 };
     const PALETTE = {
       yeeling: ['#F9D5CF', '#F6CFC8', '#FBE4DE'], yeelian: ['#F6DFCE', '#EFD3B8', '#FAEBDD'],
-      yiklun: ['#DDEBD9', '#CBE3C4', '#E9F3DF'], yamini: ['#F3D9E2', '#EFC6D4', '#F9E7EE'],
+      yiklun: ['#DDEBD9', '#CBE3C4', '#E9F3DF'], yiklung: ['#E2EDD8', '#CBDFC0', '#EEF4E4'], yamini: ['#F3D9E2', '#EFC6D4', '#F9E7EE'],
       yogesh: ['#D8E8DC', '#C2DCC9', '#E6F2EA'], yana: ['#F3EAD9', '#EBDCC3', '#FAF3E7'],
       yazir: ['#D8E6DA', '#BFD8C6', '#E6F0E9'], yashini: ['#F6DCE3', '#F0C3CF', '#FAE9EE'],
       yogeshan: ['#EAD9D2', '#DFC2B6', '#F5EAE4'],
@@ -735,7 +735,7 @@
     }
     const LANG_LIST = [['en', 'English'], ['bm', 'Bahasa Malaysia'], ['zh', 'Mandarin'], ['ta', 'Tamil'], ['ho', 'Hokkien']];
     const LANG_SUPPORT = {
-      yeeling: [1, 1, 1, 0, 0], yeelian: [0, 0, 0, 0, 1], yiklun: [1, 1, 1, 0, 0],
+      yeeling: [1, 1, 1, 0, 0], yeelian: [0, 0, 0, 0, 1], yiklun: [1, 1, 1, 0, 0], yiklung: [0, 0, 0, 0, 1],
       yamini: [1, 1, 1, 0, 0], yogesh: [1, 1, 1, 0, 0], yana: [1, 1, 1, 0, 0],
       yazir: [1, 1, 1, 0, 0], yashini: [1, 1, 1, 1, 0], yogeshan: [1, 1, 1, 1, 0],
     };

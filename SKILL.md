@@ -16,8 +16,8 @@ const { wav, audio, sampleRate } = await speak('Selamat pagi.', {
 Private HF repos: pass `hfToken` (or set `HF_TOKEN` in Node) to download
 from Hugging Face, or supply `modelUrl` / `modelPath`.
 
-Voices: yeeling, yiklun, yamini, yogesh, yana, yazir, yashini, yogeshan, yeelian.
-Sizes: `1m` (default), `2m` and `9m` for the eight rojak voices; Yeelian is 9M Hokkien-only.
+Voices: yeeling, yiklun, yamini, yogesh, yana, yazir, yashini, yogeshan, yeelian, yiklung.
+Sizes: `1m` (default), `2m` and `9m` for the eight rojak voices; Yeelian/Yiklung are Hokkien (`1m`, `9m`). HF repos are public.
 
 Use `stream(text, options)` for incremental playback: each yielded
 `Float32Array` is one sentence at 24 kHz mono, so the browser can queue

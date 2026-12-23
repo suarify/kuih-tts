@@ -16,9 +16,11 @@ Node 20+ for server-side inference; browsers need no native runtime.
 
 ## Model access
 
-The Kuih model repositories on Hugging Face are **private**. Load with an
-HF token (`HF_TOKEN` env var in Node, or `hfToken` option) or point
-`modelUrl`/`modelPath` at the `.onnx` file you already have:
+The Kuih model repositories on Hugging Face are **public** — models
+download automatically on first use, no account needed. You can also
+point `modelUrl`/`modelPath` at an ONNX file you already have, or pass
+an HF token (`HF_TOKEN` env var in Node, or the `hfToken` option) if
+you ever self-host gated copies:
 
 ```js
 import { speak, listVoices } from '@suarify/kuih-tts';
@@ -49,7 +51,8 @@ Standardized names: `kuih-tts-<size>-<voice>-<version>`.
 | Voice | Sizes (standardized) | Graph RTF / speed* (1M · 2M · 9M) |
 | --- | --- | --- |
 | Yeeling | `kuih-tts-1m-yeeling-0.1`, `kuih-tts-2m-yeeling-0.1`, `kuih-tts-9m-yeeling-0.3` | 0.033 · 30.4× · 0.039 · 25.9× · 0.043 · 23.3× realtime |
-| Yeelian (+ Hokkien) | `kuih-tts-9m-yeelian-1.0` | 0.044 · 22.9× realtime |
+| Yeelian (+ Hokkien) | `kuih-tts-1m-yeelian-0.1`, `kuih-tts-9m-yeelian-1.0` | 0.045 · 22.5× · 0.044 · 22.9× realtime |
+| Yiklung (+ Hokkien) | `kuih-tts-1m-yiklung-0.1`, `kuih-tts-9m-yiklung-1.0` | 0.056 · 17.8× · 0.076 · 13.2× realtime |
 | Yiklun | `kuih-tts-1m-yiklun-0.1`, `kuih-tts-2m-yiklun-0.1`, `kuih-tts-9m-yiklun-1.0` | 0.040 · 24.8× · 0.047 · 21.2× · 0.049 · 20.4× |
 | Yamini | `kuih-tts-1m-yamini-0.1`, `kuih-tts-2m-yamini-0.1`, `kuih-tts-9m-yamini-1.0` | 0.032 · 31.6× · 0.041 · 24.6× · 0.043 · 23.5× |
 | Yogesh | `kuih-tts-1m-yogesh-0.1`, `kuih-tts-2m-yogesh-0.1`, `kuih-tts-9m-yogesh-1.0` | 0.040 · 25.1× · 0.047 · 21.3× · 0.051 · 19.8× |
