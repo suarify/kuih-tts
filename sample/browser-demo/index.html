@@ -130,6 +130,11 @@
   <style>
     .hand-card{font-family:'Patrick Hand',cursive,sans-serif !important;border:2px solid #16303d !important;border-radius:255px 15px 225px 15px/15px 225px 15px 255px !important;box-shadow:3px 4px 0 rgba(22,48,61,.18) !important}
     .hand-card h3,.hand-card label{font-family:'Architects Daughter',cursive,sans-serif}
+    .hand-check{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;border:2px solid #16303d;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:#fff;cursor:pointer;position:relative;margin:0}
+    .hand-check:checked{background:#FFE9E5}
+    .hand-check:checked::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Patrick Hand',cursive;font-size:15px;line-height:1;color:#E05244}
+    .lang-check{display:inline-flex;align-items:center;gap:.45rem;border:2px solid #16303d;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:.35rem .7rem;background:#fff;cursor:pointer;font-family:'Patrick Hand',cursive;font-size:.95rem;color:#16303d}
+    .lang-check:has(input:checked){background:#FFE9E5}
     #featured-card{border-radius:60px 18px 55px 18px / 18px 55px 18px 60px !important}
     .kw-hl{color:#E05244;background:#FFE9E5;padding:0 .3em;border-radius:.45em;font-weight:700}
     #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#FBE4DE,#F9F1E7 45%,#E9F1E6);transition:opacity .55s ease}
@@ -567,6 +572,26 @@
     <footer class="max-w-3xl mx-auto px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-neutral-500">
       Disclaimer: all character images shown here are AI-generated, and all voices are synthetic mash-ups. Any resemblance to real people is purely coincidental.
     </footer>
+  </div>
+
+  <!-- Search by language modal -->
+  <div id="searchModal" class="hidden fixed inset-0 z-[90] items-center justify-center p-4 bg-[rgba(22,48,61,0.45)]" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="hand-card bg-white relative w-full max-w-[560px] p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="searchTitle" class="text-xl font-bold text-neutral-900">Find a voice by language</h3>
+        <button type="button" id="searchClose" aria-label="Close" style="font-size:1.4rem;line-height:1;background:none;border:none;cursor:pointer;color:#16303d">×</button>
+      </div>
+      <p class="text-sm text-neutral-500 mt-1">Tick the languages you need. Characters that speak all of them stay.</p>
+      <div id="searchLangs" class="flex flex-wrap gap-2 mt-4">
+        <label class="lang-check"><input type="checkbox" value="en" class="hand-check"> English</label>
+        <label class="lang-check"><input type="checkbox" value="bm" class="hand-check"> Bahasa Malaysia</label>
+        <label class="lang-check"><input type="checkbox" value="zh" class="hand-check"> Mandarin</label>
+        <label class="lang-check"><input type="checkbox" value="ta" class="hand-check"> Tamil</label>
+        <label class="lang-check"><input type="checkbox" value="ho" class="hand-check"> Hokkien</label>
+      </div>
+      <p id="searchCount" class="text-xs text-neutral-400 mt-3"></p>
+      <div id="searchResults" class="mt-3 grid grid-cols-3 sm:grid-cols-5 gap-2 max-h-[45vh] overflow-y-auto pr-1"></div>
+    </div>
   </div>
 
   <!-- Toast Notification -->
@@ -1115,9 +1140,37 @@
     document.getElementById('model-badge-btn').addEventListener('click', () => {
       showToast('kuih tts · 1MB (938K stored weights) offline-ready model; 2M and 9M also available');
     });
-    document.getElementById('search-btn').addEventListener('click', () => {
-      showToast('Type in the text box or pick a voice character!');
-    });
+    const searchModal = document.getElementById('searchModal');
+    function renderSearchResults() {
+      const picked = [...document.querySelectorAll('#searchLangs input:checked')].map((i) => i.value);
+      const idxOf = { en: 0, bm: 1, zh: 2, ta: 3, ho: 4 };
+      const matches = VOICES.map((v, idx) => ({ v, idx })).filter(({ v }) => {
+        const sup = LANG_SUPPORT[v.key] || [1, 1, 1, 0, 0];
+        return picked.every((c) => sup[idxOf[c]]);
+      });
+      const names = picked.map((c) => (LANG_LIST.find(([code]) => code === c) || [])[1] || c);
+      document.getElementById('searchCount').textContent = picked.length
+        ? `${matches.length} character${matches.length !== 1 ? 's' : ''} speaking ${names.join(' + ')}`
+        : `All ${matches.length} characters`;
+      document.getElementById('searchResults').innerHTML = matches.length ? matches.map(({ v, idx }) => `
+        <button data-index="${idx}" class="search-result flex flex-col items-center gap-1 p-1.5 rounded-2xl border-2 border-transparent hover:border-[#16303d] hover:bg-[#FFF0EE] transition-all">
+          <img src="${still(v)}" class="w-full h-20 object-cover rounded-xl" style="object-position:50% 12%" alt="">
+          <span class="text-[11px] font-semibold text-neutral-800 leading-tight">${v.name}</span>
+          <span class="text-[9px] text-neutral-400 leading-tight">${v.label}</span>
+        </button>`).join('')
+        : '<p class="col-span-full text-sm text-neutral-500 py-4 text-center">No character speaks all selected languages yet. Try fewer ticks.</p>';
+      document.querySelectorAll('.search-result').forEach((el) => el.addEventListener('click', () => {
+        closeSearch();
+        selectVoice(parseInt(el.dataset.index, 10));
+      }));
+    }
+    function openSearch() { renderSearchResults(); searchModal.classList.remove('hidden'); searchModal.classList.add('flex'); }
+    function closeSearch() { searchModal.classList.add('hidden'); searchModal.classList.remove('flex'); }
+    document.getElementById('search-btn').addEventListener('click', openSearch);
+    document.getElementById('searchClose').addEventListener('click', closeSearch);
+    searchModal.addEventListener('click', (e) => { if (e.target === searchModal) closeSearch(); });
+    document.getElementById('searchLangs').addEventListener('change', renderSearchResults);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSearch(); });
     document.getElementById('profile-btn').addEventListener('click', () => {
       showToast('Signed in as Kuih TTS Creator');
     });
