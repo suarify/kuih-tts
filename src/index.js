@@ -36,7 +36,7 @@ export class KuihTTS {
   static async load(options = {}) {
     const {
       voice = DEFAULT_VOICE, size = DEFAULT_SIZE, model, modelUrl, modelPath,
-      hfToken, provider, wasmPaths, progressCallback, frontend,
+      hfToken, provider, wasmPaths, progressCallback, frontend, warmup = true,
     } = options;
     const { key, info, sizeKey, cfg } = resolveVoice(voice, size);
     const effCfg = model ? { ...cfg, repo: model, file: options.file || cfg.file } : cfg;
@@ -48,10 +48,12 @@ export class KuihTTS {
       ort, session, provider: used, key, sizeKey, cfg: effCfg, info,
       frontend: rules,
     });
-    try {
-      await inst.synthChunk(inst.phonemize(info.hokkien ? '汝食飽未？' : 'Selamat pagi.')[0]); // warm-up surfaces unsupported ops now
-    } catch (e) {
-      console.warn('KuihTTS: warm-up synthesis failed', e);
+    if (warmup !== false) {
+      try {
+        await inst.synthChunk(inst.phonemize(info.hokkien ? '汝食飽未？' : 'Selamat pagi.')[0]); // warm-up surfaces unsupported ops now
+      } catch (e) {
+        console.warn('KuihTTS: warm-up synthesis failed', e);
+      }
     }
     return inst;
   }
@@ -133,11 +135,11 @@ export function resolveModel(voice = DEFAULT_VOICE, { size = DEFAULT_SIZE, model
 function splitOptions(options) {
   const {
     voice, size, model, modelUrl, modelPath, hfToken, provider, wasmPaths,
-    progressCallback, frontend,
+    progressCallback, frontend, warmup,
     speed = 1, pitch, range = 1, eq = 'match', pause = 0.12,
   } = options;
   return {
-    load: { voice, size, model, modelUrl, modelPath, hfToken, provider, wasmPaths, progressCallback, frontend },
+    load: { voice, size, model, modelUrl, modelPath, hfToken, provider, wasmPaths, progressCallback, frontend, warmup },
     synth: { speed, pitch, range, eq, pause },
   };
 }

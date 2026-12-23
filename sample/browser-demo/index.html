@@ -133,7 +133,7 @@
     #model-badge-btn{animation:badgeBlink 2.2s ease-in-out infinite}
     @keyframes badgeBlink{0%,100%{box-shadow:0 0 0 0 rgba(245,105,93,.45)}50%{box-shadow:0 0 0 9px rgba(245,105,93,0)}}
     #searchModal .hand-card{border-color:rgba(22,48,61,.35) !important;background-image:repeating-linear-gradient(180deg,rgba(249,213,207,.35) 0 22px,rgba(255,243,238,.35) 22px 44px,rgba(191,227,192,.28) 44px 66px,rgba(255,243,238,.35) 66px 88px)}
-    #infoModal .hand-card{border-color:rgba(38,92,54,.28) !important;background-image:repeating-linear-gradient(180deg,rgba(211,238,211,.3) 0 20px,rgba(255,255,255,.55) 20px 40px,rgba(175,224,178,.22) 40px 60px,rgba(255,255,255,.55) 60px 80px)}
+    #infoModal .hand-card{border-color:rgba(38,92,54,.16) !important;background-image:repeating-linear-gradient(180deg,rgba(211,238,211,.14) 0 20px,rgba(255,255,255,.32) 20px 40px,rgba(175,224,178,.1) 40px 60px,rgba(255,255,255,.32) 60px 80px)}
     .info-bar-row{display:flex;align-items:center;gap:.5rem;font-size:11px;color:#16303d}
     .info-bar{height:12px;border-radius:6px;border:1.5px solid #16303d;flex:none}
     .kw-chip{display:inline-block;padding:.1rem .5rem;border-radius:999px;border:1.5px solid #265c36;background:rgba(255,255,255,.85);color:#265c36;font-size:10px;font-weight:700}
@@ -703,7 +703,6 @@
       <div class="flex flex-col gap-1.5">
         <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:1%;min-width:4px;background:#6fbf73"></span></span><b>0.986 MB</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Paradee-8M int8</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:2.7%;min-width:8px;background:#f6c445"></span></span><b>8.46 MB</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Chotu-TTS int8</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:0.31%;min-width:4px;background:#b49ae0"></span></span><b>0.973 MB</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M weights</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>312 MB</b></div>
       </div>
 
@@ -712,9 +711,8 @@
         <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:47%;background:#6fbf73"></span></span><b>0.24s</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Paradee Malay merged</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#f6c445"></span></span><b>0.50s</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro voice (Elena)*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:45%;background:#ef8a7a"></span></span><b>0.23s</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Chotu-TTS int8 (claimed)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:15%;background:#b49ae0"></span></span><b>0.07s</b></div>
       </div>
-      <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness. Chotu-TTS v0.3 int8_all: 0.973MB and RTF 0.0104 as claimed in its own README (single CPU core), English only per its HF card. Not measured by us.</p>
+      <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness.</p>
 
       <p class="text-[11px] font-bold mt-4 mb-1" style="color:#265c36">Time taken for each generation (this tab)</p>
       <div id="genLog"><p class="text-[11px] text-neutral-500">No generations yet in this tab. Press a language pill or Taste the voice, then timings appear here.</p></div>
@@ -756,10 +754,12 @@
   </div>
 
   <!-- Small transparent loading modal: rotating kuih while the model loads -->
-  <div id="loadModal" class="hidden fixed inset-0 z-[95] items-center justify-center pointer-events-none" role="status" aria-label="Loading model">
+  <div id="loadModal" class="hidden fixed inset-0 z-[95] items-center justify-center pointer-events-none" style="backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)" role="status" aria-label="Loading model">
     <div class="hand-card px-5 py-4 flex flex-col items-center gap-1" style="background:rgba(255,255,255,.72);backdrop-filter:blur(3px)">
       <span id="loadKuih" style="width:64px;height:48px;display:block;line-height:0"></span>
       <span id="loadText" style="font-family:'Patrick Hand',cursive;font-size:1rem;color:#16303d">Loading model…</span>
+      <span style="width:170px;height:6px;border-radius:999px;background:rgba(22,48,61,.15);overflow:hidden;display:block;margin-top:3px"><span id="loadBar" style="display:block;height:100%;width:4%;background:#6fbf73;border-radius:999px;transition:width .15s ease"></span></span>
+      <span id="loadPct" style="font-family:'Patrick Hand',cursive;font-size:.72rem;color:#385564"></span>
     </div>
   </div>
 
@@ -1230,7 +1230,19 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInfo(); });
 
     let loadTimer = null, loadIdx = 0;
+    function updateLoadProgress(loaded, total) {
+      const bar = document.getElementById('loadBar'), pctEl = document.getElementById('loadPct'), txt = document.getElementById('loadText');
+      if (!total) return;
+      const pct = Math.min(100, Math.round((loaded / total) * 100));
+      if (bar) bar.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (txt) txt.textContent = pct >= 100 ? 'Starting voice engine…' : 'Downloading model…';
+    }
     function showLoading() {
+      const bar = document.getElementById('loadBar'), pctEl = document.getElementById('loadPct'), txt = document.getElementById('loadText');
+      if (bar) bar.style.width = '4%';
+      if (pctEl) pctEl.textContent = '';
+      if (txt) txt.textContent = 'Loading model…';
       const m = document.getElementById('loadModal'), slot = document.getElementById('loadKuih');
       const arts = Object.values(KUIH_ART);
       const show = () => { const a = arts[loadIdx % arts.length]; loadIdx++; if (slot) { slot.innerHTML = a.svg; slot.title = a.name; } };
@@ -1270,6 +1282,8 @@
           voice: active.key, size: currentSize,
           modelUrl: modelUrlInput?.value.trim() || undefined,
           hfToken: hfTokenInput?.value.trim() || undefined,
+          progressCallback: (loaded, total) => updateLoadProgress(loaded, total),
+          warmup: false,
         });
         if (stopped || myRun !== runId) return;
         generateBtnText.textContent = 'Streaming…';
