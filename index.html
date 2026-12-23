@@ -773,7 +773,7 @@
       Chinese: '明天早上十点，我们在楼下见，可以吗？',
       Tamil: 'வணக்கம், நீங்க எப்படி இருக்கீங்க?',
       Hokkien: '汝今仔日欲去佗位？',
-      Singlish: 'Already close meh? Can wait lah.',
+      Singlish: 'Aiyah, closing already meh? Can wait lah, shop close soon leh. You want takeaway or not? Confirm nice one lor, very cheap mah!',
       Mix: '我帮你check一下，kalau boleh, I call you back later lah.',
     };
 
@@ -1286,6 +1286,7 @@
           ttsInput.value = LANG_SAMPLES[lang];
           userEditedText = false;
         }
+        startSpeech(); // auto-generate straight away on pill click (still inside the click gesture)
       });
     });
 
