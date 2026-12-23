@@ -394,7 +394,7 @@
           </h2>
         </div>
       </div>
-      <p class="text-center text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Malaysian multilingual text-to-speech that runs <strong class="kw-hl">privately</strong> in your browser: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>. The <strong class="kw-hl">1MB</strong> models (938K stored weights) speak at up to <strong class="kw-hl">31x realtime</strong> on low-power edge devices, with no server and no GPU. <strong class="kw-hl">Free and open source.</strong></p>
+      <p class="text-center text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Singaporean &amp; Malaysian multilingual text-to-speech that runs <strong class="kw-hl">privately</strong> in your browser: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>. The <strong class="kw-hl">1MB</strong> models (938K stored weights) speak at up to <strong class="kw-hl">31x realtime</strong> on low-power edge devices, with no server and no GPU. <strong class="kw-hl">Free and open source.</strong></p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -490,10 +490,12 @@
                   </svg>
                 </button>
               </div>
+              <!-- Model URL + HF token fields (hidden; models are public):
               <div class="mt-2.5 flex flex-wrap items-center gap-2">
-                <!-- <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)"> -->
+                <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)">
                 <input id="hf-token" type="password" class="w-[140px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="HF token (optional)">
               </div>
+              -->
               <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): 1MB ONNX voices (938K stored weights), offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread. Private (audio never leaves your device), free and open source.</p>
             </div>
             <div id="supported-langs" class="flex flex-wrap items-center gap-1.5 px-1 mt-2.5"></div>
@@ -587,7 +589,7 @@
                   <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                 </div>
                 <button id="try-featured-btn" class="px-3 py-1.5 rounded-full bg-coral-600 hover:bg-coral-700 active:scale-95 text-white text-[10px] font-semibold shadow-sm transition-all">
-                  Try this Voice
+                  Taste the voice
                 </button>
               </div>
             </div>
@@ -643,6 +645,14 @@
       <p class="mt-4 text-[9px] leading-snug text-neutral-400">
         Like kuih, languages come in layers — no single character speaks all of them, so switch characters when you need another layer (Yamini for English/BM/Mandarin, Yashini or Yogeshan when Tamil is needed, Yeelian for Hokkien). Each model is only about 1MB, so switching is quick and light.
       </p>
+    </div>
+  </div>
+
+  <!-- Small transparent loading modal: rotating kuih while the model loads -->
+  <div id="loadModal" class="hidden fixed inset-0 z-[95] items-center justify-center pointer-events-none" role="status" aria-label="Loading model">
+    <div class="hand-card px-5 py-4 flex flex-col items-center gap-1" style="background:rgba(255,255,255,.72);backdrop-filter:blur(3px)">
+      <span id="loadKuih" style="width:64px;height:48px;display:block;line-height:0"></span>
+      <span id="loadText" style="font-family:'Patrick Hand',cursive;font-size:1rem;color:#16303d">Loading model…</span>
     </div>
   </div>
 
@@ -957,6 +967,7 @@
     }
 
     function stopPlayback(resetTimer = false) {
+      hideLoading();
       runId++;
       stopped = true;
       streaming = false;
@@ -1070,6 +1081,22 @@
       if (autoPlay) startSpeech();
     }
 
+    let loadTimer = null, loadIdx = 0;
+    function showLoading() {
+      const m = document.getElementById('loadModal'), slot = document.getElementById('loadKuih');
+      const arts = Object.values(KUIH_ART);
+      const show = () => { const a = arts[loadIdx % arts.length]; loadIdx++; if (slot) { slot.innerHTML = a.svg; slot.title = a.name; } };
+      show();
+      if (loadTimer) clearInterval(loadTimer);
+      loadTimer = setInterval(show, 600);
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function hideLoading() {
+      if (loadTimer) { clearInterval(loadTimer); loadTimer = null; }
+      const m = document.getElementById('loadModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
     async function startSpeech() {
       const text = ttsInput.value.trim();
       if (!text) { showToast('Please enter some text first!'); return; }
@@ -1083,6 +1110,7 @@
       updateTimerDisplay(0, 0);
       setPlayingUI(true);
       generateBtnText.textContent = 'Loading model…';
+      showLoading();
       const active = VOICES[currentIndex];
       showToast(`Playing ${active.name} (${active.label})`);
       try {
@@ -1090,12 +1118,14 @@
         const tts = await loadTTS({
           voice: active.key, size: currentSize,
           modelUrl: modelUrlInput?.value.trim() || undefined,
-          hfToken: hfTokenInput.value.trim() || undefined,
+          hfToken: hfTokenInput?.value.trim() || undefined,
         });
         if (stopped || myRun !== runId) return;
         generateBtnText.textContent = 'Streaming…';
+        let firstChunk = true;
         for await (const pcm of tts.stream(text, { pitch: cfg.pitch, eq: 'match' })) {
           if (stopped || myRun !== runId) break;
+          if (firstChunk) { firstChunk = false; hideLoading(); } // model loaded: hand over to streaming playback
           chunks.push(pcm);
           streamedSec += pcm.length / 24000;
           updateBars(pcm);
@@ -1117,6 +1147,7 @@
         console.error(e);
       } finally {
         if (myRun === runId) {
+          hideLoading();
           streaming = false;
           if (!stopped) setPlayingUI(false);
           generateBtnText.textContent = 'Generate TTS';

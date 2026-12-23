@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@suarify/kuih-tts — minimal browser (WASM) example</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 720px; padding: 0 1rem; color: #16303d; }
+  button { font-size: 1rem; padding: .5rem 1rem; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .row { display: flex; align-items: center; gap: .75rem; margin: .6rem 0; }
+  .row b { min-width: 110px; }
+  audio { flex: 1; min-width: 200px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "@suarify/kuih-tts": "https://cdn.jsdelivr.net/npm/@suarify/kuih-tts@0.4.0/src/index.js"
+  }
+}
+</script>
+</head>
+<body>
+<h1>@suarify/kuih-tts — browser example</h1>
+<p>Plain HTML + JavaScript using the npm package. Models are public and
+download on first use; synthesis runs locally in your browser (WASM).
+This page just generates every voice's audio — no fancy UI.
+Optional filter: <code>?only=yeeling,yiklung</code></p>
+<button id="go">Generate all voices (1MB)</button>
+<p id="status">Ready.</p>
+<div id="out"></div>
+
+<script type="module">
+import { speak, listVoices } from '@suarify/kuih-tts';
+
+const TEXTS = {
+  hokkien: '汝今仔日欲去佗位？',
+  rojak: '我帮你check一下，kalau boleh, I call you back later lah.',
+};
+const only = new URLSearchParams(location.search).get('only')?.split(',').map((s) => s.trim()).filter(Boolean);
+const voices = listVoices().filter((v) => !only || only.includes(v.key));
+
+document.getElementById('go').addEventListener('click', async () => {
+  const btn = document.getElementById('go');
+  const status = document.getElementById('status');
+  const out = document.getElementById('out');
+  btn.disabled = true;
+  out.innerHTML = '';
+  for (const v of voices) {
+    status.textContent = `Generating ${v.name} (1MB)…`;
+    try {
+      const { wav } = await speak(v.hokkien ? TEXTS.hokkien : TEXTS.rojak, { voice: v.key, size: '1m' });
+      const url = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = `<b>${v.name}</b><audio controls src="${url}"></audio><a href="${url}" download="kuih-${v.key}-1m.wav">WAV</a>`;
+      out.appendChild(row);
+    } catch (e) {
+      status.textContent = `Failed: ${v.name} — ${e?.message || e}`;
+      console.error(e);
+    }
+  }
+  status.textContent = 'Done.';
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>

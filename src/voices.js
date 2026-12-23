@@ -22,7 +22,7 @@ export const VOICES = Object.freeze({
   yeeling: Object.freeze({
     name: 'Yeeling', gender: 'female', tamil: false,
     sizes: rojak('yeeling', 'rojak', 'kuih-tts-2m-lenglui-0.1.onnx', 'yeeling_v0.3_int8.onnx',
-      0.033, 30.4, 0.039, 25.9, 0.043, 23.3, false, 1, R('yeeling', 'rojak', '9mb', 'v0.3')),
+      0.033, 30.4, 0.039, 25.9, 0.043, 23.3, false, 1, R('yeeling', 'rojak', '9mb', '0.3')),
   }),
   yiklun: Object.freeze({
     name: 'Yiklun', gender: 'male', tamil: false,
