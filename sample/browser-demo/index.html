@@ -130,6 +130,9 @@
   <style>
     .hand-card{font-family:'Patrick Hand',cursive,sans-serif !important;border:2px solid #16303d !important;border-radius:255px 15px 225px 15px/15px 225px 15px 255px !important;box-shadow:3px 4px 0 rgba(22,48,61,.18) !important}
     .hand-card h3,.hand-card label{font-family:'Architects Daughter',cursive,sans-serif}
+    .char-layer{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease;will-change:transform,opacity}
+    .char-layer img{height:100%;width:100%;object-fit:contain;pointer-events:none}
+    .char-behind-img{filter:saturate(.85)}
   </style>
 </head>
 <body class="relative flex items-center justify-center p-2.5 sm:p-5 lg:p-8">
@@ -269,7 +272,7 @@
               <path d="M12 2L4 6v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V6l-8-4z"/>
             </svg>
           </span>
-          <span>2MB MODEL</span>
+          <span>1MB · 938K MODEL</span>
         </button>
       </div>
     </header>
@@ -293,7 +296,7 @@
           </h2>
         </div>
       </div>
-      <p class="text-center text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Malaysian multilingual text-to-speech that runs in your browser: English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien. The 1MB models speak at up to 31x realtime on low-power edge devices, with no server and no GPU.</p>
+      <p class="text-center text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Malaysian multilingual text-to-speech that runs in your browser: English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien. The 1MB models (938K stored weights) speak at up to 31x realtime on low-power edge devices, with no server and no GPU.</p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -392,7 +395,7 @@
                 <!-- <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)"> -->
                 <input id="hf-token" type="password" class="w-[140px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="HF token (private repos)">
               </div>
-              <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): 1MB ONNX voices, offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread.</p>
+              <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): 1MB ONNX voices (938K stored weights), offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread.</p>
             </div>
             <div id="supported-langs" class="flex flex-wrap items-center gap-1.5 px-1 mt-2.5"></div>
 
@@ -565,6 +568,8 @@
     let userEditedText = false;
     let actx = null, masterGain = null, sources = [], chunks = [];
     let streaming = false, stopped = false, streamedSec = 0, wavUrl = null, runId = 0;
+    let pendingDir = 1, pendingDelta = 0, slotEls = null, carouselTimer = null, carouselFinish = null;
+    const SLOT_T = { main: 'translateX(0%) scale(1)', prev: 'translateX(-17%) scale(0.72)', next: 'translateX(17%) scale(0.72)' };
     let scrollFrame = -1;
     const FRAME_COUNTS = { yeeling1: 5, yeeling2: 5, yeelian1: 5, yeelian2: 5, yiklun: 10, yiklung: 10, yamini: 10, yashini: 10, yana: 10, yazir: 10, yogesh: 5, yogesh1: 5, yogeshan: 5 };
     const PALETTE = {
@@ -818,16 +823,79 @@
       renderVoiceSelectors();
     }
 
+    function setSlot(el, transform, opacity, z) {
+      el.style.transform = transform; el.style.opacity = opacity; el.style.zIndex = z;
+    }
+    function snapSlots() {
+      const n = VOICES.length;
+      const apply = (slot, v, transform, opacity, z, isMain) => {
+        slot.style.transition = 'none';
+        slot.style.transform = transform; slot.style.opacity = opacity; slot.style.zIndex = z;
+        const img = slot.querySelector('img');
+        img.src = still(v);
+        if (isMain) img.id = 'charImg'; else img.removeAttribute('id');
+      };
+      apply(slotEls.prev, VOICES[(currentIndex - 1 + n) % n], SLOT_T.prev, .5, 0, false);
+      apply(slotEls.next, VOICES[(currentIndex + 1) % n], SLOT_T.next, .5, 0, false);
+      apply(slotEls.main, VOICES[currentIndex], SLOT_T.main, 1, 10, true);
+      void slotEls.main.offsetWidth;
+      slotEls.prev.style.transition = ''; slotEls.main.style.transition = ''; slotEls.next.style.transition = '';
+    }
+    function rotateCarousel(dir, delta) {
+      if (!slotEls) { setChar(false); return; }
+      if (carouselFinish) { const f = carouselFinish; carouselFinish = null; clearTimeout(carouselTimer); carouselTimer = null; f(); }
+      if (Math.abs(delta) !== 1) { snapSlots(); scrollFrame = -1; return; }
+      const n = VOICES.length, L = slotEls;
+      let incoming, outgoing, recycled;
+      if (dir > 0) {
+        incoming = L.next; outgoing = L.main; recycled = L.prev;
+        setSlot(incoming, SLOT_T.main, 1, 10);
+        setSlot(outgoing, SLOT_T.prev, .5, 0);
+        setSlot(recycled, 'translateX(-32%) scale(0.72)', 0, 0);
+        carouselFinish = () => {
+          const nv = VOICES[(currentIndex + 1) % n];
+          const rimg = recycled.querySelector('img');
+          rimg.src = still(nv); rimg.removeAttribute('id');
+          recycled.style.transition = 'none';
+          recycled.style.transform = SLOT_T.next; recycled.style.opacity = .5; recycled.style.zIndex = 0;
+          void recycled.offsetWidth;
+          recycled.style.transition = '';
+          outgoing.querySelector('img').removeAttribute('id');
+          incoming.querySelector('img').id = 'charImg';
+          slotEls = { prev: outgoing, main: incoming, next: recycled };
+        };
+      } else {
+        incoming = L.prev; outgoing = L.main; recycled = L.next;
+        setSlot(incoming, SLOT_T.main, 1, 10);
+        setSlot(outgoing, SLOT_T.next, .5, 0);
+        setSlot(recycled, 'translateX(32%) scale(0.72)', 0, 0);
+        carouselFinish = () => {
+          const pv = VOICES[(currentIndex - 1 + n) % n];
+          const rimg = recycled.querySelector('img');
+          rimg.src = still(pv); rimg.removeAttribute('id');
+          recycled.style.transition = 'none';
+          recycled.style.transform = SLOT_T.prev; recycled.style.opacity = .5; recycled.style.zIndex = 0;
+          void recycled.offsetWidth;
+          recycled.style.transition = '';
+          outgoing.querySelector('img').removeAttribute('id');
+          incoming.querySelector('img').id = 'charImg';
+          slotEls = { prev: recycled, main: incoming, next: outgoing };
+        };
+      }
+      carouselTimer = setTimeout(() => { const f = carouselFinish; carouselFinish = null; carouselTimer = null; if (f) f(); }, 580);
+    }
+
     function selectVoice(index, autoPlay = false) {
+      const prevIndex = currentIndex;
       stopPlayback(false);
       if (wavUrl) { URL.revokeObjectURL(wavUrl); wavUrl = null; audioEl.removeAttribute('src'); }
       currentIndex = (index + VOICES.length) % VOICES.length;
+      { let d = (currentIndex - prevIndex + VOICES.length) % VOICES.length; if (d > VOICES.length / 2) d -= VOICES.length; pendingDir = d === 0 ? 1 : Math.sign(d); pendingDelta = Math.abs(d); }
       const active = VOICES[currentIndex];
       charStage.classList.add('switching');
       setTimeout(() => {
-        setChar(false);
         charStage.classList.remove('switching');
-        if (window.gsap) gsap.fromTo('#charImg', { x: 36, opacity: 0.4 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power2.out' });
+        rotateCarousel(pendingDir, pendingDelta);
       }, 140);
       ttsInput.value = active.sample; userEditedText = false;
       renderLangTicks(active);
@@ -982,7 +1050,7 @@
     }, { passive: true });
 
     document.getElementById('model-badge-btn').addEventListener('click', () => {
-      showToast('kuih tts · 1MB offline-ready model (2M + 9M also available)');
+      showToast('kuih tts · 1MB (938K stored weights) offline-ready model; 2M and 9M also available');
     });
     document.getElementById('search-btn').addEventListener('click', () => {
       showToast('Type in the text box or pick a voice character!');
@@ -999,7 +1067,7 @@
         scrollTrigger: { trigger: '#portrait-zone', start: 'top 88%' } });
       gsap.from('#charImg', { x: 60, opacity: 0, duration: 0.8, ease: 'power3.out',
         scrollTrigger: { trigger: '#active-character-stage', start: 'top 92%' } });
-      gsap.to('#charImg', { y: -16, ease: 'none',
+      gsap.to('#active-character-stage', { y: -16, ease: 'none',
         scrollTrigger: { trigger: '#portrait-zone', start: 'top bottom', end: 'bottom top', scrub: 1 } });
       gsap.from('.voice-chip', { y: 22, opacity: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out',
         scrollTrigger: { trigger: '#character-chips', start: 'top 95%' } });
@@ -1024,7 +1092,12 @@
     buildBackgroundWaves();
     buildCreatorAvatars();
     buildPlayerWaveform();
-    charStage.innerHTML = '<img id="charImg" class="w-full h-full object-contain pointer-events-none" alt="">';
+    charStage.innerHTML = `
+      <div id="layerPrev" class="char-layer"><img id="charPrevImg" class="char-behind-img" alt=""></div>
+      <div id="layerNext" class="char-layer"><img id="charNextImg" class="char-behind-img" alt=""></div>
+      <div id="layerMain" class="char-layer"><img id="charImg" class="char-main-img" alt=""></div>`;
+    slotEls = { prev: document.getElementById('layerPrev'), main: document.getElementById('layerMain'), next: document.getElementById('layerNext') };
+    snapSlots();
     selectVoice(0, false);
     updateTimerDisplay(0, 0);
   </script>
