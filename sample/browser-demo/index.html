@@ -491,12 +491,12 @@
                 <button data-lang="Hokkien" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Hokkien</button>
                 <button data-lang="Singlish" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Singlish</button>
                 <button data-lang="Mix" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Mix</button>
-                <button data-lang="Example" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Example</button>
+                <button data-lang="Sample" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Sample</button>
               </div>
 
               <!-- Label & Textarea -->
               <label for="tts-input" class="block text-[10px] sm:text-[11px] font-semibold text-neutral-500 mb-1">
-                Type text to generate speech
+                Type text to generate speech <span id="sample-tag" class="ml-1 px-1.5 py-0.5 rounded-full bg-[#FFF0EE] text-coral-600 border border-coral-500/30 text-[9px] font-bold align-middle" style="display:none">Sample</span>
               </label>
               <div id="tts-highlight-wrap" class="relative">
                 <div id="tts-highlight" aria-hidden="true"><div id="hlInner" class="p-2.5 sm:p-3 text-xs sm:text-sm leading-relaxed"></div></div>
@@ -1391,6 +1391,13 @@
       carouselTimer = setTimeout(() => { const f = carouselFinish; carouselFinish = null; carouselTimer = null; if (f) f(); }, 580);
     }
 
+    function syncSampleTag() {
+      const tag = document.getElementById('sample-tag');
+      if (!tag || !ttsInput) return;
+      const isSample = ttsInput.value.trim() === (VOICES[currentIndex]?.sample || '').trim();
+      tag.style.display = isSample ? '' : 'none';
+    }
+
     function selectVoice(index, autoPlay = false) {
       const prevIndex = currentIndex;
       stopPlayback(false);
@@ -1418,13 +1425,14 @@
         const lang = pill.dataset.lang;
         const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0];
         const idx = { Malay: 1, Chinese: 2, Tamil: 3, Hokkien: 4 }[lang];
-        const ok = lang === 'Example' ? true : lang === 'Mix' ? !!(sup[0] && sup[1] && sup[2])
+        const ok = lang === 'Sample' ? true : lang === 'Mix' ? !!(sup[0] && sup[1] && sup[2])
           : (lang === 'Singlish' || lang === 'English') ? !!sup[0] : !!sup[idx];
         pill.disabled = !ok;
         pill.style.opacity = ok ? '1' : '.4';
       });
       syncSizePills();
       renderVoiceSelectors();
+      syncSampleTag();
       if (autoPlay) startSpeech();
     }
 
@@ -1641,7 +1649,7 @@
       showToast(isMuted ? 'Audio muted' : 'Audio unmuted');
     });
 
-    ttsInput.addEventListener('input', () => { userEditedText = true; });
+    ttsInput.addEventListener('input', () => { userEditedText = true; syncSampleTag(); });
 
     document.querySelectorAll('.lang-pill').forEach(pill => {
       pill.addEventListener('click', () => {
@@ -1654,13 +1662,14 @@
                      : 'bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100'
           }`;
         });
-        if (lang === 'Example') {
+        if (lang === 'Sample') {
           ttsInput.value = VOICES[currentIndex].sample;
           userEditedText = false;
         } else if (LANG_SAMPLES[lang]) {
           ttsInput.value = LANG_SAMPLES[lang];
           userEditedText = false;
         }
+        syncSampleTag();
         startSpeech(); // auto-generate straight away on pill click (still inside the click gesture)
       });
     });
