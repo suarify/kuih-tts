@@ -145,6 +145,8 @@
     .kuih-slot svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(22,48,61,.25))}
     .char-kuih{width:44px;height:33px;display:block;line-height:0}
     .char-kuih svg{width:100%;height:100%;display:block}
+    .char-face{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;margin-top:-28px;position:relative;z-index:2;box-shadow:0 4px 10px rgba(22,48,61,.28);outline:2px solid rgba(255,255,255,.9)}
+    .char-face img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 8%;transform:scale(1.65);transform-origin:50% 16%}
     .model-kuih{display:inline-block;width:36px;height:27px;vertical-align:-7px;margin-right:7px;line-height:0}
     .model-kuih svg{width:100%;height:100%;display:block}
     #featured-card{border-radius:60px 18px 55px 18px / 18px 55px 18px 60px !important}
@@ -362,15 +364,16 @@
       <div class="flex items-end justify-between gap-2">
         <!-- Left Headline -->
         <div class="text-left">
-          <p class="font-script text-2xl sm:text-4xl lg:text-[42px] text-neutral-900 leading-none mb-1">ASEAN text-to-speech</p>
+          <p class="font-script text-2xl sm:text-4xl lg:text-[42px] text-neutral-900 leading-none mb-1">natural ASEAN voice, in your browser</p>
           <h1 class="font-display text-3xl sm:text-5xl lg:text-[72px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
             KUIH TTS
           </h1>
+          <p class="text-[9px] text-neutral-500 mt-1">• works offline • 0.986 MB download • 24 kHz audio</p>
         </div>
 
         <!-- Right Headline -->
         <div class="text-right flex flex-col items-end">
-          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-10px;position:relative;z-index:5" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
+          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-10px;position:relative;top:-7px;z-index:5" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
             <ellipse cx="75" cy="50" rx="68" ry="6" fill="#ffffff" opacity="0.9"/>
             <g class="splash-kuih">
               <rect x="8" y="14" width="34" height="32" rx="4" fill="#fff" stroke="#16303d" stroke-width="1.8"/>
@@ -406,7 +409,7 @@
           </div>
         </div>
       </div>
-      <p class="text-center text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Singaporean &amp; Malaysian multilingual text-to-speech that runs <strong class="kw-hl">privately</strong> in your browser: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>. The <strong class="kw-hl">1MB</strong> models (938K stored weights) speak at up to <strong class="kw-hl">31x realtime</strong> on low-power edge devices, with no server and no GPU. <strong class="kw-hl">Free and open source.</strong></p>
+      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 px-4">Singaporean &amp; Malaysian multilingual text-to-speech that runs <strong class="kw-hl">privately</strong> in your browser: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>. The <strong class="kw-hl">1MB</strong> models (938K stored weights) speak at up to <strong class="kw-hl">31x realtime</strong> on low-power edge devices, with no server and no GPU. <strong class="kw-hl">Free and open source.</strong></p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -526,7 +529,7 @@
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
 
-                <div id="character-chips" class="flex-1 flex flex-nowrap items-center gap-1 sm:gap-1.5 overflow-x-auto pb-1"></div>
+                <div id="character-chips" class="flex-1 flex flex-nowrap items-center gap-1 sm:gap-1.5 overflow-x-auto pt-7 pb-1"></div>
 
                 <button id="chip-next" aria-label="Next voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -944,7 +947,7 @@
           <button data-index="${idx}" title="${v.chipLabel}" class="voice-chip shrink-0 inline-flex flex-col items-center gap-0.5 p-1.5 rounded-2xl text-[9px] sm:text-[10px] font-semibold transition-all ${
             isActive ? 'bg-white text-coral-600 shadow-sm scale-[1.03]' : 'bg-white/25 text-white hover:bg-white/40'
           }">
-            <img src="${still(v)}" class="w-11 h-14 rounded-xl object-cover shrink-0" style="object-position:50% 12%" alt=""><span class="char-kuih" title="${kuihFor(v).name}">${kuihFor(v).svg}</span>${v.name}
+            <span class="char-face"><img src="${still(v)}" alt=""></span><span class="char-kuih" title="${kuihFor(v).name}">${kuihFor(v).svg}</span>${v.name}
           </button>
         `;
       }).join('');
