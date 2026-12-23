@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuih TTS — 1MB Multilingual Malaysian TTS: Singlish, English, Bahasa Malaysia, Mandarin, Tamil, Manglish &amp; Hokkien</title>
-  <meta name="description" content="Kuih TTS is a Malaysian multilingual text-to-speech model that runs entirely in your browser. 1MB voices speak English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish and Hokkien at up to 31x realtime, offline on low-power edge devices, with no server or GPU.">
-  <meta name="keywords" content="Malaysian TTS, Singlish text to speech, Bahasa Malaysia TTS, Mandarin TTS, Tamil TTS, Manglish, Hokkien TTS, 1MB TTS, offline text to speech, browser TTS, edge TTS">
+  <title>Kuih TTS — Free Open-Source 1MB Multilingual Malaysian TTS: Singlish, English, BM, Mandarin, Tamil, Manglish &amp; Hokkien</title>
+  <meta name="description" content="Kuih TTS is a Malaysian multilingual text-to-speech model that runs entirely in your browser. 1MB voices speak English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish and Hokkien at up to 31x realtime, offline on low-power edge devices, with no server or GPU. Private by design: synthesis runs on your device and audio never leaves it. Free and open source.">
+  <meta name="keywords" content="Malaysian TTS, Singlish text to speech, Bahasa Malaysia TTS, Mandarin TTS, Tamil TTS, Manglish, Hokkien TTS, 1MB TTS, offline text to speech, browser TTS, edge TTS, private text to speech, fast TTS, free TTS, open source TTS">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kuih TTS — 1MB Multilingual Malaysian Text-to-Speech">
-  <meta property="og:description" content="English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien voices that run in your browser at up to 31x realtime. No server, no GPU.">
+  <meta property="og:description" content="English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien voices that run in your browser at up to 31x realtime. No server, no GPU. Private, fast, free and open source.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kuih TTS","applicationCategory":"MultimediaApplication","operatingSystem":"Web, Windows, macOS, Linux","description":"Malaysian multilingual text-to-speech (English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish, Hokkien) running locally in the browser with 1MB ONNX voices.","offers":{"@type":"Offer","price":"0"}}</script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -130,12 +130,57 @@
   <style>
     .hand-card{font-family:'Patrick Hand',cursive,sans-serif !important;border:2px solid #16303d !important;border-radius:255px 15px 225px 15px/15px 225px 15px 255px !important;box-shadow:3px 4px 0 rgba(22,48,61,.18) !important}
     .hand-card h3,.hand-card label{font-family:'Architects Daughter',cursive,sans-serif}
+    #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#FBE4DE,#F9F1E7 45%,#E9F1E6);transition:opacity .55s ease}
+    #splash.splash-hide{opacity:0;pointer-events:none}
+    .splash-kuih{animation:kuihBob 1.6s ease-in-out infinite}
+    @keyframes kuihBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    .splash-bar{width:180px;height:6px;border-radius:999px;background:rgba(22,48,61,.12);overflow:hidden}
+    .splash-bar i{display:block;height:100%;width:40%;border-radius:999px;background:#F5695D;animation:splashSlide 1.1s ease-in-out infinite}
+    @keyframes splashSlide{0%{transform:translateX(-110%)}100%{transform:translateX(470%)}}
     .char-layer{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease;will-change:transform,opacity}
     .char-layer img{height:100%;width:100%;object-fit:contain;pointer-events:none}
     .char-behind-img{filter:saturate(.85)}
   </style>
 </head>
 <body class="relative flex items-center justify-center p-2.5 sm:p-5 lg:p-8">
+  <div id="splash" role="status" aria-label="Loading Kuih TTS">
+    <svg viewBox="0 0 340 190" width="340" height="190" aria-hidden="true">
+      <ellipse cx="170" cy="166" rx="152" ry="15" fill="#ffffff" opacity="0.85"/>
+      <g class="splash-kuih">
+        <rect x="30" y="96" width="62" height="13" rx="6" fill="#F6CFC8"/>
+        <rect x="30" y="110" width="62" height="13" rx="6" fill="#BFE3C0"/>
+        <rect x="30" y="124" width="62" height="13" rx="6" fill="#FFF3EE"/>
+        <rect x="30" y="138" width="62" height="13" rx="6" fill="#F6CFC8"/>
+      </g>
+      <g class="splash-kuih" style="animation-delay:.15s">
+        <circle cx="122" cy="142" r="15" fill="#9CCB86"/>
+        <circle cx="144" cy="132" r="13" fill="#9CCB86"/>
+        <circle cx="132" cy="120" r="12" fill="#9CCB86"/>
+        <circle cx="118" cy="136" r="2.5" fill="#ffffff" opacity=".85"/>
+        <circle cx="140" cy="128" r="2.5" fill="#ffffff" opacity=".85"/>
+        <circle cx="130" cy="116" r="2" fill="#ffffff" opacity=".85"/>
+      </g>
+      <g class="splash-kuih" style="animation-delay:.3s">
+        <path d="M168 152 C168 122 182 108 198 108 C214 108 228 122 228 152 Z" fill="#F2A7B8"/>
+        <path d="M198 122 C188 122 182 130 184 138 C186 146 196 148 202 142" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+        <circle cx="178" cy="146" r="3" fill="#E88CA0"/><circle cx="192" cy="146" r="3" fill="#E88CA0"/><circle cx="206" cy="146" r="3" fill="#E88CA0"/>
+      </g>
+      <g class="splash-kuih" style="animation-delay:.45s">
+        <path d="M238 152 L252 120 L300 120 L314 152 Z" fill="#FFF3EE"/>
+        <path d="M252 120 L300 120 L296 134 L256 134 Z" fill="#9CCB86"/>
+      </g>
+      <g class="splash-kuih" style="animation-delay:.6s">
+        <path d="M296 154 C296 136 308 126 322 130 C312 138 312 146 322 154 Z" fill="#F3D9A4"/>
+        <circle cx="306" cy="132" r="2" fill="#E3B978"/><circle cx="316" cy="138" r="2" fill="#E3B978"/><circle cx="318" cy="147" r="2" fill="#E3B978"/>
+      </g>
+      <path d="M96 66 l0 12 M90 72 l12 0" stroke="#F5695D" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M210 52 l0 12 M204 58 l12 0" stroke="#F5695D" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M286 70 l0 12 M280 76 l12 0" stroke="#F5695D" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </svg>
+    <div class="font-display" style="font-size:2rem;letter-spacing:.02em;color:#16303d">KUIH TTS</div>
+    <div style="font-family:'Patrick Hand',cursive;font-size:1.05rem;color:#385564">Preparing voices…</div>
+    <div class="splash-bar"><i></i></div>
+  </div>
 
   <!-- Decorative Background: Faded Kuih Varieties (Malay, Chinese, Indian) & White Soundwaves -->
   <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
@@ -296,7 +341,7 @@
           </h2>
         </div>
       </div>
-      <p class="text-center text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Malaysian multilingual text-to-speech that runs in your browser: English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien. The 1MB models (938K stored weights) speak at up to 31x realtime on low-power edge devices, with no server and no GPU.</p>
+      <p class="text-center text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto mt-4 px-4">Malaysian multilingual text-to-speech that runs privately in your browser: English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien. The 1MB models (938K stored weights) speak at up to 31x realtime on low-power edge devices, with no server and no GPU. Free and open source.</p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -395,7 +440,7 @@
                 <!-- <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)"> -->
                 <input id="hf-token" type="password" class="w-[140px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="HF token (private repos)">
               </div>
-              <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): 1MB ONNX voices (938K stored weights), offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread.</p>
+              <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): 1MB ONNX voices (938K stored weights), offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread. Private (audio never leaves your device), free and open source.</p>
             </div>
             <div id="supported-langs" class="flex flex-wrap items-center gap-1.5 px-1 mt-2.5"></div>
 
@@ -569,7 +614,7 @@
     let actx = null, masterGain = null, sources = [], chunks = [];
     let streaming = false, stopped = false, streamedSec = 0, wavUrl = null, runId = 0;
     let pendingDir = 1, pendingDelta = 0, slotEls = null, carouselTimer = null, carouselFinish = null;
-    const SLOT_T = { main: 'translateX(0%) scale(1)', prev: 'translateX(-17%) scale(0.72)', next: 'translateX(17%) scale(0.72)' };
+    const SLOT_T = { main: 'translateX(0%) scale(1)', prev: 'translateX(-20%) scale(0.62)', next: 'translateX(20%) scale(0.62)' };
     let scrollFrame = -1;
     const FRAME_COUNTS = { yeeling1: 5, yeeling2: 5, yeelian1: 5, yeelian2: 5, yiklun: 10, yiklung: 10, yamini: 10, yashini: 10, yana: 10, yazir: 10, yogesh: 5, yogesh1: 5, yogeshan: 5 };
     const PALETTE = {
@@ -835,8 +880,8 @@
         img.src = still(v);
         if (isMain) img.id = 'charImg'; else img.removeAttribute('id');
       };
-      apply(slotEls.prev, VOICES[(currentIndex - 1 + n) % n], SLOT_T.prev, .5, 0, false);
-      apply(slotEls.next, VOICES[(currentIndex + 1) % n], SLOT_T.next, .5, 0, false);
+      apply(slotEls.prev, VOICES[(currentIndex - 1 + n) % n], SLOT_T.prev, .65, 0, false);
+      apply(slotEls.next, VOICES[(currentIndex + 1) % n], SLOT_T.next, .65, 0, false);
       apply(slotEls.main, VOICES[currentIndex], SLOT_T.main, 1, 10, true);
       void slotEls.main.offsetWidth;
       slotEls.prev.style.transition = ''; slotEls.main.style.transition = ''; slotEls.next.style.transition = '';
@@ -850,14 +895,14 @@
       if (dir > 0) {
         incoming = L.next; outgoing = L.main; recycled = L.prev;
         setSlot(incoming, SLOT_T.main, 1, 10);
-        setSlot(outgoing, SLOT_T.prev, .5, 0);
-        setSlot(recycled, 'translateX(-32%) scale(0.72)', 0, 0);
+        setSlot(outgoing, SLOT_T.prev, .65, 0);
+        setSlot(recycled, 'translateX(-30%) scale(0.62)', 0, 0);
         carouselFinish = () => {
           const nv = VOICES[(currentIndex + 1) % n];
           const rimg = recycled.querySelector('img');
           rimg.src = still(nv); rimg.removeAttribute('id');
           recycled.style.transition = 'none';
-          recycled.style.transform = SLOT_T.next; recycled.style.opacity = .5; recycled.style.zIndex = 0;
+          recycled.style.transform = SLOT_T.next; recycled.style.opacity = .65; recycled.style.zIndex = 0;
           void recycled.offsetWidth;
           recycled.style.transition = '';
           outgoing.querySelector('img').removeAttribute('id');
@@ -867,14 +912,14 @@
       } else {
         incoming = L.prev; outgoing = L.main; recycled = L.next;
         setSlot(incoming, SLOT_T.main, 1, 10);
-        setSlot(outgoing, SLOT_T.next, .5, 0);
-        setSlot(recycled, 'translateX(32%) scale(0.72)', 0, 0);
+        setSlot(outgoing, SLOT_T.next, .65, 0);
+        setSlot(recycled, 'translateX(30%) scale(0.62)', 0, 0);
         carouselFinish = () => {
           const pv = VOICES[(currentIndex - 1 + n) % n];
           const rimg = recycled.querySelector('img');
           rimg.src = still(pv); rimg.removeAttribute('id');
           recycled.style.transition = 'none';
-          recycled.style.transform = SLOT_T.prev; recycled.style.opacity = .5; recycled.style.zIndex = 0;
+          recycled.style.transform = SLOT_T.prev; recycled.style.opacity = .65; recycled.style.zIndex = 0;
           void recycled.offsetWidth;
           recycled.style.transition = '';
           outgoing.querySelector('img').removeAttribute('id');
@@ -1100,6 +1145,10 @@
     snapSlots();
     selectVoice(0, false);
     updateTimerDisplay(0, 0);
+    const hideSplash = () => { const sp = document.getElementById('splash'); if (!sp || sp.dataset.done) return; sp.dataset.done = '1'; sp.classList.add('splash-hide'); setTimeout(() => sp.remove(), 650); };
+    setTimeout(hideSplash, 1200);
+    window.addEventListener('load', () => setTimeout(hideSplash, 500));
+    setTimeout(hideSplash, 6000);
   </script>
 </body>
 </html>
