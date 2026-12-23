@@ -45,16 +45,16 @@ for await (const chunk of tts.stream('வணக்கம், நீங்க எ
 
 Standardized names: `kuih-tts-<size>-<voice>-<version>`.
 
-| Voice | 2M compact | 9M full | Graph RTF / speed* |
-| --- | --- | --- | --- |
-| Yeeling | `kuih-tts-2m-yeeling-0.1` | — | 0.039 · 25.9× realtime |
-| Yiklun | `kuih-tts-2m-yiklun-0.1` | `kuih-tts-9m-yiklun-1.0` | 0.047 · 21.2× (9m: 0.049 · 20.4×) |
-| Yamini | `kuih-tts-2m-yamini-0.1` | — | 0.041 · 24.6× |
-| Yogesh | `kuih-tts-2m-yogesh-0.1` | — | 0.047 · 21.3× |
-| Yana | `kuih-tts-2m-yana-0.1` | `kuih-tts-9m-yana-1.0` | 0.043 · 23.2× |
-| Yazir | `kuih-tts-2m-yazir-0.1` | `kuih-tts-9m-yazir-1.0` | 0.047 · 21.4× (9m: 0.050 · 20.1×) |
-| Yashini (+ Tamil) | `kuih-tts-2m-yashini-0.1` | `kuih-tts-9m-yashini-1.0` | 0.039 · 25.8× (9m: 0.042 · 24.1×) |
-| Yogeshan (+ Tamil) | `kuih-tts-2m-yogeshan-0.1` | `kuih-tts-9m-yogeshan-1.0` | 0.054 · 18.6× |
+| Voice | Sizes (standardized) | Graph RTF / speed* (1M · 2M · 9M) |
+| --- | --- | --- |
+| Yeeling | `kuih-tts-1m-yeeling-0.1`, `kuih-tts-2m-yeeling-0.1`, `kuih-tts-9m-yeeling-0.3` | 0.033 · 30.4× · 0.039 · 25.9× · 0.043 · 23.3× realtime |
+| Yiklun | `kuih-tts-1m-yiklun-0.1`, `kuih-tts-2m-yiklun-0.1`, `kuih-tts-9m-yiklun-1.0` | 0.040 · 24.8× · 0.047 · 21.2× · 0.049 · 20.4× |
+| Yamini | `kuih-tts-1m-yamini-0.1`, `kuih-tts-2m-yamini-0.1`, `kuih-tts-9m-yamini-1.0` | 0.032 · 31.6× · 0.041 · 24.6× · 0.043 · 23.5× |
+| Yogesh | `kuih-tts-1m-yogesh-0.1`, `kuih-tts-2m-yogesh-0.1`, `kuih-tts-9m-yogesh-1.0` | 0.040 · 25.1× · 0.047 · 21.3× · 0.051 · 19.8× |
+| Yana | `kuih-tts-1m-yana-0.1`, `kuih-tts-2m-yana-0.1`, `kuih-tts-9m-yana-1.0` | 0.034 · 29.9× · 0.043 · 23.2× · 0.043 · 23.2× |
+| Yazir | `kuih-tts-1m-yazir-0.1`, `kuih-tts-2m-yazir-0.1`, `kuih-tts-9m-yazir-1.0` | 0.040 · 24.8× · 0.047 · 21.4× · 0.050 · 20.1× |
+| Yashini (+ Tamil) | `kuih-tts-1m-yashini-0.1`, `kuih-tts-2m-yashini-0.1`, `kuih-tts-9m-yashini-1.0` | 0.033 · 30.4× · 0.039 · 25.8× · 0.042 · 24.1× |
+| Yogeshan (+ Tamil) | `kuih-tts-1m-yogeshan-0.1`, `kuih-tts-2m-yogeshan-0.1`, `kuih-tts-9m-yogeshan-1.0` | 0.041 · 24.3× · 0.054 · 18.6× · 0.054 · 18.6× |
 
 \*Local graph inference on 1 CPU thread (median), excluding frontend, EQ
 post-filter and startup; see the Python host's MODELS.md for per-model
@@ -71,7 +71,7 @@ graph (~8× realtime) and ~270 ms for 2.77 s on the 2M Yana graph.
 - `encodeWav(samples, sampleRate)` / `concatFloat32(chunks)` / `downloadWav()`
 - `runtimeInfo()` / `checkOnnxRuntime()`
 
-Options: `voice` (default `yeeling`), `size` (`2m` default / `9m`),
+Options: `voice` (default `yeeling`), `size` (`1m` default / `2m` / `9m`),
 `speed` (0.5–1.5), `pitch` (−4…+4 semitones; default +1 for Yeeling, 0
 otherwise), `range` (0.5–1.5), `eq` (`match`, `bright`, `off`; applied
 only where the voice publishes an EQ curve), `pause` between streamed

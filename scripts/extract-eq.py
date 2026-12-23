@@ -10,11 +10,12 @@ vendor = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().pa
 
 # (voice, size) -> vendor dir holding synth.py
 DIRS = {
-    ("yamini", "2m"): "yamini", ("yogesh", "2m"): "yogesh",
-    ("yana", "2m"): "yana-2m", ("yana", "9m"): "yana-9m",
-    ("yazir", "2m"): "yazir-2m", ("yazir", "9m"): "yazir-9m",
-    ("yashini", "2m"): "yashini-2m", ("yashini", "9m"): "yashini-9m",
-    ("yogeshan", "2m"): "yogeshan-2m", ("yogeshan", "9m"): "yogeshan-9m",
+    ("yamini", "1m"): "yamini-1m", ("yamini", "2m"): "yamini", ("yamini", "9m"): "yamini-9m",
+    ("yogesh", "1m"): "yogesh-1m", ("yogesh", "2m"): "yogesh", ("yogesh", "9m"): "yogesh-9m",
+    ("yana", "1m"): "yana-1m", ("yana", "2m"): "yana-2m", ("yana", "9m"): "yana-9m",
+    ("yazir", "1m"): "yazir-1m", ("yazir", "2m"): "yazir-2m", ("yazir", "9m"): "yazir-9m",
+    ("yashini", "1m"): "yashini-1m", ("yashini", "2m"): "yashini-2m", ("yashini", "9m"): "yashini-9m",
+    ("yogeshan", "1m"): "yogeshan-1m", ("yogeshan", "2m"): "yogeshan-2m", ("yogeshan", "9m"): "yogeshan-9m",
 }
 
 def grab(src, name):

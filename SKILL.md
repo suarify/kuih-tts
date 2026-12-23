@@ -9,7 +9,7 @@ Quick start:
 ```js
 import { speak, stream, listVoices } from '@suarify/kuih-tts';
 const { wav, audio, sampleRate } = await speak('Selamat pagi.', {
-  voice: 'yana', size: '2m', modelUrl: '/models/kuih-tts-2m-yana-0.1.onnx',
+  voice: 'yana', size: '1m', modelUrl: '/models/kuih-tts-1mb-yana-v0.1.onnx',
 });
 ```
 
@@ -17,7 +17,7 @@ Private HF repos: pass `hfToken` (or set `HF_TOKEN` in Node) to download
 from Hugging Face, or supply `modelUrl` / `modelPath`.
 
 Voices: yeeling, yiklun, yamini, yogesh, yana, yazir, yashini, yogeshan.
-Sizes: `2m` for all; `9m` for yiklun, yana, yazir, yashini, yogeshan.
+Sizes: `1m` (default), `2m` and `9m` for all eight voices.
 
 Use `stream(text, options)` for incremental playback: each yielded
 `Float32Array` is one sentence at 24 kHz mono, so the browser can queue

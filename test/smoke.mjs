@@ -12,12 +12,14 @@ import idFixtures from './id-fixtures.json' with { type: 'json' };
 import tamilFixtures from './tamil-fixtures.json' with { type: 'json' };
 
 assert.equal(Object.keys(VOICES).length, 8);
-assert.deepEqual(Object.keys(VOICES.yashini.sizes), ['2m', '9m']);
-assert.deepEqual(Object.keys(VOICES.yeeling.sizes), ['2m']);
+assert.deepEqual(Object.keys(VOICES.yashini.sizes), ['1m', '2m', '9m']);
+assert.deepEqual(Object.keys(VOICES.yeeling.sizes), ['1m', '2m', '9m']);
 assert.equal(listVoices().length, 8);
 assert.equal(resolveVoice('lenglui').key, 'yeeling');
 assert.equal(resolveVoice('lengchai', '9m').sizeKey, '9m');
-assert.throws(() => resolveVoice('yeeling', '9m'), /9m is not published/);
+assert.equal(resolveVoice('yeeling', '9m').cfg.file, 'yeeling_v0.3_int8.onnx');
+assert.equal(resolveVoice('yeeling').sizeKey, '1m');
+assert.equal(resolveVoice('lenglui').sizeKey, '2m');
 assert.equal(resolveModel('yana', { size: '9m' }).file, 'yana_v1_int8.onnx');
 assert.equal(eqData['yana-2m'].hz.length, 20);
 
