@@ -133,7 +133,7 @@
     #model-badge-btn{display:none !important;animation:badgeBlink 2.2s ease-in-out infinite}
     @keyframes badgeBlink{0%,100%{box-shadow:0 0 0 0 rgba(245,105,93,.45)}50%{box-shadow:0 0 0 9px rgba(245,105,93,0)}}
     #searchModal .hand-card{border-color:rgba(22,48,61,.35) !important;background-image:repeating-linear-gradient(180deg,rgba(249,213,207,.35) 0 22px,rgba(255,243,238,.35) 22px 44px,rgba(191,227,192,.28) 44px 66px,rgba(255,243,238,.35) 66px 88px)}
-    #infoModal .hand-card{border-color:rgba(120,72,40,.22) !important;background-image:repeating-linear-gradient(180deg,rgba(240,150,140,.20) 0 18px,rgba(255,255,255,.42) 18px 36px,rgba(246,196,69,.22) 36px 54px,rgba(255,255,255,.42) 54px 72px,rgba(150,205,150,.18) 72px 90px,rgba(255,255,255,.42) 90px 108px,rgba(180,130,90,.16) 108px 126px,rgba(255,255,255,.42) 126px 144px);background-size:100% 288px;animation:infoLapisShift 14s linear infinite}
+    #infoModal .hand-card{border-color:rgba(120,72,40,.22) !important;background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),repeating-linear-gradient(180deg,rgba(240,150,140,.25) 0 18px,rgba(255,255,255,.25) 18px 36px,rgba(246,196,69,.25) 36px 54px,rgba(255,255,255,.25) 54px 72px,rgba(150,205,150,.25) 72px 90px,rgba(255,255,255,.25) 90px 108px,rgba(180,130,90,.25) 108px 126px,rgba(255,255,255,.25) 126px 144px);background-size:100% 288px,100% 288px;animation:infoLapisShift 14s linear infinite}
     @keyframes infoLapisShift{from{background-position:0 0}to{background-position:0 144px}}
     .info-bar-row{display:flex;align-items:center;gap:.5rem;font-size:11px;color:#16303d}
     .info-bar{height:12px;border-radius:6px;border:1.5px solid #16303d;flex:none}
@@ -806,6 +806,7 @@
       <span id="loadText" style="font-family:'Patrick Hand',cursive;font-size:1rem;color:#16303d">Loading model…</span>
       <span style="width:170px;height:6px;border-radius:999px;background:rgba(22,48,61,.15);overflow:hidden;display:block;margin-top:3px"><span id="loadBar" style="display:block;height:100%;width:4%;background:#6fbf73;border-radius:999px;transition:width .15s ease"></span></span>
       <span id="loadPct" style="font-family:'Patrick Hand',cursive;font-size:.72rem;color:#385564"></span>
+      <span style="font-family:'Patrick Hand',cursive;font-size:.68rem;line-height:1.25;color:#385564;text-align:center;max-width:230px">One-time download only. After this first load, the voice stays in your browser cache and works offline.</span>
     </div>
   </div>
 
