@@ -153,6 +153,12 @@
     .char-face{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;margin-top:-28px;position:relative;z-index:2;box-shadow:0 4px 10px rgba(22,48,61,.28);outline:2px solid rgba(255,255,255,.9)}
     .voice-chip.bg-white .char-face{width:68px;height:68px}
     .char-face img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 8%;transform:scale(1.65);transform-origin:50% 16%}
+    #tts-highlight{position:absolute;top:1px;left:1px;right:1px;bottom:1px;overflow:hidden;pointer-events:none}
+    #hlInner{white-space:pre-wrap;word-break:break-word}
+    #tts-highlight-wrap.hl-on textarea{color:transparent;background:transparent;caret-color:#16303d}
+    #tts-highlight-wrap.hl-on .hl-word{pointer-events:auto;cursor:pointer}
+    .hl-word{border-radius:4px;padding:0 1px}
+    .hl-word.hl-now{background:#F5695D;color:#fff}
     .model-kuih{display:inline-block;width:36px;height:27px;vertical-align:-7px;margin-right:7px;line-height:0}
     .model-kuih svg{width:100%;height:100%;display:block}
     #featured-card{border-radius:60px 18px 55px 18px / 18px 55px 18px 60px !important}
@@ -492,12 +498,15 @@
               <label for="tts-input" class="block text-[10px] sm:text-[11px] font-semibold text-neutral-500 mb-1">
                 Type text to generate speech
               </label>
+              <div id="tts-highlight-wrap" class="relative">
+                <div id="tts-highlight" aria-hidden="true"><div id="hlInner" class="p-2.5 sm:p-3 text-xs sm:text-sm leading-relaxed"></div></div>
               <textarea
                 id="tts-input"
                 rows="3"
-                class="w-full rounded-xl border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 focus:ring-2 focus:ring-coral-500/20 outline-none p-2.5 sm:p-3 text-xs sm:text-sm text-neutral-800 leading-relaxed resize-none transition-all"
+                class="relative w-full rounded-xl border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 focus:ring-2 focus:ring-coral-500/20 outline-none p-2.5 sm:p-3 text-xs sm:text-sm text-neutral-800 leading-relaxed resize-none transition-all"
                 placeholder="Type Malaysian, Singlish, or multilingual text here..."
               >Wey bro, jom tapau kuih seri muka! Then lepak mamak later, can?</textarea>
+              </div>
 
               <!-- Audio Player Row -->
               <div class="mt-3 flex flex-wrap items-center gap-2">
@@ -1102,6 +1111,122 @@
       return actx;
     }
 
+    // Karaoke word highlighting synced to scheduled audio (AudioContext clock).
+    let hlBuiltText = null, hlFullWords = [], hlSpanEls = [], hlSpokenWords = [], hlWordTimes = [], hlEvents = [], hlActive = false, hlRaf = null, hlCurLocal = -1, hlBase = 0, hlPendingBase = 0, hlFullText = '';
+    function hlTokenize(text) {
+      const out = [];
+      const re = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7a3]|[^\s\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7a3]+|\s+/g;
+      let m;
+      while ((m = re.exec(text))) {
+        const t = m[0];
+        out.push({ text: t, start: m.index, ws: /^\s+$/.test(t) });
+      }
+      return out;
+    }
+    function buildHighlight() {
+      const wrap = document.getElementById('tts-highlight-wrap');
+      const inner = document.getElementById('hlInner');
+      if (!wrap || !inner || !ttsInput) return;
+      const text = ttsInput.value || '';
+      hlFullText = text;
+      hlFullWords = [];
+      hlSpanEls = [];
+      inner.textContent = '';
+      const frag = document.createDocumentFragment();
+      for (const tok of hlTokenize(text)) {
+        if (tok.ws) { frag.appendChild(document.createTextNode(tok.text)); }
+        else {
+          const sp = document.createElement('span');
+          sp.className = 'hl-word';
+          sp.dataset.gi = String(hlFullWords.length);
+          sp.textContent = tok.text;
+          frag.appendChild(sp);
+          hlSpanEls.push(sp);
+          hlFullWords.push(tok);
+        }
+      }
+      inner.appendChild(frag);
+      hlBuiltText = text;
+      wrap.classList.toggle('hl-on', text.length > 0);
+      hlCurLocal = -1;
+    }
+    function hlIsGap(pcm) {
+      const n = Math.min(pcm.length, 64);
+      for (let i = 0; i < n; i++) if (pcm[i] !== 0) return false;
+      return true;
+    }
+    function hlRebuildTimeline() {
+      if (!hlEvents.length || !hlSpokenWords.length) { hlWordTimes = []; return; }
+      const t0 = hlEvents[0].t0;
+      const t1 = hlEvents[hlEvents.length - 1].t1;
+      const span = Math.max(0.001, t1 - t0);
+      const weights = hlSpokenWords.map((w) => Math.max(1, w.text.length));
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      let acc = 0;
+      hlWordTimes = hlSpokenWords.map((w, i) => {
+        const s0 = t0 + (acc / totalW) * span;
+        acc += weights[i];
+        return { t0: s0, t1: t0 + (acc / totalW) * span };
+      });
+    }
+    function hlTick() {
+      if (!hlActive) { hlRaf = null; return; }
+      const now = actx ? actx.currentTime : 0;
+      let idx = hlCurLocal;
+      while (idx + 1 < hlWordTimes.length && now >= hlWordTimes[idx + 1].t0) idx++;
+      while (idx >= 0 && now < hlWordTimes[idx].t0) idx--;
+      if (idx !== hlCurLocal) {
+        const prev = hlBase + hlCurLocal;
+        if (prev >= 0 && hlSpanEls[prev]) hlSpanEls[prev].classList.remove('hl-now');
+        hlCurLocal = idx;
+        const cur = hlBase + idx;
+        if (idx >= 0 && hlSpanEls[cur]) hlSpanEls[cur].classList.add('hl-now');
+      }
+      hlRaf = requestAnimationFrame(hlTick);
+    }
+    function hlOnChunk(pcm, startAt, dur) {
+      if (hlIsGap(pcm)) return;
+      hlEvents.push({ t0: startAt, t1: startAt + dur });
+      hlActive = true;
+      const wrap = document.getElementById('tts-highlight-wrap');
+      if (wrap) wrap.classList.add('hl-on');
+      hlRebuildTimeline();
+      if (!hlRaf) hlRaf = requestAnimationFrame(hlTick);
+    }
+    function stopHighlight() {
+      hlActive = false;
+      if (hlRaf) { cancelAnimationFrame(hlRaf); hlRaf = null; }
+      for (const sp of hlSpanEls) sp.classList.remove('hl-now');
+      hlCurLocal = -1;
+      hlEvents = [];
+      hlWordTimes = [];
+    }
+    function hlBegin(spokenText, base) {
+      hlBase = base || 0;
+      hlSpokenWords = hlTokenize(spokenText).filter((t) => !t.ws);
+      hlEvents = [];
+      hlWordTimes = [];
+      hlCurLocal = -1;
+      if (hlBuiltText !== ttsInput.value) buildHighlight();
+    }
+    if (ttsInput) {
+      buildHighlight();
+      ttsInput.addEventListener('scroll', () => {
+        const inner = document.getElementById('hlInner');
+        if (inner) inner.style.transform = `translateY(${-ttsInput.scrollTop}px)`;
+      });
+      ttsInput.addEventListener('input', () => { if (!hlActive) buildHighlight(); });
+      document.getElementById('tts-highlight-wrap')?.addEventListener('click', (e) => {
+        const sp = e.target.closest('.hl-word');
+        if (!sp || !hlActive) return;
+        const gi = Number(sp.dataset.gi);
+        const w = hlFullWords[gi];
+        if (!w) return;
+        hlPendingBase = gi;
+        startSpeech(hlFullText.slice(w.start));
+      });
+    }
+
     function playChunk(pcm, when) {
       if (!pcm || !pcm.length) return Promise.resolve();
       const ctx = ensureCtx();
@@ -1129,6 +1254,7 @@
     }
 
     function stopPlayback(resetTimer = false) {
+      stopHighlight();
       hideLoading();
       runId++;
       stopped = true;
@@ -1310,8 +1436,11 @@
       if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
     }
 
-    async function startSpeech() {
-      const text = ttsInput.value.trim();
+    async function startSpeech(fromText) {
+      const text = (typeof fromText === 'string' && fromText.trim()) ? fromText : ttsInput.value.trim();
+      const hlBaseRun = hlPendingBase || 0;
+      hlPendingBase = 0;
+      hlBegin(text, hlBaseRun);
       const genT0 = performance.now();
       let firstAt = null, synthDoneAt = null;
       if (!text) { showToast('Please enter some text first!'); return; }
@@ -1358,12 +1487,14 @@
           cumSec += dur; streamedSec = cumSec;
           const startAt = Math.max(ctx0.currentTime + 0.06, playAt);
           lastEndPlay = playChunk(pcm, startAt);
+          hlOnChunk(pcm, startAt, dur);
           playAt = startAt + dur;
           const delayMs = Math.max(0, (startAt - ctx0.currentTime) * 1000);
           const pcmCopy = pcm, cumCopy = cumSec;
           setTimeout(() => { if (myRun === runId && !stopped) { updateBars(pcmCopy); updateTimerDisplay(cumCopy, cumCopy); } }, delayMs);
         }
         synthDoneAt = performance.now();
+        hlRebuildTimeline();
         if (!stopped && myRun === runId && chunks.length) {
           const wav = encodeWav(concatFloat32(chunks), 24000);
           const newUrl = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
@@ -1397,10 +1528,11 @@
             // Synthesis is done; scheduled audio may still be playing.
             // Keep pause handling live until the last chunk ends.
             lastEndPlay.then(() => {
-              if (myRun === runId && !stopped) { streaming = false; setPlayingUI(false); renderVoiceSelectors(); }
+              if (myRun === runId && !stopped) { streaming = false; stopHighlight(); setPlayingUI(false); renderVoiceSelectors(); }
             });
           } else {
             streaming = false;
+            stopHighlight();
             if (!stopped) setPlayingUI(false);
             renderVoiceSelectors();
           }
