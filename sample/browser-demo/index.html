@@ -208,16 +208,16 @@
     <div style="font-family:'Patrick Hand',cursive;font-size:1.05rem;color:#385564">Preparing voices…</div>
     <div class="splash-bar"><i></i></div>
     <div aria-hidden="true" style="position:absolute;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:8px;align-items:flex-end;opacity:.16;filter:grayscale(35%);pointer-events:none;max-width:96vw">
-      <img src="../../assets/voices/yeeling/yeeling1-still.webp" style="height:104px;object-fit:contain" alt="">
-      <img src="../../assets/voices/yeeling/yeelian1-still.webp" style="height:104px;object-fit:contain" alt="">
       <img src="../../assets/voices/yiklun/yiklun-still.webp" style="height:104px;object-fit:contain" alt="">
-      <img src="../../assets/voices/yiklun/yiklung-still.webp" style="height:104px;object-fit:contain" alt="">
-      <img src="../../assets/voices/yamini/yamini-still.webp" style="height:104px;object-fit:contain" alt="">
-      <img src="../../assets/voices/yashini/yashini-still.webp" style="height:104px;object-fit:contain" alt="">
-      <img src="../../assets/voices/yogesh/yogesh1-still.webp" style="height:104px;object-fit:contain" alt="">
+      <img src="../../assets/voices/yeeling/yeeling1-still.webp" style="height:104px;object-fit:contain" alt="">
       <img src="../../assets/voices/yogeshan/yogeshan-still.webp" style="height:104px;object-fit:contain" alt="">
-      <img src="../../assets/voices/yana/yana-still.webp" style="height:104px;object-fit:contain" alt="">
+      <img src="../../assets/voices/yashini/yashini-still.webp" style="height:104px;object-fit:contain" alt="">
+      <img src="../../assets/voices/yamini/yamini-still.webp" style="height:104px;object-fit:contain" alt="">
+      <img src="../../assets/voices/yogesh/yogesh1-still.webp" style="height:104px;object-fit:contain" alt="">
       <img src="../../assets/voices/yazir/yazir-still.webp" style="height:104px;object-fit:contain" alt="">
+      <img src="../../assets/voices/yana/yana-still.webp" style="height:104px;object-fit:contain" alt="">
+      <img src="../../assets/voices/yeeling/yeelian1-still.webp" style="height:104px;object-fit:contain" alt="">
+      <img src="../../assets/voices/yiklun/yiklung-still.webp" style="height:104px;object-fit:contain" alt="">
     </div>
   </div>
 
@@ -465,6 +465,7 @@
                 <span class="shrink-0 w-2 h-2 rounded-full bg-emerald-400" title="Engine Ready"></span>
               </div>
               <p id="model-name" class="text-base sm:text-lg font-semibold text-coral-600 mb-1" style="font-family:'Architects Daughter',cursive"></p>
+              <div id="supported-langs" class="flex flex-wrap items-center gap-1.5 px-0.5 mt-1 mb-2.5"></div>
 
               <!-- Model Size Pills -->
               <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-2.5">
@@ -549,7 +550,6 @@
               -->
               <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): 1MB ONNX voices (938K stored weights), offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread. Private (audio never leaves your device), free and open source.</p>
             </div>
-            <div id="supported-langs" class="flex flex-wrap items-center gap-1.5 px-1 mt-2.5"></div>
 
             <!--
             Social Proof Strip (hidden):
@@ -851,16 +851,16 @@
     const kuihFor = (v) => KUIH_ART[v.kuih] || KUIH_ART.lapis;
 
     const VOICES = [
-      { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Mix', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
-      { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？' },
       { key: 'yiklun', name: 'Yiklun', kuih: 'serimuka', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?', char: ['yiklun', 'yiklung'] },
-      { key: 'yiklung', name: 'Yiklung', kuih: 'apam', label: 'M-Hokkien', chipLabel: 'M-Hokkien (Yiklung)', desc: '1M Hokkien voice · RTF 0.056', lang: 'Hokkien', sample: '汝食飽未？若未食，我煮好食的粿條互汝食！我今仔日真歡喜，因為今仔日天氣真好，明仔載我閣欲去巴剎買菜。', char: ['yiklun', 'yiklun'] },
-      { key: 'yamini', name: 'Yamini', kuih: 'achu', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Aiyah, shop closing already leh... You want takeaway or not ah? Confirm nice one lor, very cheap mah! Wah, finish liow meh? Can wait lah, bah!' },
-      { key: 'yashini', name: 'Yashini', kuih: 'murukku', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1M voice · RTF 0.033 · Tamil', lang: 'Tamil', sample: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? Kalau boleh, 我等下call你。' },
-      { key: 'yogesh', name: 'Yogesh', kuih: 'ladu', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
+      { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Mix', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
       { key: 'yogeshan', name: 'Yogeshan', kuih: 'adirasam', label: 'F-Tamil', chipLabel: 'F-Tamil (Yogeshan)', desc: '1M voice · RTF 0.041 · Tamil', lang: 'Tamil', sample: 'வணக்கம் machan, நாளைக்கு kita jumpa di stesen, boleh吗？' },
-      { key: 'yana', name: 'Yana', kuih: 'ondeh', label: 'F-Malay', chipLabel: 'F-Malay (Yana)', desc: '1M voice · RTF 0.034 · 30x realtime', lang: 'Malay', sample: 'Wey bro, jom tapau kuih seri muka! Then lepak mamak later, can?' },
+      { key: 'yashini', name: 'Yashini', kuih: 'murukku', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1M voice · RTF 0.033 · Tamil', lang: 'Tamil', sample: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? Kalau boleh, 我等下call你。' },
+      { key: 'yamini', name: 'Yamini', kuih: 'achu', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Aiyah, shop closing already leh... You want takeaway or not ah? Confirm nice one lor, very cheap mah! Wah, finish liow meh? Can wait lah, bah!' },
+      { key: 'yogesh', name: 'Yogesh', kuih: 'ladu', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
       { key: 'yazir', name: 'Yazir', kuih: 'bahulu', label: 'M-Malay', chipLabel: 'M-Malay (Yazir)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: 'Selamat pagi semua! Hari ini cuaca baik, sesuai sangat pekena teh tarik.' },
+      { key: 'yana', name: 'Yana', kuih: 'ondeh', label: 'F-Malay', chipLabel: 'F-Malay (Yana)', desc: '1M voice · RTF 0.034 · 30x realtime', lang: 'Malay', sample: 'Wey bro, jom tapau kuih seri muka! Then lepak mamak later, can?' },
+      { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？' },
+      { key: 'yiklung', name: 'Yiklung', kuih: 'apam', label: 'M-Hokkien', chipLabel: 'M-Hokkien (Yiklung)', desc: '1M Hokkien voice · RTF 0.056', lang: 'Hokkien', sample: '汝食飽未？若未食，我煮好食的粿條互汝食！我今仔日真歡喜，因為今仔日天氣真好，明仔載我閣欲去巴剎買菜。', char: ['yiklun', 'yiklun'] },
     ];
 
     const LANG_SAMPLES = {
@@ -909,9 +909,9 @@
       const el = document.getElementById('supported-langs');
       if (!el) return;
       const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0];
-      el.innerHTML = `<span class="text-white/95">${active.name} supports:</span>` + LANG_LIST.map(([code, label], i) => sup[i]
-        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 text-neutral-800 text-[10px] font-semibold">✓ ${label}</span>`
-        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-white/50 text-[10px] font-semibold">✕ ${label}</span>`).join('');
+      el.innerHTML = `<span class="text-neutral-500 font-semibold text-[11px]">${active.name} supports:</span>` + LANG_LIST.map(([code, label], i) => sup[i]
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF0EE] text-coral-600 border border-coral-500/30 text-[10px] font-semibold">✓ ${label}</span>`
+        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-50 text-neutral-400 border border-neutral-200 text-[10px] font-semibold">✕ ${label}</span>`).join('');
     }
     const audioEl = document.createElement('audio');
     audioEl.hidden = true;
@@ -1469,8 +1469,14 @@
 
     document.getElementById('swipe-prev').addEventListener('click', () => selectVoice(currentIndex - 1));
     document.getElementById('swipe-next').addEventListener('click', () => selectVoice(currentIndex + 1));
-    document.getElementById('chip-prev').addEventListener('click', () => characterChipsEl.scrollBy({ left: -180, behavior: 'smooth' }));
-    document.getElementById('chip-next').addEventListener('click', () => characterChipsEl.scrollBy({ left: 180, behavior: 'smooth' }));
+    document.getElementById('chip-prev').addEventListener('click', () => {
+      if (characterChipsEl.scrollLeft <= 10) characterChipsEl.scrollTo({ left: characterChipsEl.scrollWidth, behavior: 'smooth' });
+      else characterChipsEl.scrollBy({ left: -180, behavior: 'smooth' });
+    });
+    document.getElementById('chip-next').addEventListener('click', () => {
+      if (characterChipsEl.scrollLeft + characterChipsEl.clientWidth >= characterChipsEl.scrollWidth - 10) characterChipsEl.scrollTo({ left: 0, behavior: 'smooth' });
+      else characterChipsEl.scrollBy({ left: 180, behavior: 'smooth' });
+    });
 
     document.addEventListener('keydown', (e) => {
       if (document.activeElement === ttsInput) return;
