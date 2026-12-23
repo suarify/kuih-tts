@@ -130,6 +130,7 @@
   <style>
     .hand-card{font-family:'Patrick Hand',cursive,sans-serif !important;border:2px solid #16303d !important;border-radius:255px 15px 225px 15px/15px 225px 15px 255px !important;box-shadow:3px 4px 0 rgba(22,48,61,.18) !important}
     .hand-card h3,.hand-card label{font-family:'Architects Daughter',cursive,sans-serif}
+    #featured-card{border-radius:60px 18px 55px 18px / 18px 55px 18px 60px !important}
     .kw-hl{color:#E05244;background:#FFE9E5;padding:0 .3em;border-radius:.45em;font-weight:700}
     #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#FBE4DE,#F9F1E7 45%,#E9F1E6);transition:opacity .55s ease}
     #splash.splash-hide{opacity:0;pointer-events:none}
@@ -462,7 +463,8 @@
               </div>
             </div>
 
-            <!-- Social Proof Strip -->
+            <!--
+            Social Proof Strip (hidden):
             <div class="hidden sm:inline-flex items-center gap-2.5 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1.5 w-fit border border-white/25">
               <div class="flex -space-x-2" id="creator-avatars"></div>
               <div class="leading-tight">
@@ -472,6 +474,7 @@
                 <p class="text-[10px] font-medium text-white/95">Rated 5 Stars by Malaysian Creators</p>
               </div>
             </div>
+            -->
           </div>
 
           <!-- CENTER COLUMN: Borderless Seamless Overlapping Character Cutout -->
@@ -773,10 +776,10 @@
       characterChipsEl.innerHTML = VOICES.map((v, idx) => {
         const isActive = idx === currentIndex;
         return `
-          <button data-index="${idx}" class="voice-chip shrink-0 inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 px-2 sm:px-2.5 py-1 rounded-full text-[9px] sm:text-[10.5px] font-semibold transition-all ${
+          <button data-index="${idx}" title="${v.chipLabel}" class="voice-chip shrink-0 inline-flex flex-col items-center gap-0.5 p-1.5 rounded-2xl text-[9px] sm:text-[10px] font-semibold transition-all ${
             isActive ? 'bg-white text-coral-600 shadow-sm scale-[1.03]' : 'bg-white/25 text-white hover:bg-white/40'
           }">
-            <img src="${still(v)}" class="w-6 h-6 rounded-full object-cover shrink-0" style="object-position:50% 15%" alt="">${v.chipLabel}
+            <img src="${still(v)}" class="w-11 h-14 rounded-xl object-cover shrink-0" style="object-position:50% 12%" alt="">${v.name}
           </button>
         `;
       }).join('');
