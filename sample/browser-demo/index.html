@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -119,6 +120,10 @@
     ::-webkit-scrollbar-track {
       background: transparent;
     }
+  </style>
+  <style>
+    .hand-card{font-family:'Patrick Hand',cursive,sans-serif !important;border:2px solid #16303d !important;border-radius:255px 15px 225px 15px/15px 225px 15px 255px !important;box-shadow:3px 4px 0 rgba(22,48,61,.18) !important}
+    .hand-card h3,.hand-card label{font-family:'Architects Daughter',cursive,sans-serif}
   </style>
 </head>
 <body class="relative flex items-center justify-center p-2.5 sm:p-5 lg:p-8">
@@ -300,13 +305,14 @@
           <!-- LEFT COLUMN: TTS Control Box & Audio Player -->
           <div id="tts-box" class="flex-[1.35] min-w-0 flex flex-col gap-3 pb-4 sm:pb-6 z-10">
             <!-- White TTS Card -->
-            <div class="bg-white rounded-2xl p-3 sm:p-5 shadow-[0_14px_34px_-12px_rgba(140,40,30,0.22)]">
+            <div class="hand-card bg-white rounded-2xl p-3 sm:p-5 shadow-[0_14px_34px_-12px_rgba(140,40,30,0.22)]">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <h3 class="text-[13px] sm:text-base font-bold text-neutral-900 tracking-tight truncate">
                   kuih tts · 1MB Multilingual
                 </h3>
                 <span class="shrink-0 w-2 h-2 rounded-full bg-emerald-400" title="Engine Ready"></span>
               </div>
+              <p id="model-name" class="text-[11px] sm:text-xs font-semibold text-coral-600 mb-1"></p>
 
               <!-- Model Size Pills -->
               <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-2.5">
@@ -376,7 +382,7 @@
                 </button>
               </div>
               <div class="mt-2.5 flex flex-wrap items-center gap-2">
-                <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)">
+                <!-- <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)"> -->
                 <input id="hf-token" type="password" class="w-[140px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="HF token (private repos)">
               </div>
             </div>
@@ -390,7 +396,7 @@
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
 
-                <div id="character-chips" class="flex-1 flex flex-wrap items-center gap-1 sm:gap-1.5"></div>
+                <div id="character-chips" class="flex-1 flex flex-nowrap items-center gap-1 sm:gap-1.5 overflow-x-auto pb-1"></div>
 
                 <button id="chip-next" aria-label="Next voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -414,14 +420,20 @@
           <div id="portrait-zone" class="relative flex-1 min-w-[140px] max-w-[330px] flex flex-col items-center justify-end self-stretch -mt-10 sm:-mt-20 lg:-mt-28 z-20 select-none">
             <!-- Soft radial glow behind transparent character -->
             <div aria-hidden="true" class="absolute bottom-4 w-44 h-44 sm:w-64 sm:h-64 rounded-full bg-white/20 blur-2xl pointer-events-none"></div>
-            <!-- Pale green SVG patches behind character -->
-            <svg aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 330 430" preserveAspectRatio="xMidYMid slice">
-              <path d="M165 18 C235 10 292 62 296 138 C299 198 262 246 212 258 C150 272 78 240 52 182 C26 124 74 28 165 18Z" fill="#D9E7D5" opacity="0.55"/>
-              <circle cx="62" cy="330" r="54" fill="#CDE3C8" opacity="0.5"/>
-              <circle cx="282" cy="352" r="68" fill="#E9F1E6" opacity="0.65"/>
-              <rect x="238" y="58" width="58" height="58" rx="14" transform="rotate(18 267 87)" fill="#D9E7D5" opacity="0.45"/>
-              <rect x="28" y="96" width="44" height="44" rx="12" transform="rotate(-14 50 118)" fill="#E9F1E6" opacity="0.55"/>
-              <path d="M40 268 C90 244 150 262 196 246 C240 230 282 250 300 286 C250 306 90 306 40 268Z" fill="#CDE3C8" opacity="0.4"/>
+            <!-- Kuih-shape patches behind character (colors change per character) -->
+            <svg id="kuih-patches" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 330 430" preserveAspectRatio="xMidYMid slice">
+              <path class="kp-main" d="M165 30 C230 22 288 70 292 140 C295 195 260 240 210 252 C150 266 80 236 54 182 C28 128 76 38 165 30Z" fill="#F9D5CF" opacity="0.55"/>
+              <g class="kp-lapis" opacity="0.65">
+                <rect x="36" y="300" width="120" height="22" rx="11" fill="#FBE4DE"/>
+                <rect x="44" y="322" width="104" height="22" rx="11" fill="#F6CFC8"/>
+                <rect x="52" y="344" width="88" height="22" rx="11" fill="#FBE4DE"/>
+              </g>
+              <g class="kp-ondeh" opacity="0.65">
+                <circle cx="258" cy="70" r="16" fill="#FBE4DE"/>
+                <circle cx="284" cy="92" r="12" fill="#F6CFC8"/>
+                <circle cx="240" cy="98" r="10" fill="#F9D5CF"/>
+              </g>
+              <path class="kp-dome" d="M232 300 C232 262 262 244 284 262 C306 280 306 304 296 318 L240 318 C234 312 232 306 232 300Z" fill="#F6CFC8" opacity="0.5"/>
             </svg>
 
             <!-- Left Swipe Arrow -->
@@ -449,7 +461,7 @@
             </button>
 
             <!-- Featured Voice Card (under character) -->
-            <div id="featured-card" class="bg-white rounded-2xl p-3.5 shadow w-full max-w-[280px] mt-3 mb-2 relative z-20 mx-auto shadow-[0_14px_34px_-12px_rgba(140,40,30,0.22)]">
+            <div id="featured-card" class="hand-card bg-white rounded-2xl p-3.5 shadow w-full max-w-[280px] mt-3 mb-2 relative z-20 mx-auto shadow-[0_14px_34px_-12px_rgba(140,40,30,0.22)]">
               <p class="text-[11px] font-bold text-neutral-900 mb-2">Featured Voice</p>
               <div class="flex items-center gap-2.5 mb-2.5">
                 <div id="featured-avatar" class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-coral-500/25 bg-[#FFF0EE]"></div>
@@ -510,13 +522,15 @@
       yana: ['yana', 'yana'], yazir: ['yazir', 'yazir'],
       yashini: ['yashini', 'yashini'], yogeshan: ['yogeshan', 'yogeshan'],
     };
-    const still = (v) => `../../assets/voices/${CHAR[v.key][0]}/${CHAR[v.key][1]}-still.webp`;
-    const anim = (v) => `../../assets/voices/${CHAR[v.key][0]}/${CHAR[v.key][1]}.webp`;
+    const charOf = (v) => v.char || CHAR[v.key];
+    const still = (v) => `../../assets/voices/${charOf(v)[0]}/${charOf(v)[1]}-still.webp`;
+    const anim = (v) => `../../assets/voices/${charOf(v)[0]}/${charOf(v)[1]}.webp`;
 
     const VOICES = [
       { key: 'yeeling', name: 'Yeeling', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Chinese', sample: '明天早上十点，我们在楼下见，可以吗？' },
       { key: 'yeelian', name: 'Yeelian', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '汝今仔日欲去佗位？' },
       { key: 'yiklun', name: 'Yiklun', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen.' },
+      { key: 'yiklun', name: 'Yiklung', label: 'M-Malay', chipLabel: 'M-Malay (Yiklung)', desc: 'Yiklun voice · alt look', lang: 'Malay', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen.', char: ['yiklun', 'yiklung'] },
       { key: 'yamini', name: 'Yamini', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Vanakkam! Want some fresh jalebi and hot masala chai this evening?' },
       { key: 'yogesh', name: 'Yogesh', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Dei macha, listen to this voice quality. One megabyte only, power ah!' },
       { key: 'yana', name: 'Yana', label: 'F-Malay', chipLabel: 'F-Malay (Yana)', desc: '1M voice · RTF 0.034 · 30x realtime', lang: 'Malay', sample: 'Wey bro, jom tapau kuih seri muka! Then lepak mamak later, can?' },
@@ -540,6 +554,23 @@
     let userEditedText = false;
     let actx = null, masterGain = null, sources = [], chunks = [];
     let streaming = false, stopped = false, streamedSec = 0, wavUrl = null, runId = 0;
+    let scrollFrame = -1;
+    const FRAME_COUNTS = { yeeling1: 5, yeeling2: 5, yeelian1: 5, yeelian2: 5, yiklun: 10, yiklung: 10, yamini: 10, yashini: 10, yana: 10, yazir: 10, yogesh: 5, yogesh1: 5, yogeshan: 5 };
+    const PALETTE = {
+      yeeling: ['#F9D5CF', '#F6CFC8', '#FBE4DE'], yeelian: ['#F6DFCE', '#EFD3B8', '#FAEBDD'],
+      yiklun: ['#DDEBD9', '#CBE3C4', '#E9F3DF'], yamini: ['#F3D9E2', '#EFC6D4', '#F9E7EE'],
+      yogesh: ['#D8E8DC', '#C2DCC9', '#E6F2EA'], yana: ['#F3EAD9', '#EBDCC3', '#FAF3E7'],
+      yazir: ['#D8E6DA', '#BFD8C6', '#E6F0E9'], yashini: ['#F6DCE3', '#F0C3CF', '#FAE9EE'],
+      yogeshan: ['#EAD9D2', '#DFC2B6', '#F5EAE4'],
+    };
+    function applyPalette() {
+      const pal = PALETTE[VOICES[currentIndex].key]; if (!pal) return;
+      const set = (sel, fill) => document.querySelectorAll(sel).forEach((el) => el.setAttribute('fill', fill));
+      set('#kuih-patches .kp-main', pal[0]);
+      set('#kuih-patches .kp-dome', pal[1]);
+      document.querySelectorAll('#kuih-patches .kp-lapis rect').forEach((el, i) => el.setAttribute('fill', pal[i % 2 ? 1 : 2]));
+      document.querySelectorAll('#kuih-patches .kp-ondeh circle').forEach((el, i) => el.setAttribute('fill', pal[[2, 1, 0][i % 3]]));
+    }
     const LANGS = {
       yeeling: 'English · Bahasa Malaysia · Mandarin',
       yeelian: 'Hokkien (Hanzi)',
@@ -665,6 +696,8 @@
         }`;
       });
       sizeMeta.textContent = `${cfg.bytes.toLocaleString()} bytes · RTF ${cfg.rtf} · ${cfg.speedX}x realtime`;
+      const mn = document.getElementById('model-name');
+      if (mn) mn.textContent = `${VOICES[currentIndex].name} · ${currentSize.toUpperCase()} model — ${cfg.file}`;
       if (modelUrlInput) modelUrlInput.placeholder = `Model URL (optional) — e.g. ${cfg.file}`;
     }
 
@@ -673,7 +706,7 @@
       characterChipsEl.innerHTML = VOICES.map((v, idx) => {
         const isActive = idx === currentIndex;
         return `
-          <button data-index="${idx}" class="voice-chip px-2 sm:px-2.5 py-1 rounded-full text-[9px] sm:text-[10.5px] font-semibold transition-all ${
+          <button data-index="${idx}" class="voice-chip shrink-0 px-2 sm:px-2.5 py-1 rounded-full text-[9px] sm:text-[10.5px] font-semibold transition-all ${
             isActive ? 'bg-white text-coral-600 shadow-sm scale-[1.03]' : 'bg-white/25 text-white hover:bg-white/40'
           }">
             ${v.chipLabel}
@@ -773,6 +806,7 @@
 
     function selectVoice(index, autoPlay = false) {
       stopPlayback(false);
+      if (wavUrl) { URL.revokeObjectURL(wavUrl); wavUrl = null; audioEl.removeAttribute('src'); }
       currentIndex = (index + VOICES.length) % VOICES.length;
       const active = VOICES[currentIndex];
       charStage.classList.add('switching');
@@ -784,6 +818,8 @@
       if (!userEditedText) ttsInput.value = active.sample;
       const langsEl = document.getElementById('supported-langs');
       if (langsEl) langsEl.textContent = `${active.name} supports: ${LANGS[active.key]}`;
+      scrollFrame = -1;
+      applyPalette();
       document.querySelectorAll('.lang-pill').forEach(pill => {
         const match = pill.dataset.lang === active.lang;
         pill.className = `lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all ${
@@ -815,7 +851,7 @@
         const cfg = PKG_VOICES[active.key].sizes[currentSize];
         const tts = await loadTTS({
           voice: active.key, size: currentSize,
-          modelUrl: modelUrlInput.value.trim() || undefined,
+          modelUrl: modelUrlInput?.value.trim() || undefined,
           hfToken: hfTokenInput.value.trim() || undefined,
         });
         if (stopped || myRun !== runId) return;
@@ -945,6 +981,7 @@
     // GSAP scroll animations: character/portrait slide in on scroll (CDN optional).
     if (window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(window.ScrollTrigger);
+      window.addEventListener('load', () => window.ScrollTrigger.refresh());
       gsap.from('#portrait-zone', { y: 70, opacity: 0, duration: 0.9, ease: 'power3.out',
         scrollTrigger: { trigger: '#portrait-zone', start: 'top 88%' } });
       gsap.from('#charImg', { x: 60, opacity: 0, duration: 0.8, ease: 'power3.out',
@@ -953,8 +990,22 @@
         scrollTrigger: { trigger: '#portrait-zone', start: 'top bottom', end: 'bottom top', scrub: 1 } });
       gsap.from('.voice-chip', { y: 22, opacity: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out',
         scrollTrigger: { trigger: '#character-chips', start: 'top 95%' } });
-      gsap.from('#featured-card', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out',
-        scrollTrigger: { trigger: '#featured-card', start: 'top 95%' } });
+      // Scroll-driven frame animation: scrolling cycles the avatar through
+      // its sheet frames (paused while audio is playing the animated loop).
+      window.ScrollTrigger.create({
+        trigger: document.body, start: 'top top', end: 'max',
+        onUpdate: (self) => {
+          if (streaming || isPlaying) return;
+          const active = VOICES[currentIndex];
+          const [folder, sheet] = charOf(active);
+          const n = FRAME_COUNTS[sheet] || 5;
+          const idx = Math.min(n - 1, Math.floor(self.progress * n));
+          if (idx !== scrollFrame) {
+            scrollFrame = idx;
+            const img = document.getElementById('charImg');
+            if (img) img.src = `../../assets/voices/${folder}/${sheet}/frame-${String(idx + 1).padStart(2, '0')}.webp`;
+          }
+        } });
     }
 
     buildBackgroundWaves();
