@@ -331,13 +331,36 @@
         </button>
         -->
 
-        <!-- Animated Malaysian kuih beside the badge -->
-        <svg id="badgeKuih" class="hidden sm:block shrink-0" viewBox="0 0 96 36" width="72" height="27" aria-hidden="true">
-          <ellipse cx="48" cy="31" rx="44" ry="4.5" fill="#ffffff" opacity="0.85"/>
-          <g class="splash-kuih"><rect x="6" y="10" width="20" height="6" rx="3" fill="#F6CFC8"/><rect x="6" y="17" width="20" height="6" rx="3" fill="#FFF3EE"/><rect x="6" y="24" width="20" height="6" rx="3" fill="#BFE3C0"/></g>
-          <g class="splash-kuih" style="animation-delay:.2s"><circle cx="38" cy="26" r="7" fill="#9CCB86"/><circle cx="50" cy="22" r="6" fill="#9CCB86"/><circle cx="44" cy="17" r="5.5" fill="#9CCB86"/><circle cx="36" cy="23" r="1.6" fill="#ffffff" opacity=".85"/><circle cx="48" cy="20" r="1.6" fill="#ffffff" opacity=".85"/></g>
-          <g class="splash-kuih" style="animation-delay:.4s"><path d="M62 30 C62 19 69 13 76 13 C83 13 90 19 90 30 Z" fill="#F2A7B8"/><path d="M76 19 C71 19 68 23 69 27 C70 30 74 31 77 28" fill="none" stroke="#ffffff" stroke-width="2" opacity=".55" stroke-linecap="round"/></g>
-        </svg>
+        <!-- Jumping Malaysian kuih above the 1MB badge: lapis, ondeh-ondeh, ang ku -->
+        <span class="inline-flex flex-col items-center shrink-0">
+          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-7px" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
+            <ellipse cx="75" cy="50" rx="68" ry="6" fill="#ffffff" opacity="0.9"/>
+            <g class="splash-kuih">
+              <rect x="8" y="14" width="34" height="32" rx="4" fill="#fff" stroke="#16303d" stroke-width="1.8"/>
+              <rect x="11" y="17" width="28" height="6" fill="#EF7AA5"/>
+              <rect x="11" y="23" width="28" height="6" fill="#F6C445"/>
+              <rect x="11" y="29" width="28" height="6" fill="#8FD0A0"/>
+              <rect x="11" y="35" width="28" height="6" fill="#7FB3E0"/>
+            </g>
+            <g class="splash-kuih" style="animation-delay:.18s">
+              <circle cx="60" cy="38" r="10" fill="#6FBF73" stroke="#16303d" stroke-width="1.8"/>
+              <circle cx="76" cy="30" r="11" fill="#6FBF73" stroke="#16303d" stroke-width="1.8"/>
+              <circle cx="66" cy="24" r="9" fill="#6FBF73" stroke="#16303d" stroke-width="1.8"/>
+              <circle cx="56" cy="34" r="1.9" fill="#fff"/><circle cx="64" cy="41" r="1.9" fill="#fff"/>
+              <circle cx="72" cy="26" r="1.9" fill="#fff"/><circle cx="80" cy="33" r="1.9" fill="#fff"/>
+              <circle cx="63" cy="21" r="1.7" fill="#fff"/><circle cx="82" cy="27" r="1.7" fill="#fff"/>
+              <path d="M62 15 C66 9 72 8 76 11 C71 12 68 15 67 19 Z" fill="#3E7C4F"/>
+            </g>
+            <g class="splash-kuih" style="animation-delay:.36s">
+              <ellipse cx="122" cy="34" rx="20" ry="14" fill="#DE4B3A" stroke="#16303d" stroke-width="1.8"/>
+              <ellipse cx="122" cy="34" rx="11" ry="8" fill="none" stroke="#B93A2E" stroke-width="1.8"/>
+              <circle cx="122" cy="34" r="2.6" fill="#B93A2E"/>
+              <circle cx="112" cy="28" r="1.8" fill="#FFD9D2"/><circle cx="132" cy="28" r="1.8" fill="#FFD9D2"/>
+              <circle cx="114" cy="40" r="1.8" fill="#FFD9D2"/><circle cx="130" cy="40" r="1.8" fill="#FFD9D2"/>
+            </g>
+            <path d="M48 8 l0 9 M43.5 12.5 l9 0" stroke="#F5695D" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+            <path d="M100 6 l0 9 M95.5 10.5 l9 0" stroke="#F5695D" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+          </svg>
 
         <!-- 1MB 938K MODEL Badge -->
         <button id="model-badge-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-coral-500/40 bg-[#FFF4F2] hover:bg-[#FFE9E5] text-coral-600 text-[10px] sm:text-[11px] font-bold tracking-wide uppercase transition-colors">
@@ -348,6 +371,7 @@
           </span>
           <span>1MB · 938K MODEL</span>
         </button>
+        </span>
       </div>
     </header>
 
