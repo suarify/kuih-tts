@@ -744,11 +744,12 @@
         <button type="button" id="infoClose" aria-label="Close" style="font-size:1.4rem;line-height:1;background:none;border:none;cursor:pointer;color:#265c36">×</button>
       </div>
       <p class="font-script text-xl sm:text-2xl leading-tight mt-1" style="color:#265c36">World-first: Malaysian multilingual under <span style="font-size:1.15em">1MB</span>.</p>
-      <p class="text-[13px] text-neutral-700 mt-2">One tiny voice that <strong>switches language mid-sentence</strong>, the way Singaporeans and Malaysians actually talk. Type BM, Mandarin and English in a single sentence; hear it back in a single voice, generated privately in your browser.</p>
+      <p class="text-[13px] text-neutral-700 mt-2">One tiny voice that <strong>switches language mid-sentence</strong>, the way Singaporeans and Malaysians actually talk. Type BM, Mandarin, English and Tamil in a single sentence with Yogeshan or Yashini; hear it back in a single voice, generated privately in your browser.</p>
       <div class="flex flex-wrap gap-1.5 mt-3">
-        <span class="kw-chip">language switching</span><span class="kw-chip">code-switching</span><span class="kw-chip">English</span><span class="kw-chip">Bahasa Malaysia</span><span class="kw-chip">Mandarin</span><span class="kw-chip">Cantonese</span><span class="kw-chip">Tamil</span><span class="kw-chip">Manglish</span><span class="kw-chip">Singlish</span><span class="kw-chip">Hokkien</span><span class="kw-chip" style="font-size:11.5px">0.986MB</span><span class="kw-chip">works offline</span><span class="kw-chip">private</span><span class="kw-chip">24 kHz</span><span class="kw-chip">no per-character bill</span>
+        <span class="kw-chip">Y-series</span><span class="kw-chip">language switching</span><span class="kw-chip">code-switching</span><span class="kw-chip">English</span><span class="kw-chip">Bahasa Malaysia</span><span class="kw-chip">Mandarin</span><span class="kw-chip">Cantonese</span><span class="kw-chip">Tamil</span><span class="kw-chip">Manglish</span><span class="kw-chip">Singlish</span><span class="kw-chip">Hokkien</span><span class="kw-chip" style="font-size:11.5px">0.986MB</span><span class="kw-chip">works offline</span><span class="kw-chip">private</span><span class="kw-chip">24 kHz</span><span class="kw-chip">no per-character bill</span>
       </div>
 
+      <p class="text-[11px] text-neutral-600 mt-3 leading-snug"><b style="color:#265c36">The Y-series:</b> every Kuih voice name starts with Y: Yeeling, Yiklun, Yamini, Yogesh, Yana, Yazir, Yashini, Yogeshan, Yeelian, Yiklung, Yeeling HK and Yiklung HK. Same Y family, different layers: rojak, Tamil, Hokkien and Cantonese voices.</p>
       <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Side by side: what each one actually does</p>
       <table class="w-full text-[11px]" style="border-collapse:collapse;color:#16303d">
         <thead>
@@ -762,7 +763,7 @@
         <tbody>
           <tr>
             <td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Language switching mid-sentence</td>
-            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>Yes:</b> BM + Mandarin + English in one sentence, one voice</td>
+            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>Yes:</b> BM + Mandarin + English + Tamil (Yogeshan, Yashini) in one sentence, one voice</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">No: one voice per language</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">No: one voice per language</td>
           </tr>
@@ -817,13 +818,27 @@
         <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M weights</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>312 MB</b></div>
       </div>
 
-      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Speed: time to generate ~7s of speech, 1 CPU thread, graph only (seconds lower is better, RTF factor higher is faster)</p>
+      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Time to first audio (seconds, lower is better)</p>
       <div class="flex flex-col gap-1.5">
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span> (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:47%;background:#6fbf73"></span></span><b>0.24s · 30x</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee Malay merged</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#f6c445"></span></span><b>0.50s · 14x</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro voice (Elena)*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:45%;background:#ef8a7a"></span></span><b>0.23s · 31x</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span> warm (this tab)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:17%;min-width:8px;background:#6fbf73"></span></span><b>0.6s</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee-8M cold (ORT-web)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#f6c445"></span></span><b>3.6s</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M browser</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>below realtime</b></div>
       </div>
-      <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness.</p>
+
+      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">RTF speed factor, graph only (higher is faster)</p>
+      <div class="flex flex-col gap-1.5">
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span> (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:97%;background:#6fbf73"></span></span><b>30x · RTF 0.033</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee Malay merged</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:45%;background:#f6c445"></span></span><b>14x · RTF 0.070</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro voice (Elena)*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>31x · RTF 0.032</b></div>
+      </div>
+
+      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Naturalness (UTMOS score, 1 to 5, higher is better)</p>
+      <div class="flex flex-col gap-1.5">
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:90%;background:#ef8a7a"></span></span><b>4.52</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee v1.1</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:88%;background:#f6c445"></span></span><b>4.39</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span></span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:0%;min-width:4px;background:transparent;border-style:dashed"></span></span><b>not measured yet</b></div>
+      </div>
+      <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness. Time to first audio: Kuih warm value measured live in this tab (log below); Paradee cold value from its publisher bench page; Kokoro browser lane reported below realtime for a 7 second passage, bar not to scale. UTMOS: published scores for Kokoro-82M and Paradee v1.1 on 200 held-out sentences (3 seeds); Kuih UTMOS not measured yet (Cantonese held-out CER median 0.15 is on the Yeeling HK model card).</p>
       <p class="text-[11px] mt-2 leading-snug" style="color:#16303d"><b>RTF calculation:</b> RTF = compute seconds / audio seconds (lower is faster). Speed factor = 1 / RTF. Worked example from the bars above: Kuih <span style="font-size:1.15em">1MB</span> RTF 0.033, so 7.17s of speech takes 7.17 x 0.033 = 0.24s (about 30x). Paradee Malay merged RTF 0.070, so 0.50s (about 14x). Kokoro Elena voice RTF 0.032, so 0.23s (about 31x). Warm browser generation in this tab is measured live in the log below (about 9 to 11x, frontend included).</p>
 
       <p class="text-[11px] font-bold mt-4 mb-1" style="color:#265c36">Time taken for each generation (this tab)</p>
