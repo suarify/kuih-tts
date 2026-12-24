@@ -1,6 +1,7 @@
-// Kuih TTS voices: 8 rojak speakers (1M/2M/9M) plus 2 pure-Hokkien voices
-// (1M/9M). Repositories are public under Suarify on Hugging Face, named
-// kuih-tts-<voice>-<rojak|rojak-tamil|hokkien>-<1mb|2mb|9mb>-v0.1.
+// Kuih TTS voices: 8 rojak speakers (1M/2M/9M), 2 pure-Hokkien voices
+// (1M/9M) and 2 pure-Cantonese (HK) voices. Repositories are public under
+// Suarify on Hugging Face, named
+// kuih-tts-<voice>-<rojak|rojak-tamil|hokkien|cantonese>-<1mb|2mb|9mb>-v0.1.
 // Standardized local names are kuih-tts-<size>-<voice>-<version>;
 // `file` is the published HF filename. RTF/speed are local graph-inference
 // measurements (1 thread, median); see README.
@@ -74,6 +75,19 @@ export const VOICES = Object.freeze({
       '9m': size(R('yiklung', 'hokkien', '9mb'), 'yiklung_v1_int8.onnx', 9271074, 0, false, 0.076, 13.2),
     }),
   }),
+  yeelinghk: Object.freeze({
+    name: 'Yeeling HK', gender: 'female', tamil: false, cantonese: true,
+    sizes: Object.freeze({
+      '1m': size(R('yeeling', 'cantonese', '1mb'), 'kuih-tts-yeeling-cantonese-1mb-v0.1.onnx', 986120, 0, false, 0.033, 30.1),
+      '9m': size(R('yeeling', 'cantonese', '9mb'), 'yeeling-hk_v1_int8.onnx', 9270946, 0, false, 0.046, 21.8),
+    }),
+  }),
+  yiklunghk: Object.freeze({
+    name: 'Yiklung HK', gender: 'male', tamil: false, cantonese: true,
+    sizes: Object.freeze({
+      '9m': size(R('yiklung', 'cantonese', '9mb'), 'yiklung-hk_v1_int8.onnx', 9271074, 0, false, 0.053, 18.7),
+    }),
+  }),
 });
 
 // Legacy demo keys accepted for the 2m graphs.
@@ -107,6 +121,7 @@ export function listVoices() {
     gender: info.gender,
     tamil: info.tamil,
     hokkien: !!info.hokkien,
+    cantonese: !!info.cantonese,
     sizes: Object.fromEntries(Object.entries(info.sizes).map(([s, c]) => [s, {
       repo: c.repo, file: c.file, bytes: c.bytes, pitch: c.pitch, eq: c.eq,
       rtf: c.rtf, speedX: c.speedX, card: c.card,

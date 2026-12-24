@@ -7,10 +7,14 @@ export function splitSentences(text) {
   return String(text || '').split(/(?<=[.!?…。！？])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
 }
 
-let enPromise, zhPromise, hokkienPromise;
+let enPromise, zhPromise, hokkienPromise, cantonesePromise;
 async function getHokkien() {
   if (!hokkienPromise) hokkienPromise = import('./g2p/hokkien.js').then((m) => m.createHokkienFrontend());
   return hokkienPromise;
+}
+async function getCantonese() {
+  if (!cantonesePromise) cantonesePromise = import('./g2p/cantonese.js').then((m) => m.createCantoneseFrontend());
+  return cantonesePromise;
 }
 async function getEn() {
   if (!enPromise) enPromise = import('./g2p/en.js').then((m) => m.createEnG2P());
@@ -21,7 +25,8 @@ async function getZh() {
   return zhPromise;
 }
 
-export async function createFrontend({ tamil = false, hokkien = false, enEngine, zhEngine, ...opts } = {}) {
+export async function createFrontend({ tamil = false, hokkien = false, cantonese = false, enEngine, zhEngine, ...opts } = {}) {
+  if (cantonese) return getCantonese();
   if (hokkien) return getHokkien();
   const [en, zh] = await Promise.all([
     enEngine || getEn(),
@@ -30,7 +35,11 @@ export async function createFrontend({ tamil = false, hokkien = false, enEngine,
   return new RojakG2P({ ...opts, tamil, enEngine: en, zhEngine: zh });
 }
 
-export function createFrontendSync({ tamil = false, hokkien = false, hokkienFrontend, enEngine, zhEngine, ...opts } = {}) {
+export function createFrontendSync({ tamil = false, hokkien = false, cantonese = false, cantoneseFrontend, hokkienFrontend, enEngine, zhEngine, ...opts } = {}) {
+  if (cantonese) {
+    if (!cantoneseFrontend) throw new Error('createFrontendSync({ cantonese: true }) requires a cantoneseFrontend instance');
+    return cantoneseFrontend;
+  }
   if (hokkien) {
     if (!hokkienFrontend) throw new Error('createFrontendSync({ hokkien: true }) requires a hokkienFrontend instance');
     return hokkienFrontend;
@@ -39,3 +48,4 @@ export function createFrontendSync({ tamil = false, hokkien = false, hokkienFron
 }
 
 export { createHokkienFrontend } from './g2p/hokkien.js';
+export { createCantoneseFrontend } from './g2p/cantonese.js';

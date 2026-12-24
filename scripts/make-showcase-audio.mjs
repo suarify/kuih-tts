@@ -16,11 +16,14 @@ const SHOWCASE = {
   yogeshan: 'வணக்கம் machan... நாளைக்கு kita jumpa di stesen, jangan lambat okay? Boleh吗？',
   yeelian: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？',
   yiklung: '汝食飽未？若未食，我煮好食的粿條互汝食！我今仔日真歡喜，因為今仔日天氣真好，明仔載我閣欲去巴剎買菜。',
+  yeelinghk: '你今日食咗飯未呀？我哋聽日一齊去飲茶，好唔好？呢間茶餐廳啲奶茶好好飲！',
+  yiklunghk: '唔好意思，我遲到咗少少。落雨喇，記得帶遮呀！多謝晒，你真係幫咗我好大忙。',
 };
+const SIZE_OVERRIDE = { yiklunghk: '9m' };
 
 mkdirSync(new URL('../docs/audio/', import.meta.url), { recursive: true });
 for (const [voice, text] of Object.entries(SHOWCASE)) {
-  const { audio, sampleRate, wav } = await speak(text, { voice, size: '1m' });
+  const { audio, sampleRate, wav } = await speak(text, { voice, size: SIZE_OVERRIDE[voice] || '1m' });
   writeFileSync(new URL(`../docs/audio/${voice}-showcase.wav`, import.meta.url), Buffer.from(wav));
   let peak = 0;
   for (const x of audio) peak = Math.max(peak, Math.abs(x));

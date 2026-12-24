@@ -1,7 +1,7 @@
 # Node server test — @suarify/kuih-tts
 
 A minimal Node.js (≥20) server-style consumer of the published npm package.
-It loads **every voice and size** (10 voices, 28 combinations), synthesizes
+It loads **every voice and size** (12 voices, 31 combinations), synthesizes
 one short line with each, and checks the audio is finite and non-silent.
 Models download automatically from the public Hugging Face repos on first
 use; after that everything runs offline and in-process.

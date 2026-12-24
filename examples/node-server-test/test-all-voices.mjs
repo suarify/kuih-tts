@@ -12,12 +12,13 @@ import { speak, listVoices } from '@suarify/kuih-tts';
 
 const ROJAK = '我帮你check一下，kalau boleh, I call you back later lah.';
 const HOKKIEN = '汝今仔日欲去佗位？';
+const CANTONESE = '你今日食咗飯未呀？我哋聽日一齊去飲茶，好唔好？';
 
 mkdirSync(new URL('../../docs/audio/', import.meta.url), { recursive: true });
 
 let pass = 0, fail = 0;
 for (const v of listVoices()) {
-  const text = v.hokkien ? HOKKIEN : ROJAK;
+  const text = v.cantonese ? CANTONESE : v.hokkien ? HOKKIEN : ROJAK;
   for (const size of Object.keys(v.sizes)) {
     const label = `${v.key}-${size}`;
     const t0 = Date.now();

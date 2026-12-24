@@ -43,14 +43,14 @@ export class KuihTTS {
     const { ort, session, provider: used } = await createSession(effCfg, {
       modelUrl, modelPath, hfToken, provider, wasmPaths, progressCallback,
     });
-    const rules = frontend || await createFrontend({ tamil: info.tamil, hokkien: !!info.hokkien });
+    const rules = frontend || await createFrontend({ tamil: info.tamil, hokkien: !!info.hokkien, cantonese: !!info.cantonese });
     const inst = new KuihTTS({
       ort, session, provider: used, key, sizeKey, cfg: effCfg, info,
       frontend: rules,
     });
     if (warmup !== false) {
       try {
-        await inst.synthChunk(inst.phonemize(info.hokkien ? '汝食飽未？' : 'Selamat pagi.')[0]); // warm-up surfaces unsupported ops now
+        await inst.synthChunk(inst.phonemize(info.cantonese ? '你今日食咗飯未呀？' : info.hokkien ? '汝食飽未？' : 'Selamat pagi.')[0]); // warm-up surfaces unsupported ops now
       } catch (e) {
         console.warn('KuihTTS: warm-up synthesis failed', e);
       }

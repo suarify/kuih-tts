@@ -222,6 +222,8 @@
       <img src="./assets/voices/yogesh/yogesh1-still.webp" style="height:104px;object-fit:contain" alt="">
       <img src="./assets/voices/yeeling/yeelian1-still.webp" style="height:104px;object-fit:contain" alt="">
       <img src="./assets/voices/yiklun/yiklung-still.webp" style="height:104px;object-fit:contain" alt="">
+      <img src="./assets/voices/yeeling/yeeling1-still.webp" style="height:104px;object-fit:contain" alt="">
+      <img src="./assets/voices/yiklun/yiklun-still.webp" style="height:104px;object-fit:contain" alt="">
       <img src="./assets/voices/yazir/yazir-still.webp" style="height:104px;object-fit:contain" alt="">
       <img src="./assets/voices/yana/yana-still.webp" style="height:104px;object-fit:contain" alt="">
     </div>
@@ -487,6 +489,7 @@
                 <button data-lang="English" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">English</button>
                 <button data-lang="Malay" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-[#FFF0EE] text-coral-600 border-coral-500/30">Malay</button>
                 <button data-lang="Chinese" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Chinese</button>
+                <button data-lang="Cantonese" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Cantonese</button>
                 <button data-lang="Tamil" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Tamil</button>
                 <button data-lang="Hokkien" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Hokkien</button>
                 <button data-lang="Singlish" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Singlish</button>
@@ -690,6 +693,7 @@
         <label class="lang-check"><input type="checkbox" value="zh" class="hand-check"><span class="kuih-slot" aria-hidden="true"></span> Mandarin</label>
         <label class="lang-check"><input type="checkbox" value="ta" class="hand-check"><span class="kuih-slot" aria-hidden="true"></span> Tamil</label>
         <label class="lang-check"><input type="checkbox" value="ho" class="hand-check"><span class="kuih-slot" aria-hidden="true"></span> Hokkien</label>
+        <label class="lang-check"><input type="checkbox" value="ct" class="hand-check"><span class="kuih-slot" aria-hidden="true"></span> Cantonese</label>
       </div>
       <p id="searchCount" class="text-xs text-neutral-400 mt-3"></p>
       <div id="searchResults" class="mt-3 grid grid-cols-3 sm:grid-cols-5 gap-2 max-h-[45vh] overflow-y-auto pr-1"></div>
@@ -765,7 +769,7 @@
           <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">English</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✓ rojak voices</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✓ Kokoro voices</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✓ US/UK</td></tr>
           <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Bahasa Malaysia</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>✓ core language</b></td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">△ separate Malay merged model</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td></tr>
           <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Mandarin</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✓ in rojak mix</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕ not in main model</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✓ Chinese voice</td></tr>
-          <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Cantonese</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">△ Hanzi via Mandarin frontend</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td></tr>
+          <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Cantonese</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✓ Yeeling HK, Yiklung HK</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td></tr>
           <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Tamil</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✓ Yashini, Yogeshan</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">△ separate Tamil variant</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td></tr>
           <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Manglish</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>✓ rojak mix</b></td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td></tr>
           <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Singlish</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>✓ particles: lah, lor, mah</b></td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">✕</td></tr>
@@ -879,6 +883,8 @@
       apam: { name: 'Apam Balik', svg: '<svg viewBox="0 0 48 48"><title>Apam Balik</title><path d="M8 35 A16 16 0 0 1 40 35 Z" fill="#EFC27A" stroke="#16303d" stroke-width="1.6"/><path d="M11 35 A13 13 0 0 1 37 35" fill="none" stroke="#C98A4B" stroke-width="2"/><rect x="17" y="28" width="3.4" height="3.4" fill="#F6C445"/><rect x="25" y="25" width="3.4" height="3.4" fill="#F6C445"/><rect x="29" y="29" width="3.4" height="3.4" fill="#F6C445"/><circle cx="21" cy="30" r="1.5" fill="#8A5A2B"/><circle cx="30" cy="32" r="1.5" fill="#8A5A2B"/></svg>' },
       bahulu: { name: 'Kuih Bahulu', svg: '<svg viewBox="0 0 48 48"><title>Kuih Bahulu</title><path d="M11 37 a6.5 6.5 0 0 1 13 0 a6.5 6.5 0 0 1 13 0 a6.5 6.5 0 0 1 13 0 Z" fill="none"/><path d="M12 38 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 Z" fill="#E8B34B" stroke="#16303d" stroke-width="1.5"/><path d="M15 38 V26 M24 38 V23 M33 38 V23 M42 38 V26" stroke="#C98A2E" stroke-width="1.6"/><path d="M12 38 H48" stroke="#16303d" stroke-width="1.6"/></svg>' },
       adirasam: { name: 'Adirasam', svg: '<svg viewBox="0 0 48 48"><title>Adirasam</title><ellipse cx="24" cy="28" rx="16" ry="10" fill="#8A5A2B" stroke="#16303d" stroke-width="1.6"/><ellipse cx="16" cy="25" r="1.7" fill="#FFF3EE"/><ellipse cx="23" cy="22" r="1.7" fill="#FFF3EE"/><ellipse cx="30" cy="24" r="1.7" fill="#FFF3EE"/><ellipse cx="20" cy="30" r="1.7" fill="#FFF3EE"/><ellipse cx="28" cy="31" r="1.7" fill="#FFF3EE"/><ellipse cx="33" cy="28" r="1.7" fill="#FFF3EE"/></svg>' },
+      eggtart: { name: 'Egg Tart', svg: '<svg viewBox="0 0 48 48"><title>Egg Tart</title><ellipse cx="24" cy="27" rx="17" ry="12" fill="#D9A066" stroke="#16303d" stroke-width="1.6"/><ellipse cx="24" cy="25" rx="12" ry="8" fill="#F6C445" stroke="#C97A1F" stroke-width="1.4"/><ellipse cx="20" cy="22" rx="3.5" ry="2" fill="#FFE9A8"/></svg>' },
+      wifecake: { name: 'Wife Cake', svg: '<svg viewBox="0 0 48 48"><title>Wife Cake</title><circle cx="24" cy="24" r="15" fill="#F2D8A7" stroke="#16303d" stroke-width="1.6"/><circle cx="24" cy="24" r="10" fill="none" stroke="#C98A4B" stroke-width="1.5"/><circle cx="24" cy="24" r="5" fill="none" stroke="#C98A4B" stroke-width="1.3"/><circle cx="24" cy="24" r="1.6" fill="#C98A4B"/></svg>' },
       bakul: { name: 'Kuih Bakul', svg: '<svg viewBox="0 0 48 48"><title>Kuih Bakul</title><path d="M7 33 H41 L37 41 H11 Z" fill="#5E9B6A" stroke="#16303d" stroke-width="1.4"/><path d="M10 33 C10 21 17 13 24 13 C31 13 38 21 38 33 Z" fill="#A05A2C" stroke="#16303d" stroke-width="1.6"/><path d="M17 20 C19 17 22 16 24 16" fill="none" stroke="#D9A066" stroke-width="2.4" stroke-linecap="round"/></svg>' },
     };
     const kuihFor = (v) => KUIH_ART[v.kuih] || KUIH_ART.lapis;
@@ -892,6 +898,8 @@
       { key: 'yogesh', name: 'Yogesh', kuih: 'ladu', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
       { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？' },
       { key: 'yiklung', name: 'Yiklung', kuih: 'apam', label: 'M-Hokkien', chipLabel: 'M-Hokkien (Yiklung)', desc: '1M Hokkien voice · RTF 0.056', lang: 'Hokkien', sample: '汝食飽未？若未食，我煮好食的粿條互汝食！我今仔日真歡喜，因為今仔日天氣真好，明仔載我閣欲去巴剎買菜。', char: ['yiklun', 'yiklun'] },
+      { key: 'yeelinghk', name: 'Yeeling HK', kuih: 'eggtart', label: 'F-Cantonese', chipLabel: 'F-Cantonese (Yeeling HK)', desc: '1M Cantonese voice · RTF 0.033', lang: 'Cantonese', sample: '你今日食咗飯未呀？我哋聽日一齊去飲茶，好唔好？呢間茶餐廳啲奶茶好好飲！', char: ['yeeling', 'yeeling1'] },
+      { key: 'yiklunghk', name: 'Yiklung HK', kuih: 'wifecake', label: 'M-Cantonese', chipLabel: 'M-Cantonese (Yiklung HK)', desc: '9M Cantonese voice · RTF 0.053', lang: 'Cantonese', sample: '唔好意思，我遲到咗少少。落雨喇，記得帶遮呀！多謝晒，你真係幫咗我好大忙。', char: ['yiklun', 'yiklun'] },
       { key: 'yazir', name: 'Yazir', kuih: 'bahulu', label: 'M-Malay', chipLabel: 'M-Malay (Yazir)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: 'Selamat pagi semua! Hari ini cuaca baik, sesuai sangat pekena teh tarik.' },
       { key: 'yana', name: 'Yana', kuih: 'ondeh', label: 'F-Malay', chipLabel: 'F-Malay (Yana)', desc: '1M voice · RTF 0.034 · 30x realtime', lang: 'Malay', sample: 'Wey bro, jom tapau kuih seri muka! Then lepak mamak later, can?' },
     ];
@@ -902,6 +910,7 @@
       Chinese: '明天早上十点，我们在楼下见，可以吗？... 记得带伞哦，今天可能会下雨！然后我们一起去吃好吃的，好不好？',
       Tamil: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? ... இன்னைக்கு மழை ரொம்ப ஜாஸ்தி, ஜாக்கிரதையா வாங்க!',
       Hokkien: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？',
+      Cantonese: '你今日食咗飯未呀？我哋聽日一齊去飲茶，好唔好？呢間茶餐廳啲奶茶好好飲！',
       Singlish: 'Aiyah, shop closing already leh... You want takeaway or not ah? Confirm nice one lor, very cheap mah! Wah, finish liow meh? Can wait lah, bah!',
       Mix: '我帮你check一下... kalau boleh, I call you back later lah. Alhamdulillah, semua okay mah! You want takeaway or not?',
     };
@@ -922,7 +931,7 @@
       yiklun: ['#DDEBD9', '#CBE3C4', '#E9F3DF'], yiklung: ['#E2EDD8', '#CBDFC0', '#EEF4E4'], yamini: ['#F3D9E2', '#EFC6D4', '#F9E7EE'],
       yogesh: ['#D8E8DC', '#C2DCC9', '#E6F2EA'], yana: ['#F3EAD9', '#EBDCC3', '#FAF3E7'],
       yazir: ['#D8E6DA', '#BFD8C6', '#E6F0E9'], yashini: ['#F6DCE3', '#F0C3CF', '#FAE9EE'],
-      yogeshan: ['#EAD9D2', '#DFC2B6', '#F5EAE4'],
+      yogeshan: ['#EAD9D2', '#DFC2B6', '#F5EAE4'], yeelinghk: ['#F9D5CF', '#F6CFC8', '#FBE4DD'], yiklunghk: ['#E2EDD8', '#CBDFC0', '#EEF4E4'],
     };
     function applyPalette() {
       const pal = PALETTE[VOICES[currentIndex].key]; if (!pal) return;
@@ -932,16 +941,17 @@
       document.querySelectorAll('#kuih-patches .kp-lapis rect').forEach((el, i) => el.setAttribute('fill', pal[i % 2 ? 1 : 2]));
       document.querySelectorAll('#kuih-patches .kp-ondeh circle').forEach((el, i) => el.setAttribute('fill', pal[[2, 1, 0][i % 3]]));
     }
-    const LANG_LIST = [['en', 'English'], ['bm', 'Bahasa Malaysia'], ['zh', 'Mandarin'], ['ta', 'Tamil'], ['ho', 'Hokkien']];
+    const LANG_LIST = [['en', 'English'], ['bm', 'Bahasa Malaysia'], ['zh', 'Mandarin'], ['ta', 'Tamil'], ['ho', 'Hokkien'], ['ct', 'Cantonese']];
     const LANG_SUPPORT = {
-      yeeling: [1, 1, 1, 0, 0], yeelian: [0, 0, 0, 0, 1], yiklun: [1, 1, 1, 0, 0], yiklung: [0, 0, 0, 0, 1],
-      yamini: [1, 1, 1, 0, 0], yogesh: [1, 1, 1, 0, 0], yana: [1, 1, 1, 0, 0],
-      yazir: [1, 1, 1, 0, 0], yashini: [1, 1, 1, 1, 0], yogeshan: [1, 1, 1, 1, 0],
+      yeeling: [1, 1, 1, 0, 0, 0], yeelian: [0, 0, 0, 0, 1, 0], yiklun: [1, 1, 1, 0, 0, 0], yiklung: [0, 0, 0, 0, 1, 0],
+      yamini: [1, 1, 1, 0, 0, 0], yogesh: [1, 1, 1, 0, 0, 0], yana: [1, 1, 1, 0, 0, 0],
+      yazir: [1, 1, 1, 0, 0, 0], yashini: [1, 1, 1, 1, 0, 0], yogeshan: [1, 1, 1, 1, 0, 0],
+      yeelinghk: [0, 0, 0, 0, 0, 1], yiklunghk: [0, 0, 0, 0, 0, 1],
     };
     function renderLangTicks(active) {
       const el = document.getElementById('supported-langs');
       if (!el) return;
-      const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0];
+      const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0, 0];
       el.innerHTML = `<span class="text-neutral-500 font-semibold text-[11px]">${active.name} supports:</span>` + LANG_LIST.map(([code, label], i) => sup[i]
         ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF0EE] text-coral-600 border border-coral-500/30 text-[10px] font-semibold">✓ ${label}</span>`
         : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-50 text-neutral-400 border border-neutral-200 text-[10px] font-semibold">✕ ${label}</span>`).join('');
@@ -1425,8 +1435,8 @@
       });
       document.querySelectorAll('.lang-pill').forEach(pill => {
         const lang = pill.dataset.lang;
-        const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0];
-        const idx = { Malay: 1, Chinese: 2, Tamil: 3, Hokkien: 4 }[lang];
+        const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0, 0];
+        const idx = { Malay: 1, Chinese: 2, Tamil: 3, Hokkien: 4, Cantonese: 5 }[lang];
         const ok = lang === 'Sample' ? true : lang === 'Mix' ? !!(sup[0] && sup[1] && sup[2])
           : (lang === 'Singlish' || lang === 'English') ? !!sup[0] : !!sup[idx];
         pill.disabled = !ok;
@@ -1721,9 +1731,9 @@
     const searchModal = document.getElementById('searchModal');
     function renderSearchResults() {
       const picked = [...document.querySelectorAll('#searchLangs input:checked')].map((i) => i.value);
-      const idxOf = { en: 0, bm: 1, zh: 2, ta: 3, ho: 4 };
+      const idxOf = { en: 0, bm: 1, zh: 2, ta: 3, ho: 4, ct: 5 };
       const matches = VOICES.map((v, idx) => ({ v, idx })).filter(({ v }) => {
-        const sup = LANG_SUPPORT[v.key] || [1, 1, 1, 0, 0];
+        const sup = LANG_SUPPORT[v.key] || [1, 1, 1, 0, 0, 0];
         return picked.every((c) => sup[idxOf[c]]);
       });
       const names = picked.map((c) => (LANG_LIST.find(([code]) => code === c) || [])[1] || c);
