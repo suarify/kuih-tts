@@ -153,7 +153,9 @@
     .char-face{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;margin-top:-28px;position:relative;z-index:2;box-shadow:0 4px 10px rgba(22,48,61,.28);outline:2px solid rgba(255,255,255,.9)}
     .voice-chip.bg-white .char-face{width:68px;height:68px}
     .char-face img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 8%;transform:scale(1.65);transform-origin:50% 16%}
-    #tts-highlight{position:absolute;top:1px;left:1px;right:1px;bottom:1px;overflow:hidden;pointer-events:none}
+    #tts-highlight{position:absolute;top:1px;left:1px;right:1px;bottom:1px;overflow:hidden;pointer-events:none;z-index:5;opacity:0;transition:opacity .15s ease}
+    #tts-highlight-wrap.hl-on #tts-highlight{opacity:1}
+    #tts-input{position:relative;z-index:0}
     #hlInner{white-space:pre-wrap;word-break:break-word}
     #tts-highlight-wrap.hl-on textarea{color:transparent;background:transparent;caret-color:#16303d}
     #tts-highlight-wrap.hl-live .hl-word{pointer-events:auto;cursor:text}
@@ -1180,7 +1182,9 @@
       }
       inner.appendChild(frag);
       hlBuiltText = text;
-      wrap.classList.toggle('hl-on', text.length > 0);
+      wrap.classList.toggle('hl-on', hlActive);
+      wrap.classList.toggle('hl-live', hlActive);
+      if (ttsInput) ttsInput.disabled = hlActive;
       hlCurLocal = -1;
     }
     function hlIsGap(pcm) {
@@ -1241,13 +1245,15 @@
       waveformContainer.style.cursor = 'pointer';
       const wrap = document.getElementById('tts-highlight-wrap');
       if (wrap) wrap.classList.add('hl-on', 'hl-live');
+      if (ttsInput) ttsInput.disabled = true;
       hlRebuildTimeline();
       if (!hlRaf) hlRaf = requestAnimationFrame(hlTick);
     }
     function stopHighlight() {
       hlActive = false;
       hlMode = '';
-      document.getElementById('tts-highlight-wrap')?.classList.remove('hl-live');
+      document.getElementById('tts-highlight-wrap')?.classList.remove('hl-live', 'hl-on');
+      if (ttsInput) ttsInput.disabled = false;
       if (hlRaf) { cancelAnimationFrame(hlRaf); hlRaf = null; }
       for (const sp of hlSpanEls) sp.classList.remove('hl-now');
       hlCurLocal = -1;
@@ -1269,6 +1275,7 @@
       hlCurLocal = -1;
       waveformContainer.style.cursor = 'pointer';
       document.getElementById('tts-highlight-wrap')?.classList.add('hl-on', 'hl-live');
+      if (ttsInput) ttsInput.disabled = true;
       hlRebuildTimeline();
       if (!hlRaf) hlRaf = requestAnimationFrame(hlTick);
     }
