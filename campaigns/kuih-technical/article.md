@@ -76,6 +76,17 @@ Published UTMOS naturalness scores, higher is better on a 1 to 5 scale:
 
 Those two scores come from separate published evaluations on 200 held-out sentences, not from our bench (vendor published data). Neither Kuih version has a UTMOS score yet, so this post makes no naturalness claim from speed. A faster voice that sounds wrong is still wrong. Listen to the samples in the demo and judge the accent yourself. For Cantonese, the Yeeling (Cantonese) model card reports a held-out CER median of 0.15 (model card figure), which is an accuracy signal, not a naturalness score.
 
+## So what: answer these before you adopt
+
+Speed figures alone do not decide adoption. Run your own project through six questions.
+
+1. **ROI.** Your current bill is your monthly characters multiplied by your per-character price [insert your current price]. Kuih turns that variable cost into a fixed cost of zero after a one-time download (arithmetic, not a promise). Fast changes the wait, not the bill, and costs 1,329 extra bytes against the previous 1MB file (Hugging Face file sizes, checked Dec 2026).
+2. **Productivity speed.** Warm first audio fell from 563 ms to 168 ms on one browser thread with early playback (own measurement, Dec 2026), and graph compute on the 7.17 second bench clip fell from about 0.27 seconds to about 0.16 seconds (arithmetic from the RTF figures above). In practice that is the difference between waiting on a preview take and hearing it while you keep typing.
+3. **Competitive capability.** Yogeshan and Yashini switch BM, Mandarin, English and Tamil inside one sentence in one voice. The comparison routes above need one voice per language (vendor comparison, Dec 2026). Fast keeps that capability in a 0.987 MB download, with pure Hokkien and pure Cantonese voices kept separate.
+4. **Use case.** Try it where mixed speech is the job: previewing rojak lines for a short-form video offline, embedding a browser voiceover with no inference server, or hearing a mixed sentence while learning how the languages actually switch. These are uses to test, not customer claims.
+5. **Risk.** Mandarin tone 2 can sound flat, Tamil script support is experimental, Hokkien and Cantonese raise errors on characters outside their dictionaries, Kuih naturalness is unmeasured by UTMOS, and every speed figure moves with your device. Listen to your own sentences, pin package versions, and report the sentence that breaks.
+6. **Compliance.** Code is Apache-2.0 and models are public on Hugging Face, so check each model card licence before any commercial redistribution. After the first model download, synthesis is local and your text stays on your device. Disclose synthetic speech to your listeners and follow the disclosure rules in your market. This paragraph is orientation, not legal advice.
+
 ## Hear the speed differences
 
 <audio controls preload="none" src="https://suarify-kuih-tts.static.hf.space/docs/audio/yeeling-showcase.wav">Your browser does not support audio playback.</audio>

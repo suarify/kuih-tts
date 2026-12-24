@@ -100,3 +100,31 @@ cost-of-inaction ceiling: cloud sends text away and charges per
 character; we don't), Flow 9 (brand → mechanism → scene → proof →
 subhead → single CTA). Total 57/70 = 81%. Target met without inventing
 proof or scarcity; Proof and Urgency remain capped by what exists.
+
+## Standing rule: the so what checklist (owner rule, 2026-12-24)
+
+Every blog and social piece must answer these reader questions in plain
+terms. A figure without its so-what does not ship.
+
+1. **ROI:** the reader's own characters multiplied by their current
+   per-character price [placeholder, never invent a cloud price] against
+   a fixed zero marginal cost after download. Labelled arithmetic, not a
+   promise.
+2. **Productivity speed:** time saved inside the reader's workflow
+   (first audio, generation time, preview loops), with device, thread
+   count and warm/cold labelled on every figure.
+3. **Competitive capability:** what the rival route cannot do (for
+   example one voice per language versus mid-sentence switching),
+   competitor figures labelled vendor data.
+4. **Use case:** concrete jobs with example sentences (creator previews,
+   embedded browser voiceover, language listening). Suggested uses are
+   labelled as suggestions, never as proven customers.
+5. **Risk:** what breaks, what is experimental, what is unmeasured
+   (for example UTMOS), and device variance, plus the mitigation.
+6. **Compliance:** license terms (Apache-2.0 code; check each model
+   card before any commercial claim), local processing and privacy
+   (audio stays on device after the first download), and disclosure of
+   synthetic speech to listeners. No legal advice.
+
+Gate: a piece ships only when each item is answered, or marked not
+applicable with a one-line reason recorded here.
