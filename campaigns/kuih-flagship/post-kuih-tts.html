@@ -19,19 +19,30 @@
 <p>Third, a small ONNX voice runs the routed tokens. The Fast voices are 987,449 bytes per voice on Hugging Face (file sizes checked Dec 2026). They run on CPU with onnxruntime, in the browser through WASM or in Node and Python locally.</p>
 <p>Fourth, audio plays on your device at 24 kHz mono. After the one-time model download, synthesis is offline and private. No account, no server, no per-character bill.</p>
 <h2>How we got here</h2>
-<p>Kuih did not start at 1MB. The earlier Kecil models proved Malaysian voices could run small, at 8M and then 1M parameters, and Kucing took the same idea to a 1M character voice. Each step cut size while keeping the rojak frontend. Kuih is the layer cake built on that work: rojak voices for everyday mixing, plus pure Hokkien voices and pure Cantonese voices kept separate, because those languages deserve their own fronts instead of being folded into the mix.</p>
+<p>Kuih did not start at 1MB. The earlier <a href="https://blog.suarify.my/kecil-tts-model-text-to-speech-melayu-8mb/">Kecil models</a> proved Malaysian voices could run small, at 8M and then 1M parameters, and <a href="https://blog.suarify.my/kucing-tts-malay-browser-tts/">Kucing</a> took the same idea to a 1M character voice. Each step cut size while keeping the rojak frontend. Kuih is the layer cake built on that work: rojak voices for everyday mixing, plus pure Hokkien voices and pure Cantonese voices kept separate, because those languages deserve their own fronts instead of being folded into the mix.</p>
 <p>The current Fast release came from profiling where time actually went. On a mixed Mandarin and Manglish passage, Yeeling Fast delivered first audio in 168 ms, down from 563 ms on the previous 1MB graph in the same browser test, a 70% shorter wait (own measurement, Dec 2026). For long text, Yeeling can also start playing the opening sentence while the rest is still generating.</p>
 <h2>Why Malaysian and Singaporean speech needs layers</h2>
 <p>Like kuih, our languages come in layers. English, Bahasa Malaysia, Mandarin, Cantonese, Tamil, Manglish, Singlish and Hokkien appear in a single conversation, often in a single sentence. A mamak order, a family WhatsApp voice note and a work meeting all switch without announcing it.</p>
 <p>Eight rojak voices cover that mixing, including Tamil-aware Yashini and Yogeshan. Yeelian and Yiklung speak Hokkien only. Yeeling (Cantonese) and Yiklung (Cantonese) speak Cantonese only, and Cantonese is deliberately not mixed into the rojak voices. Pick the layer that matches the sentence in front of you.</p>
+<figure style="margin:1rem 0;text-align:center;"><img src="https://suarify-kuih-tts.static.hf.space/assets/voices/yamini/yamini-still.webp" alt="Yamini, a Kuih TTS character voice holding a tray of kuih" style="width:31%;height:auto;border-radius:12px;" /> <img src="https://suarify-kuih-tts.static.hf.space/assets/voices/yashini/yashini-still.webp" alt="Yashini, a Kuih TTS Tamil-aware rojak voice holding a tray of kuih" style="width:31%;height:auto;border-radius:12px;" /> <img src="https://suarify-kuih-tts.static.hf.space/assets/voices/yana/yana-still.webp" alt="Yana, a Kuih TTS Malay rojak voice holding a tray of kuih" style="width:31%;height:auto;border-radius:12px;" /><figcaption style="font-size:.85rem;color:#666;">Three of the twelve Kuih voices: Yamini, Yashini and Yana, with kuih. Every voice carries its own tray in the demo.</figcaption></figure>
 <p>Every voice exists in up to four sizes: Fast (1MB Fast 0.1), 1M, 2M and 9M, for 43 voice and size combinations in total (own registry count, Dec 2026). Start with Fast in the browser. Reach for 9M on a server when you want the largest graph.</p>
-<h2>What is on offer today</h2>
+<h2>What this Malaysian text to speech includes today</h2>
 <p>The demo runs entirely in your browser. Pick a character, pick a model size, type, and listen. Language pills load a sample in that language and generate immediately on click, so you can hear each layer without writing anything yourself.</p>
 <p>Download the JavaScript package for browsers and Node.</p>
 <p><a href="https://www.npmjs.com/package/@suarify/kuih-tts?utm_source=blog&amp;utm_medium=organic&amp;utm_content=flagship-npm">Get the npm package</a></p>
 <p>Download the Python package for servers and scripts.</p>
 <p><a href="https://pypi.org/project/kuih-tts/?utm_source=blog&amp;utm_medium=organic&amp;utm_content=flagship-pypi">Get the Python package</a></p>
 <p>Both packages use the same public models on Hugging Face, download automatically on first use, and need no account. The code is Apache-2.0 and the models are public. Speed figures quoted on the demo use four threads on a Ryzen 7 7730U (own measurement, Dec 2026), and your device will differ. The voice download excludes the runtime and language files.</p>
+<h2>Hear the layers before you read the specs</h2>
+<p>Four showcase recordings, generated with the published package. Press play and listen for the switch points inside each sentence.</p>
+<p><strong>Yeeling, Mix.</strong> Mandarin, Malay and English in one voice.</p>
+<audio controls preload="none" src="https://suarify-kuih-tts.static.hf.space/docs/audio/yeeling-showcase.wav">Your browser does not support audio playback.</audio>
+<p><strong>Yashini, Tamil mix.</strong> Tamil script and rojak in one voice.</p>
+<audio controls preload="none" src="https://suarify-kuih-tts.static.hf.space/docs/audio/yashini-showcase.wav">Your browser does not support audio playback.</audio>
+<p><strong>Yeelian (Hokkien).</strong> Pure Hokkien, kept separate from the rojak voices.</p>
+<audio controls preload="none" src="https://suarify-kuih-tts.static.hf.space/docs/audio/yeelian-showcase.wav">Your browser does not support audio playback.</audio>
+<p><strong>Yeeling (Cantonese).</strong> Pure Cantonese in the 1MB size.</p>
+<audio controls preload="none" src="https://suarify-kuih-tts.static.hf.space/docs/audio/yeelinghk-showcase.wav">Your browser does not support audio playback.</audio>
 <h2>The money math (arithmetic, not a promise)</h2>
 <p>This section uses your numbers, not mine. Take the characters you plan to speak each month, multiply by the per-character price you pay today [insert your current price], and that product is your current monthly bill for the same text. Kuih replaces that variable cost with a fixed cost of zero after a one-time download, plus electricity you were already spending on a phone or laptop.</p>
 <p>If the arithmetic is small for you, the saving is small too. The case for Kuih is strongest for long running jobs, offline tools, apps that must not phone home, and creators who generate hundreds of takes. Run your own characters through the formula before believing anyone, including me.</p>
@@ -65,3 +76,4 @@ print(len(audio), sr)</code></pre>
 <h2>Start this week</h2>
 <ol><li>Open the demo and play one sample in your strongest language.</li><li>Type the messiest rojak sentence you sent a friend this week, and listen for the switches.</li><li>Run one snippet above in your own project and save the audio file.</li></ol>
 <p>One tiny voice, every layer you actually speak.</p>
+<p><strong>Want a small voice like this for your product?</strong> Email <a href="mailto:collab@suarify.my">collab@suarify.my</a> or visit <a href="https://suarify.my">suarify.my</a> to talk about custom Malay voice and enterprise SLM work.</p>
