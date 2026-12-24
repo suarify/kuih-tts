@@ -114,17 +114,22 @@
       }
     }
 
-    /* Subtle scrollbar */
+    /* Kuih lapis scrollbar: pink thumb over pink/green striped track */
+    html { scrollbar-width: thin; scrollbar-color: #F2695C #F6CFC8; }
     ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
+      width: 10px;
+      height: 8px;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(248, 111, 99, 0.35);
+      background: #F2695C;
+      border: 2px solid #FFF3EE;
       border-radius: 9999px;
     }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E05244;
+    }
     ::-webkit-scrollbar-track {
-      background: transparent;
+      background: repeating-linear-gradient(180deg, rgba(246,207,200,.65) 0 14px, rgba(191,227,192,.65) 14px 28px);
     }
   </style>
   <style>
@@ -609,7 +614,7 @@
             <!-- Character name header + capability subheading -->
             <div class="relative z-10 text-center mb-1 px-2">
               <h2 id="char-big-name" class="font-display text-3xl sm:text-4xl lg:text-[42px] text-neutral-900 leading-none uppercase tracking-tight">Yiklun</h2>
-              <p id="char-capability" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-white/85 text-neutral-800 text-[10px] sm:text-[11px] font-bold shadow-sm">Multilingual</p>
+              <p id="char-capability" class="mt-1 text-neutral-800/85 text-[11px] sm:text-xs font-semibold">Multilingual</p>
             </div>
 
             <!-- Seamless Cutout Character Container (NO box, NO border, NO tinted card background) -->
