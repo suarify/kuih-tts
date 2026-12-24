@@ -165,7 +165,7 @@
     .char-kuih{width:44px;height:33px;display:block;line-height:0}
     .char-kuih svg{width:100%;height:100%;display:block}
     .char-face{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;margin-top:-28px;position:relative;z-index:2;box-shadow:0 4px 10px rgba(22,48,61,.28);outline:2px solid rgba(255,255,255,.9)}
-    .voice-chip.bg-white .char-face{width:68px;height:68px}
+    .voice-chip.bg-white .char-face{width:78px;height:78px;margin-top:-36px}
     .char-face img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 8%;transform:scale(1.65);transform-origin:50% 16%}
     #tts-highlight{position:absolute;top:1px;left:1px;right:1px;bottom:1px;overflow:hidden;pointer-events:none;z-index:5;opacity:0;transition:opacity .15s ease}
     #tts-highlight-wrap.hl-on #tts-highlight{opacity:1}
@@ -472,7 +472,7 @@
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
 
-                <div id="character-chips" class="flex-1 flex flex-nowrap items-center gap-1 sm:gap-1.5 overflow-x-auto pt-7 pb-1"></div>
+                <div id="character-chips" class="flex-1 flex flex-nowrap items-center gap-1 sm:gap-1.5 overflow-x-auto pt-12 pb-1"></div>
 
                 <button id="chip-next" aria-label="Next voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -1119,7 +1119,7 @@
         const isActive = idx === currentIndex;
         return `
           <button data-index="${idx}" title="${v.chipLabel}" class="voice-chip shrink-0 inline-flex flex-col items-center gap-0.5 p-1.5 rounded-2xl text-[9px] sm:text-[10px] font-semibold transition-all ${
-            isActive ? 'bg-white text-coral-600 shadow-sm scale-[1.03]' : 'bg-white/25 text-white hover:bg-white/40'
+            isActive ? 'bg-white text-coral-600 shadow-[0_12px_28px_rgba(22,48,61,0.38)] scale-[1.15] relative z-10' : 'bg-white/25 text-white hover:bg-white/40'
           }">
             <span class="char-face"><img src="${still(v)}" alt=""></span><span class="char-kuih" title="${kuihFor(v).name}">${kuihFor(v).svg}</span>${v.name}
           </button>
