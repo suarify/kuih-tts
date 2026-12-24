@@ -115,27 +115,27 @@
     }
 
     /* Kuih lapis scrollbar: pink thumb over pink/green striped track */
-    html { scrollbar-width: thin; scrollbar-color: #F2695C #F6CFC8; }
+    html { scrollbar-width: thin; scrollbar-color: #AED6A0 #F6CFC8; }
     ::-webkit-scrollbar {
       width: 10px;
       height: 8px;
     }
     ::-webkit-scrollbar-thumb {
-      background: #F2695C;
+      background: #AED6A0;
       border: 2px solid #FFF3EE;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #E05244;
+      background: #93C47D;
     }
     ::-webkit-scrollbar-track {
       background: repeating-linear-gradient(180deg, rgba(246,207,200,.65) 0 14px, rgba(191,227,192,.65) 14px 28px);
     }
     #character-chips::-webkit-scrollbar-thumb {
-      background: #9CCB86;
+      background: #AED6A0;
     }
     #character-chips::-webkit-scrollbar-thumb:hover {
-      background: #7FB069;
+      background: #93C47D;
     }
     #character-chips::-webkit-scrollbar-track {
       background: rgba(191,227,192,.35);
@@ -397,7 +397,7 @@
           <h1 class="font-display text-3xl sm:text-5xl lg:text-[72px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
             KUIH TTS
           </h1>
-          <p class="font-script text-[16px] sm:text-[24px] lg:text-[28px] text-neutral-900 leading-none mt-1"><span class="font-display" style="font-size:1.08em;letter-spacing:.02em">1MB</span> AI model. Language switch. Local ASEAN flavor.</p>
+          <p class="font-script text-[16px] sm:text-[24px] lg:text-[28px] text-neutral-900 leading-none mt-3 sm:mt-4"><span class="font-display" style="font-size:1.08em;letter-spacing:.02em">1MB</span> AI model. Language switch. Local ASEAN flavor.</p>
           <p class="text-[9px] text-neutral-500 mt-1">• works offline • 0.986 MB download • 24 kHz audio</p>
         </div>
 
@@ -483,9 +483,9 @@
             <!-- White TTS Card -->
             <div class="hand-card bg-white rounded-2xl p-3 sm:p-5 shadow-[0_14px_34px_-12px_rgba(140,40,30,0.22)]">
               <div class="flex items-center justify-between gap-2 mb-2">
-                <h3 class="text-[13px] sm:text-base font-bold text-neutral-900 tracking-tight truncate">
+                <!-- <h3 class="text-[13px] sm:text-base font-bold text-neutral-900 tracking-tight truncate">
                   kuih tts · 1MB Multilingual
-                </h3>
+                </h3> -->
                 <span class="shrink-0 w-2 h-2 rounded-full bg-emerald-400" title="Engine Ready"></span>
               </div>
               <p id="model-name" class="text-base sm:text-lg font-semibold text-coral-600 mb-1" style="font-family:'Architects Daughter',cursive"></p>
@@ -621,9 +621,9 @@
             </button>
 
             <!-- Character name header + capability subheading -->
-            <div class="relative z-10 text-center mb-1 px-2">
+            <div class="relative z-10 text-center mb-1 px-2" style="transform:translateY(-20%)">
               <h2 id="char-big-name" class="font-display text-3xl sm:text-4xl lg:text-[42px] text-neutral-900 leading-none uppercase tracking-tight">Yiklun</h2>
-              <p id="char-capability" class="mt-1 text-neutral-800/85 text-[11px] sm:text-xs font-semibold">Multilingual</p>
+              <p id="char-capability" class="mt-1 text-neutral-800/85 text-xs sm:text-sm" style="font-family:'Architects Daughter',cursive">Multilingual</p>
             </div>
 
             <!-- Seamless Cutout Character Container (NO box, NO border, NO tinted card background) -->
