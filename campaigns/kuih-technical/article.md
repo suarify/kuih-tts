@@ -1,6 +1,6 @@
 # How we made a 1MB voice 70% faster to first audio
 
-About 6 minutes to read.
+About 7 minutes to read.
 
 **The point:** Profiling a 1MB Malaysian voice found repeated work in every second of speech, and cutting that work across all 12 voices lifted native generation from 26.8 times realtime to 45.6 times, while early playback of the opening sentence cut the wait for first audio from 563 ms to 168 ms on one browser thread (own measurements, Dec 2026).
 
