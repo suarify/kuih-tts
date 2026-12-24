@@ -118,6 +118,32 @@ only where the voice publishes an EQ curve), `pause` between streamed
 sentences, `modelUrl`, `modelPath`, `hfToken`, `provider`, `wasmPaths`,
 `progressCallback`, `frontend`.
 
+## OpenAI-compatible server and tester frontend
+
+Serve these voices behind the OpenAI speech API with the Docker image
+in [`python/docker/`](python/docker/README.md) (canonical Python repo
+`kuih-tts-py`, folder `docker/`):
+
+```bash
+docker build -f docker/Dockerfile -t kuih-tts-server .
+docker run -p 8000:8000 kuih-tts-server
+```
+
+That exposes `POST /v1/audio/speech`, `GET /v1/models` and
+`GET /v1/models/{id}` in the OpenAI shape, with explicit curl examples
+for every parameter in [`python/docker/README.md`](python/docker/README.md).
+
+Two tester frontends are included:
+
+- `http://localhost:8000/ui` on your deployed server: loads all 43
+  models live, generates and plays speech, records playback through
+  MediaRecorder, and can record the microphone for comparison takes.
+- [`sample/openai-tester/index.html`](sample/openai-tester/index.html)
+  in this repo (also on GitHub Pages): the same single-file tester for
+  pointing at any deployed endpoint. Set the **API base URL** field to
+  your server (for example `http://localhost:8000`), optionally fill
+  the API key field, then generate and play.
+
 ## Frontend pipeline
 
 `src/g2p/` ports the Python rojak frontend: NFKC + Tamil romanization,
