@@ -117,13 +117,13 @@
     /* Kuih lapis scrollbar: pink thumb over pink/green striped track */
     html { scrollbar-width: thin; scrollbar-color: #AED6A0 #F6CFC8; }
     ::-webkit-scrollbar {
-      width: 10px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-thumb {
       background: #AED6A0;
-      border: 2px solid #FFF3EE;
-      border-radius: 9999px;
+      border: 1px solid rgba(94,155,106,.55);
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #93C47D;
@@ -326,7 +326,7 @@
   <div class="relative z-10 w-full max-w-[1160px] bg-white rounded-[1.75rem] sm:rounded-[2rem] shadow-[0_24px_70px_-18px_rgba(120,55,48,0.22)] border border-white/80">
 
     <!-- 1. TOP NAVIGATION BAR -->
-    <header class="flex items-center justify-between px-4 sm:px-8 lg:px-10 pt-4 sm:pt-5 pb-2">
+    <header class="flex items-center justify-between px-5 sm:px-10 lg:px-12 pt-4 sm:pt-5 pb-2">
 <!--
       Left Nav Links (hidden):
       <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-neutral-600">
@@ -390,7 +390,7 @@
     </header>
 
     <!-- 2. HERO TYPOGRAPHY HEADER -->
-    <section id="hero" class="relative px-4 sm:px-8 lg:px-10 pt-2 pb-5 sm:pb-7">
+    <section id="hero" class="relative px-5 sm:px-10 lg:px-12 pt-2 pb-5 sm:pb-7">
       <div class="flex items-end justify-between gap-2">
         <!-- Left Headline -->
         <div class="text-left">
@@ -446,7 +446,7 @@
           </div>
         </div>
       </div>
-      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 mb-3 sm:mb-4 px-4">Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
+      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 mb-3 sm:mb-4">Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -686,7 +686,7 @@
         </div>
       </div>
     </main>
-    <footer class="max-w-3xl px-4 pb-8 pt-2 text-left text-[11px] leading-relaxed text-neutral-500">
+    <footer class="max-w-3xl px-5 sm:px-10 lg:px-12 pb-8 pt-2 text-left text-[11px] leading-relaxed text-neutral-500">
       <div class="flex items-center gap-2 mb-2">
         <a href="https://www.npmjs.com/package/@suarify/kuih-tts" target="_blank" rel="noopener" title="npm: @suarify/kuih-tts" aria-label="npm package" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/80 border border-neutral-200 shadow-sm hover:scale-105 transition"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/npm.svg" width="17" height="17" alt="npm"></a>
         <a href="https://github.com/suarify/kuih-tts-js" target="_blank" rel="noopener" title="GitHub: suarify/kuih-tts-js" aria-label="GitHub repository" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/80 border border-neutral-200 shadow-sm hover:scale-105 transition"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg" width="17" height="17" alt="GitHub"></a>
