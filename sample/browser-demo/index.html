@@ -131,6 +131,8 @@
     ::-webkit-scrollbar-track {
       background: repeating-linear-gradient(180deg, rgba(246,207,200,.65) 0 14px, rgba(191,227,192,.65) 14px 28px);
     }
+    #character-chips { scrollbar-width: none; }
+    #character-chips::-webkit-scrollbar { display: none; }
     #character-chips::-webkit-scrollbar-thumb {
       background: #AED6A0;
     }
@@ -474,14 +476,14 @@
           <!-- LEFT COLUMN: TTS Control Box & Audio Player -->
           <div id="tts-box" class="flex-[1.35] min-w-0 flex flex-col gap-3 pb-4 sm:pb-6 z-10">
             <!-- Character Voices Pill Chips Strip -->
-            <div class="px-0.5 relative" id="character-voices-wrap">
+            <div class="relative" id="character-voices-wrap">
               <p class="text-[11px] sm:text-xs font-semibold text-white/95 mb-1.5">Character Voices <span id="voice-counter" class="font-bold opacity-90">1/10</span></p>
               <div class="flex items-center gap-1.5">
                 <button id="chip-prev" aria-label="Previous voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
 
-                <div id="character-chips" class="flex-1 flex items-end justify-center gap-1 pt-12 pb-1"></div>
+                <div id="character-chips" class="flex-1 flex items-end justify-start sm:justify-center gap-1 pt-12 pb-1 overflow-x-auto"></div>
 
                 <button id="chip-next" aria-label="Next voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>

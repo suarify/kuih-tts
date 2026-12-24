@@ -131,6 +131,8 @@
     ::-webkit-scrollbar-track {
       background: repeating-linear-gradient(180deg, rgba(246,207,200,.65) 0 14px, rgba(191,227,192,.65) 14px 28px);
     }
+    #character-chips { scrollbar-width: none; }
+    #character-chips::-webkit-scrollbar { display: none; }
     #character-chips::-webkit-scrollbar-thumb {
       background: #AED6A0;
     }
@@ -398,22 +400,8 @@
       <div class="flex items-end justify-between gap-2">
         <!-- Left Headline -->
         <div class="text-left">
-          <h1 class="font-display text-3xl sm:text-5xl lg:text-[72px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
-            KUIH TTS
-          </h1>
-          <p class="font-script text-[16px] sm:text-[24px] lg:text-[28px] text-neutral-900 leading-none mt-3 sm:mt-4"><span class="font-display" style="font-size:1.24em;letter-spacing:.02em">1MB</span> AI model. Language switch. Local ASEAN flavor.</p>
-          <p class="text-[9px] text-neutral-500 mt-1">• works offline • <span style="font-size:1.15em">0.986 MB</span> download • 24 kHz audio</p>
-        </div>
-
-        <!-- Right Headline -->
-        <div id="taste-headline" class="text-right flex flex-col items-end" style="cursor:pointer" title="About Kuih TTS">
-          <div class="flex items-center gap-1.5">
-          <button id="info-btn" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors shrink-0" aria-label="About Kuih TTS">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>
-            </svg>
-          </button>
-          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-10px;position:relative;top:-16px;z-index:5;cursor:pointer" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
+          <button type="button" id="kuih-info-btn" aria-label="About Kuih TTS" title="About Kuih TTS" style="background:none;border:none;padding:0;cursor:pointer;line-height:0">
+          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-2px;position:relative;top:-6px;z-index:5;cursor:pointer" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
             <ellipse cx="75" cy="50" rx="68" ry="6" fill="#ffffff" opacity="0.9"/>
             <g class="splash-kuih">
               <rect x="8" y="14" width="34" height="32" rx="4" fill="#fff" stroke="#16303d" stroke-width="1.8"/>
@@ -441,6 +429,24 @@
             <path d="M48 8 l0 9 M43.5 12.5 l9 0" stroke="#F5695D" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
             <path d="M100 6 l0 9 M95.5 10.5 l9 0" stroke="#F5695D" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
           </svg>
+          </button>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[72px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
+              KUIH TTS
+            </h1>
+          <button id="info-btn" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors shrink-0" aria-label="About Kuih TTS">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+          </div>
+          <p class="font-script text-[16px] sm:text-[24px] lg:text-[28px] text-neutral-900 leading-none mt-5 sm:mt-6"><span class="font-display" style="font-size:1.24em;letter-spacing:.02em">1MB</span> AI model. Language switch. Local ASEAN flavor.</p>
+          <p class="text-[9px] text-neutral-500 mt-2.5">• works offline • <span style="font-size:1.15em">0.986 MB</span> download • 24 kHz audio</p>
+        </div>
+
+        <!-- Right Headline (hidden):
+        <div id="taste-headline" class="text-right flex flex-col items-end" style="cursor:pointer" title="About Kuih TTS">
+          <div class="flex items-center gap-1.5">
           </div>
           <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-end gap-0.5 sm:gap-3">
             <p class="font-script text-[13px] sm:text-[20px] lg:text-[23px] text-neutral-900 leading-none">Taste the</p>
@@ -449,8 +455,9 @@
             </h2>
           </div>
         </div>
+        -->
       </div>
-      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 mb-3 sm:mb-4">Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl" style="font-size:1.15em">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
+      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-6 sm:mt-7 mb-3 sm:mb-4">Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl" style="font-size:1.15em">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -469,14 +476,14 @@
           <!-- LEFT COLUMN: TTS Control Box & Audio Player -->
           <div id="tts-box" class="flex-[1.35] min-w-0 flex flex-col gap-3 pb-4 sm:pb-6 z-10">
             <!-- Character Voices Pill Chips Strip -->
-            <div class="px-0.5 relative" id="character-voices-wrap">
+            <div class="relative" id="character-voices-wrap">
               <p class="text-[11px] sm:text-xs font-semibold text-white/95 mb-1.5">Character Voices <span id="voice-counter" class="font-bold opacity-90">1/10</span></p>
               <div class="flex items-center gap-1.5">
                 <button id="chip-prev" aria-label="Previous voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
 
-                <div id="character-chips" class="flex-1 flex items-end justify-center gap-1 pt-12 pb-1"></div>
+                <div id="character-chips" class="flex-1 flex items-end justify-start sm:justify-center gap-1 pt-12 pb-1 overflow-x-auto"></div>
 
                 <button id="chip-next" aria-label="Next voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -1536,6 +1543,8 @@
     function closeInfo() { infoModal.classList.add('hidden'); infoModal.classList.remove('flex'); }
     function toggleInfo() { if (infoModal.classList.contains('hidden')) openInfo(); else closeInfo(); }
     document.getElementById('taste-headline')?.addEventListener('click', toggleInfo);
+    document.getElementById('info-btn')?.addEventListener('click', toggleInfo);
+    document.getElementById('kuih-info-btn')?.addEventListener('click', toggleInfo);
     document.getElementById('infoClose')?.addEventListener('click', closeInfo);
     infoModal?.addEventListener('click', (e) => { if (e.target === infoModal) closeInfo(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInfo(); });
