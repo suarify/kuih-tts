@@ -965,9 +965,9 @@
 
     const VOICES = [
       { key: 'yiklun', name: 'Yiklun', kuih: 'serimuka', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1MB Fast available', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?', char: ['yiklun', 'yiklung'] },
-      { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1MB Fast available', lang: 'Mix', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
+      { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1MB Fast available', lang: 'Mix', sample: '我帮你check一下，kalau boleh, I call you back later lah. Waalaikumsalam warahmatullahi wabarakatuh, Alhamdulillah, syukur selamat sampai rumah. Terima kasih banyak-banyak sebab tolong saya angkat barang tadi. Confirm boleh lor, can wait lah, okay mah?' },
       { key: 'yogeshan', name: 'Yogeshan', kuih: 'adirasam', label: 'F-Tamil', chipLabel: 'F-Tamil (Yogeshan)', desc: '1MB Fast available', lang: 'Mix', sample: 'வணக்கம் machan, நாளைக்கு kita jumpa di stesen, boleh吗？ Saya dah sampai KL, jalan sikit jem lah. 等一下，我先去买椰浆饭，你要不要一起去？ Confirm sedap lor! Esok kita pergi lagi, okay mah?' },
-      { key: 'yashini', name: 'Yashini', kuih: 'murukku', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1MB Fast available', lang: 'Tamil', sample: 'ஐயோ அம்மா, இன்னைக்கு மழை ரொம்ப ஜாஸ்தி! வணக்கம், நீங்க எப்படி இருக்கீங்க? கொஞ்சம் பொறுங்க, நான் இப்போ வரேன் அம்மா!' },
+      { key: 'yashini', name: 'Yashini', kuih: 'murukku', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1MB Fast available', lang: 'Mix', sample: 'வணக்கம், நீங்க எப்படி இருக்கீங்க? Waalaikumsalam warahmatullahi wabarakatuh, Alhamdulillah, terima kasih banyak-banyak sebab sudi datang hari ini. 明天早上十点，我们在楼下见，可以吗？ Good morning everyone, welcome to Kuala Lumpur! Confirm nice one lor, can wait lah, okay mah?' },
       { key: 'yamini', name: 'Yamini', kuih: 'achu', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1MB Fast available', lang: 'Singlish', sample: 'Aiyoyo lah! Amma said shop closing already leh... You want takeaway or not ah? Confirm nice one lor, very cheap mah! Wah, finish liow meh? Can wait lah, bah! Aiyoyo, amma is calling!' },
       { key: 'yogesh', name: 'Yogesh', kuih: 'ladu', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1MB Fast available', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
       { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '1MB Fast available', lang: 'Hokkien', sample: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？' },
@@ -1781,8 +1781,8 @@
         if (lang === 'Sample') {
           ttsInput.value = VOICES[currentIndex].sample;
           userEditedText = false;
-        } else if (lang === 'Mix' && VOICES[currentIndex].key === 'yogeshan') {
-          // Yogeshan Mix = its all-in-one sample: Malay + Mandarin + Tamil + a bit of Singlish.
+        } else if (lang === 'Mix' && VOICES[currentIndex].lang === 'Mix') {
+          // Mix-default voices (Yeeling, Yogeshan, Yashini) load their own all-in-one sample for Mix.
           ttsInput.value = VOICES[currentIndex].sample;
           userEditedText = false;
         } else if (LANG_SAMPLES[lang]) {
