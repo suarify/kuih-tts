@@ -1,0 +1,82 @@
+<figure style="margin:0 0 1.5rem;text-align:center;"><img src="https://suarify-kuih-tts.static.hf.space/docs/screenshot-kuih.jpg" alt="Kuih TTS browser demo benchmarked for first audio speed" style="max-width:100%;height:auto;border-radius:12px;" /><figcaption style="font-size:.85rem;color:#666;">The Kuih TTS demo where every figure in this post was measured. The info panel in the demo carries the same charts.</figcaption></figure>
+<section style="background:#f4f9f8;border-left:4px solid #0d9488;padding:1rem 1.25rem;margin:0 0 1.5rem;border-radius:8px;">
+<h2 style="margin-top:0;">Executive summary</h2>
+<ul>
+<li><strong>Finding:</strong> cutting repeated work lifted Yeeling native generation from 26.8x to 45.6x realtime on 1 CPU thread (own measurement, Dec 2026).</li>
+<li><strong>First audio:</strong> 563 ms to 343 ms from the Fast graph alone, then 168 ms with early playback on one browser thread (own measurement, Dec 2026).</li>
+<li><strong>Honest limit:</strong> Kuih UTMOS is not measured yet. Speed figures here make no naturalness claim.</li>
+<li><strong>Adopt it:</strong> <a href="https://www.npmjs.com/package/@suarify/kuih-tts?utm_source=blog&utm_medium=organic&utm_content=technical-npm-cta">npm</a> or <a href="https://pypi.org/project/kuih-tts/?utm_source=blog&utm_medium=organic&utm_content=technical-pypi-cta">PyPI</a>, tested snippets inside.</li>
+</ul>
+</section>
+<p>This is the technical companion to our flagship post on Kuih TTS. It covers only what we measured, how we measured it, and how to adopt the result in your own project with npm or Python. Every figure below is labelled with who measured it. Competitor figures come from the Paradee Malay bench harness and are vendor data.</p>
+<p><a href="https://blog.suarify.my/kuih-tts-1mb-fast-malaysian-multilingual/?utm_source=blog&amp;utm_medium=organic&amp;utm_content=technical-flagship-link">Read the flagship Kuih TTS post</a></p>
+<h2>How we measured</h2>
+<p>First audio was measured warm, on the same browser thread, on a mixed Mandarin and Manglish passage, comparing the previous 1MB graph, the 1MB Fast graph, and Fast plus early playback (own measurement, Dec 2026). Thread-scaling figures use four threads on a Ryzen 7 7730U (own measurement, Dec 2026). Browser threading depends on the host, so your numbers will move.</p>
+<p>Competitor speed figures come from Paradee Malay bench/speed.json on Hugging Face, using a 7.17 second clip on ORT CPU with 1 thread (vendor data). File sizes use the Paradee v1.3 INT8 ONNX at 8.46 MB and the official Kokoro weights at 312 MB (vendor files, checked Dec 2026). Speed figures on our side exclude the frontend unless a row says browser, and the voice download excludes runtime and language files.</p>
+<h2>Finding 1: the graph itself got faster, not just the playback</h2>
+<p>Native generation speed on 1 CPU thread, graph only:</p>
+<table style="border-collapse:collapse;width:100%;margin:1rem 0;"><tr><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Voice</strong></th><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Speed</strong></th><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>RTF</strong></th></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Kuih 1MB Fast</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">45.6x realtime</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">0.022</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Kokoro (Elena voice)</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">31x realtime</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">0.032</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Kuih 1MB</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">26.8x realtime</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">0.037</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Paradee Malay</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">14x realtime</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">0.070</td></tr></table>
+<p>RTF means seconds of processing per second of speech, so lower is faster, and speed factor is 1 divided by RTF. On the 7.17 second bench clip, Fast at RTF 0.022 needs about 0.16 seconds of compute, the previous Kuih 1MB at 0.037 needs about 0.27 seconds, Kokoro Elena at 0.032 needs about 0.23 seconds, and Paradee Malay at 0.070 needs about 0.50 seconds (arithmetic from the figures above).</p>
+<p>The Fast gain came from profiling the work behind each second of speech and cutting repeated calculations, applied across all 12 voices. Same input handling, same 24 kHz mono output, 987,449 bytes per voice on Hugging Face (file sizes checked Dec 2026). One adaptation mattered: some graphs declare fewer inputs than others, so the runtime feeds only the controls each graph declares, and the Fast size reuses the 1M EQ table where a voice publishes one.</p>
+<h2>Finding 2: browser speed roughly doubles at both thread counts</h2>
+<p>Browser generation speed in WebAssembly, Yeeling only:</p>
+<table style="border-collapse:collapse;width:100%;margin:1rem 0;"><tr><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Setup</strong></th><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Kuih 1MB</strong></th><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Kuih 1MB Fast</strong></th></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">1 thread</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">9.5x realtime</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">17.4x realtime</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">4 threads</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">15.8x realtime</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">34.6x realtime</td></tr></table>
+<p>Native CPU at 4 threads tells the same story, 41.7x rising to 81.4x (own measurements, Dec 2026). Two lessons follow. Fast helps at every thread count, so the win is in the graph, not in thread tuning. And thread scaling is real but diminishing, which is why the demo defaults to Fast and lets the browser choose its thread pool.</p>
+<h2>Finding 3: first audio is two separate wins stacked</h2>
+<p>Warm first audio, Yeeling, mixed passage:</p>
+<table style="border-collapse:collapse;width:100%;margin:1rem 0;"><tr><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Setup</strong></th><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Kuih 1MB</strong></th><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Kuih 1MB Fast</strong></th><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Fast plus early playback</strong></th></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">1 browser thread</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">563 ms</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">343 ms</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">168 ms</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">4 browser threads</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">399 ms</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">177 ms</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">82 ms</td></tr></table>
+<p>Read the columns separately. The graph change alone moves 563 ms to 343 ms on one thread. Early playback then plays the opening sentence while the rest is still generating, and the first audio buffer lands at 168 ms. The 70% shorter wait is the stack of both, not the graph alone (own measurement, Dec 2026).</p>
+<p>Early playback has strict guards, because cutting at the wrong place sounds worse than waiting. In the shipped helper, text under 50 characters stays whole, links and email-like text stay whole, the opening cut needs a sentence ending within the first 90 characters with at least 12 characters after it, a leading abbreviation such as "Dr." or "Encik" disqualifies the cut, and the early path only engages for Yeeling on the Fast size. Everything else plays exactly as written.</p>
+<h2>Finding 4: size barely moved while speed doubled</h2>
+<table style="border-collapse:collapse;width:100%;margin:1rem 0;"><tr><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Model</strong></th><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>File size</strong></th></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Kuih 1MB</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">0.986 MB</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Kuih 1MB Fast</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">0.987 MB</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Paradee-8M INT8</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">8.46 MB</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Kokoro-82M weights</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">312 MB</td></tr></table>
+<p>Fast is 1,329 bytes larger than the previous 1MB file (Hugging Face file sizes, checked Dec 2026). For scale, Fast is about one ninth the size of the Paradee INT8 file and about one three-hundredth of the Kokoro weights on these figures. Size was the constraint that made the browser demo possible offline after one download, so we spent speed work inside that budget instead of growing the model.</p>
+<h2>Finding 5: speed is not naturalness, and we say so</h2>
+<p>Published UTMOS naturalness scores, higher is better on a 1 to 5 scale:</p>
+<table style="border-collapse:collapse;width:100%;margin:1rem 0;"><tr><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>Voice</strong></th><th style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;background:#eef6ee;"><strong>UTMOS</strong></th></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Kokoro-82M</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">4.52</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Paradee v1.1</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">4.39</td></tr><tr><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">Kuih 1MB and 1MB Fast</td><td style="border:1px solid #cddacb;padding:.45rem .6rem;text-align:left;">not measured yet</td></tr></table>
+<p>Those two scores come from separate published evaluations on 200 held-out sentences, not from our bench (vendor published data). Neither Kuih version has a UTMOS score yet, so this post makes no naturalness claim from speed. A faster voice that sounds wrong is still wrong. Listen to the samples in the demo and judge the accent yourself. For Cantonese, the Yeeling (Cantonese) model card reports a held-out CER median of 0.15 (model card figure), which is an accuracy signal, not a naturalness score.</p>
+<h2>Hear the speed differences</h2>
+<audio controls preload="none" src="https://suarify-kuih-tts.static.hf.space/docs/audio/yeeling-showcase.wav">Your browser does not support audio playback.</audio>
+<p>That showcase is generated speech from the published package, the same audio path the adoption snippets below use.</p>
+<h2>Adopt it with npm</h2>
+<p>Install the JavaScript package. This snippet ran against the published npm package in a clean install (Dec 2026):</p>
+<pre><code>npm i @suarify/kuih-tts</code></pre>
+<pre><code>import { speak } from &#x27;@suarify/kuih-tts&#x27;;
+
+const { wav, sampleRate } = await speak(&#x27;Selamat pagi, saya dari Kuala Lumpur.&#x27;, {
+  voice: &#x27;yeeling&#x27;,
+  size: &#x27;fast&#x27;,
+});
+console.log(wav.byteLength, sampleRate);</code></pre>
+<p>For long text in the browser, load once and stream with early playback for Yeeling Fast:</p>
+<pre><code>import { loadTTS, earlyStream } from &#x27;@suarify/kuih-tts&#x27;;
+
+const tts = await loadTTS({ voice: &#x27;yeeling&#x27;, size: &#x27;fast&#x27; });
+for await (const chunk of earlyStream(tts, longText)) {
+  // play or collect each Float32Array chunk at 24 kHz
+}</code></pre>
+<p>The helper is also available as <code>@suarify/kuih-tts/early</code>. Models are public on Hugging Face and download automatically on first use, no token needed.</p>
+<p><a href="https://www.npmjs.com/package/@suarify/kuih-tts?utm_source=blog&amp;utm_medium=organic&amp;utm_content=technical-npm-cta">Get the npm package</a></p>
+<h2>Adopt it with the Python library</h2>
+<p>Install the Python package. This snippet ran against the published PyPI package in a clean virtual environment (Dec 2026):</p>
+<pre><code>pip install kuih-tts</code></pre>
+<pre><code>from kuih_tts import speak, load_tts, early_stream
+
+audio, sr = speak(
+    &#x27;我帮你check一下，kalau boleh, I call you back later lah.&#x27;,
+    voice=&#x27;yeeling&#x27;,
+    size=&#x27;fast&#x27;,
+)
+print(len(audio), sr)
+
+tts = load_tts(voice=&#x27;yeeling&#x27;, size=&#x27;fast&#x27;)
+for chunk in early_stream(tts, long_text):
+    pass  # play or append each float32 chunk at 24 kHz</code></pre>
+<p>Synthesis runs on CPU through onnxruntime. The first call downloads the public model for that voice and size, then everything runs locally.</p>
+<p><a href="https://pypi.org/project/kuih-tts/?utm_source=blog&amp;utm_medium=organic&amp;utm_content=technical-pypi-cta">Get the Python package</a></p>
+<h2>Reproduce the RTF arithmetic on your own text</h2>
+<p>Time one synthesis run, divide compute seconds by audio seconds, and that quotient is your RTF on your device. Speed factor is 1 divided by RTF. Graph-only figures exclude the frontend, so browser numbers with the frontend included will look slower, and that gap is normal. Report the device, thread count, passage and warm or cold start alongside any number you publish, or the number means nothing.</p>
+<h2>What breaks</h2>
+<p>Browser threading depends on the host, so four-thread figures will not reproduce everywhere. Warm first audio is not cold first audio, and the competitor cold figure of 3.6 seconds on onnxruntime-web comes from their bench page under different conditions (vendor data). Mandarin tone 2 may not rise enough, Tamil script support is experimental, and Hokkien or Cantonese characters missing from their dictionaries raise errors. Speed says nothing about naturalness until someone measures Kuih UTMOS properly.</p>
+<h2>Start this week</h2>
+<ol><li>Install one package above and synthesize one sentence in each of your languages.</li><li>Time it, compute your RTF, and compare it with the table instead of trusting our device.</li><li>Send us the sentence that breaks our accent, we fix those first.</li></ol>
+<p>Fast is a feature. Honest numbers are the product.</p>
