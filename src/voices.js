@@ -20,7 +20,7 @@ const rojak = (n, kind, f2, f9, p1, r1, p2, r2, p9, r9, eq, pitch = 0, repo9) =>
       : n === 'yeeling' ? 9271151 : 9270946, pitch, eq, p9, r9),
 });
 
-export const VOICES = Object.freeze({
+const baseVoices = Object.freeze({
   yeeling: Object.freeze({
     name: 'Yeeling', gender: 'female', tamil: false,
     sizes: rojak('yeeling', 'rojak', 'kuih-tts-2m-lenglui-0.1.onnx', 'yeeling_v0.2_int8.onnx',
@@ -90,6 +90,28 @@ export const VOICES = Object.freeze({
   }),
 });
 
+const fastNames = {
+  "yamini": "kuih-tts-yamini-rojak-1mb-fast-0.1",
+  "yana": "kuih-tts-yana-rojak-1mb-fast-0.1",
+  "yashini": "kuih-tts-yashini-rojak-tamil-1mb-fast-0.1",
+  "yazir": "kuih-tts-yazir-rojak-1mb-fast-0.1",
+  "yeelian": "kuih-tts-yeelian-hokkien-1mb-fast-0.1",
+  "yeelinghk": "kuih-tts-yeeling-cantonese-1mb-fast-0.1",
+  "yeeling": "kuih-tts-yeeling-rojak-1mb-fast-0.1",
+  "yiklun": "kuih-tts-yiklun-rojak-1mb-fast-0.1",
+  "yiklunghk": "kuih-tts-yiklung-cantonese-1mb-fast-0.1",
+  "yiklung": "kuih-tts-yiklung-hokkien-1mb-fast-0.1",
+  "yogesh": "kuih-tts-yogesh-rojak-1mb-fast-0.1",
+  "yogeshan": "kuih-tts-yogeshan-rojak-tamil-1mb-fast-0.1"
+};
+export const VOICES = Object.freeze(Object.fromEntries(Object.entries(baseVoices).map(([key, info]) => {
+  const name = fastNames[key];
+  if (!name) return [key, info];
+  const source = info.sizes['1m'] || info.sizes['9m'];
+  const fast = size('Suarify/' + name, name + '.onnx', 987449, source.pitch, source.eq, null, null);
+  return [key, Object.freeze({...info, sizes: Object.freeze({fast, ...info.sizes})})];
+})));
+
 // Legacy demo keys accepted for the 2m graphs.
 export const VOICE_ALIASES = Object.freeze({ lenglui: 'yeeling', lengchai: 'yiklun' });
 
@@ -106,6 +128,12 @@ export function resolveVoice(voice = DEFAULT_VOICE, sizeName) {
   let cfg = info.sizes[sizeKey];
   if (!cfg && Object.keys(info.sizes).length === 1) {
     sizeKey = Object.keys(info.sizes)[0];
+    cfg = info.sizes[sizeKey];
+  }
+  if (!cfg && sizeName === undefined) {
+    // Default size unavailable for this voice (e.g. yiklunghk has no 1m):
+    // fall back to 9m, matching the pre-Fast default, else the first size.
+    sizeKey = info.sizes['9m'] ? '9m' : Object.keys(info.sizes)[0];
     cfg = info.sizes[sizeKey];
   }
   if (!cfg) {

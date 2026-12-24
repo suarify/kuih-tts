@@ -16,6 +16,7 @@ export { VOICES, VOICE_ALIASES, DEFAULT_VOICE, DEFAULT_SIZE, resolveVoice, listV
 export { encodeWav, concatFloat32 };
 export { runtimeInfo, checkOnnxRuntime };
 export { createFrontend, createFrontendSync } from './frontend.js';
+export { earlyStream, firstBoundary } from './early.mjs';
 
 export const SAMPLE_RATE = 24000;
 export const DEFAULT_MODEL = VOICES[DEFAULT_VOICE].sizes[DEFAULT_SIZE].repo;
@@ -70,7 +71,7 @@ export class KuihTTS {
   async synthChunk(ids, { speed = 1, pitch = this.cfg.pitch, range = 1, eq = 'match', volume = 1 } = {}) {
     return runGraph(this.ort, this.session, ids, {
       speed, pitch, range, eq, volume,
-      eqTable: this.cfg.eq ? eqTableFor(`${this.voice}-${this.size}`) : null,
+      eqTable: this.cfg.eq ? eqTableFor(`${this.voice}-${this.size === 'fast' ? '1m' : this.size}`) : null,
     });
   }
 

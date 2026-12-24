@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kuih-tts"
-version = "0.1.4"
+version = "0.1.5"
 description = "Malaysian rojak text-to-speech (Singlish/BM/Mandarin/Tamil/Hokkien/Cantonese) running locally with Kuih ONNX voices"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,9 +28,9 @@ dev = ["pytest"]
 kuih-tts = "kuih_tts.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/suarify/kuih-tts-js"
-Repository = "https://github.com/suarify/kuih-tts-js"
-Issues = "https://github.com/suarify/kuih-tts-js/issues"
+Homepage = "https://github.com/suarify/kuih-tts-py"
+Repository = "https://github.com/suarify/kuih-tts-py"
+Issues = "https://github.com/suarify/kuih-tts-py/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

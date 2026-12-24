@@ -9,21 +9,25 @@ import { normalize as msNorm } from '../src/g2p/ms_norm.js';
 import { romanize } from '../src/g2p/tamil.js';
 import eqData from '../src/eq-data.json' with { type: 'json' };
 import { runGraph } from '../src/engine.js';
+import { earlyStream, firstBoundary } from '../src/early.mjs';
 import idFixtures from './id-fixtures.json' with { type: 'json' };
 import tamilFixtures from './tamil-fixtures.json' with { type: 'json' };
 
 assert.equal(Object.keys(VOICES).length, 12);
-assert.deepEqual(Object.keys(VOICES.yeelian.sizes), ['1m', '9m']);
-assert.deepEqual(Object.keys(VOICES.yiklung.sizes), ['1m', '9m']);
+assert.deepEqual(Object.keys(VOICES.yeelian.sizes), ['fast', '1m', '9m']);
+assert.deepEqual(Object.keys(VOICES.yiklung.sizes), ['fast', '1m', '9m']);
 assert.equal(resolveVoice('yeelian').sizeKey, '1m');
 assert.equal(resolveVoice('yiklung').sizeKey, '1m');
 assert.equal(resolveVoice('yeelian', '9m').sizeKey, '9m');
-assert.deepEqual(Object.keys(VOICES.yashini.sizes), ['1m', '2m', '9m']);
-assert.deepEqual(Object.keys(VOICES.yeeling.sizes), ['1m', '2m', '9m']);
+assert.deepEqual(Object.keys(VOICES.yashini.sizes), ['fast', '1m', '2m', '9m']);
+assert.deepEqual(Object.keys(VOICES.yeeling.sizes), ['fast', '1m', '2m', '9m']);
 assert.equal(listVoices().length, 12);
-assert.deepEqual(Object.keys(VOICES.yeelinghk.sizes), ['1m', '9m']);
-assert.deepEqual(Object.keys(VOICES.yiklunghk.sizes), ['9m']);
+assert.deepEqual(Object.keys(VOICES.yeelinghk.sizes), ['fast', '1m', '9m']);
+assert.deepEqual(Object.keys(VOICES.yiklunghk.sizes), ['fast', '9m']);
 assert.equal(resolveVoice('yiklunghk').sizeKey, '9m');
+assert.equal(resolveVoice('yeeling', 'fast').cfg.file, 'kuih-tts-yeeling-rojak-1mb-fast-0.1.onnx');
+assert.equal(resolveVoice('yeeling', 'fast').cfg.bytes, 987449);
+assert.equal(resolveVoice('yiklunghk', 'fast').cfg.repo, 'Suarify/kuih-tts-yiklung-cantonese-1mb-fast-0.1');
 assert.equal(resolveVoice('yeelinghk', '9m').cfg.file, 'yeeling-hk_v1_int8.onnx');
 assert.equal(listVoices().find((v) => v.key === 'yeelinghk').cantonese, true);
 assert.equal(resolveVoice('lenglui').key, 'yeeling');
@@ -34,6 +38,23 @@ assert.equal(resolveVoice('yeeling').sizeKey, '1m');
 assert.equal(resolveVoice('lenglui').sizeKey, '2m');
 assert.equal(resolveModel('yana', { size: '9m' }).file, 'yana_v1_int8.onnx');
 assert.equal(eqData['yana-2m'].hz.length, 20);
+
+// Early playback split (src/early.mjs): long text splits at the first safe
+// sentence boundary; short text stays intact.
+{
+  const long = '我帮你check一下，kalau boleh, I call you back later lah. ' + 'Tambah satu lagi ayat untuk ujian. '.repeat(3);
+  const parts = firstBoundary(long);
+  assert.equal(parts.length, 2);
+  assert.ok(parts[0].endsWith('lah.') && parts[1].trim().length > 0, 'firstBoundary opens with first sentence');
+  assert.deepEqual(firstBoundary('Pendek.'), ['Pendek.']);
+  const fake = {
+    voice: 'yeeling', size: 'fast', sampleRate: 24000,
+    async *stream(text) { yield new Float32Array([0.1, 0.2]); },
+  };
+  const chunks = [];
+  for await (const c of earlyStream(fake, long)) chunks.push(c);
+  assert.ok(chunks.length >= 2, 'earlyStream yields opening then rest');
+}
 
 // Volume boost: scales samples, peak-safe (never above 0.99)
 {

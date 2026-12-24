@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kuih TTS: Free Open-Source 1MB Multilingual Malaysian TTS: Singlish, English, BM, Mandarin, Tamil, Manglish &amp; Hokkien</title>
-  <meta name="description" content="Kuih TTS is a Malaysian multilingual text-to-speech model that runs entirely in your browser. 1MB voices speak English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish and Hokkien at up to 31x realtime, offline on low-power edge devices, with no server or GPU. Private by design: synthesis runs on your device and audio never leaves it. Free and open source.">
+  <meta name="description" content="Kuih TTS is a Malaysian multilingual text-to-speech model that runs entirely in your browser. 1MB voices speak English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish and Hokkien with 1MB Fast voices, offline on low-power edge devices, with no server or GPU. Private by design: synthesis runs on your device and audio never leaves it. Free and open source.">
   <meta name="keywords" content="Malaysian TTS, Singlish text to speech, Bahasa Malaysia TTS, Mandarin TTS, Tamil TTS, Manglish, Hokkien TTS, 1MB TTS, offline text to speech, browser TTS, edge TTS, private text to speech, fast TTS, free TTS, open source TTS">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kuih TTS: 1MB Multilingual Malaysian Text-to-Speech">
-  <meta property="og:description" content="English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien voices that run in your browser at up to 31x realtime. No server, no GPU. Private, fast, free and open source.">
+  <meta property="og:description" content="English, Bahasa Malaysia, Mandarin, Tamil, Manglish and Hokkien voices that run in your browser with 1MB Fast voices. No server, no GPU. Private, fast, free and open source.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kuih TTS","applicationCategory":"MultimediaApplication","operatingSystem":"Web, Windows, macOS, Linux","description":"Malaysian multilingual text-to-speech (English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish, Hokkien) running locally in the browser with 1MB ONNX voices.","offers":{"@type":"Offer","price":"0"}}</script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -196,6 +196,43 @@
     .char-layer img{height:100%;width:100%;object-fit:contain;pointer-events:none}
     .char-behind-img{filter:saturate(.85)}
   </style>
+<style>
+
+.kf-summary{background:linear-gradient(120deg,#e5f6df 0%,#f4f9de 58%,#fff0b5 100%);border-color:#c6da9b}
+.kf-summary .kf-eyebrow{background:#ffe17c;color:#484019;padding:4px 10px;border-radius:20px;display:inline-block}
+.kf-stats div:last-child{background:#fff8d9;box-shadow:inset 0 0 0 1px #efd886}
+.kf-plot{margin:12px 0 0;border:1px solid #dce6d7;border-radius:13px;padding:12px;background:#fffffff0;color:#193f2c;font-variant-numeric:tabular-nums}
+.kf-plot h4{font-size:13px;line-height:1.3;margin:0;font-weight:800}
+.kf-plot small{display:block;font-size:10px;color:#526558;margin:3px 0 10px}
+.kf-row{margin:8px 0}
+.kf-row:last-child{margin-bottom:0}
+.kf-label{display:flex;justify-content:space-between;align-items:baseline;gap:5px;line-height:1.4;font-size:12px}
+.kf-label b{white-space:nowrap}
+.kf-track{background:#eff2e9;border-radius:8px;height:8px;overflow:hidden;margin-top:4px}
+.kf-track i{display:block;background:#8bb6a2;height:100%;border-radius:inherit}
+.kf-fast .kf-track i{background:#146644}
+.kf-fast .kf-label{font-weight:800}
+.kf-fast b{background:#ffea94;color:#234129;padding:0 5px;border-radius:5px}
+.kf-other .kf-track i{background:#969bc6}
+.kf-alt .kf-track i{background:#dc9274}
+.kf-compare .kf-sub{font-size:14px;font-weight:800;margin:18px 0 4px}
+.kf-scale{display:flex;justify-content:space-between;color:#68756c;font-size:10px;margin-top:7px}
+.kf-summary,.kf-compare{font-size:12px;line-height:1.5;color:#284738;margin:16px 0}
+.kf-summary{border:1px solid #b8d8bd;background:#f4fbef;padding:14px;border-radius:16px}
+.kf-summary h3,.kf-compare h3{font-size:18px;font-weight:800;color:#19492b;line-height:1.2;margin:4px 0 8px}
+.kf-summary p+p,.kf-compare p{margin-top:8px}
+.kf-eyebrow{font-size:10px;letter-spacing:.12em;font-weight:800}
+.kf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;margin:12px 0 6px}
+.kf-stats div{background:white;border-radius:10px;padding:9px 6px;text-align:center;font-size:11px}
+.kf-stats b{display:block;font-size:17px;line-height:1.45;color:#195830}
+.kf-note{font-size:11px;color:#52665b}
+.kf-compare table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums;margin:9px 0}
+.kf-compare th,.kf-compare td{padding:7px 5px;text-align:right;border-bottom:1px solid #cddacb}
+.kf-compare th:first-child{text-align:left;font-weight:600}
+.kf-compare .best{background:#ddf4dc;color:#164d29;font-weight:bold}
+.kf-compare h4{margin-top:14px;font-weight:800}
+@media(max-width:480px){.kf-compare table{font-size:11px}.kf-compare th,.kf-compare td{padding:6px 3px}}
+</style>
 </head>
 <body class="relative flex items-center justify-center p-2.5 sm:p-5 lg:p-8">
   <div id="splash" role="status" aria-label="Loading Kuih TTS">
@@ -441,7 +478,7 @@
           </button>
           </div>
           <p class="font-display text-[12px] sm:text-[17px] lg:text-[20px] text-neutral-500 leading-tight tracking-tight uppercase mt-5 sm:mt-6">Ultralight (<span style="font-size:1.15em">1MB</span>) text-to-speech. Multilingual Lang Switch. Free Open-Source</p>
-          <p class="text-[9px] text-neutral-500 mt-2.5">• works offline • <span style="font-size:1.15em">0.986 MB</span> download • 24 kHz audio</p>
+          <p class="text-[9px] text-neutral-500 mt-2.5">• works offline • <span style="font-size:1.15em">0.987 MB</span> Fast voice • 24 kHz audio</p>
         </div>
 
         <!-- Right Headline (hidden):
@@ -457,7 +494,7 @@
         </div>
         -->
       </div>
-      <p class="text-left text-xs sm:text-sm text-neutral-700 max-w-2xl mt-6 sm:mt-7 mb-3 sm:mb-4" style="font-family:'Architects Daughter',cursive"><strong class="kw-hl">Kuih</strong> are bite-sized snacks and desserts commonly found across Southeast Asia, each with its own variations in colour and flavour. Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl" style="font-size:1.15em">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
+      <p class="text-left text-xs sm:text-sm text-neutral-700 max-w-2xl mt-6 sm:mt-7 mb-3 sm:mb-4" style="font-family:'Architects Daughter',cursive"><strong class="kw-hl">Kuih</strong> are bite-sized snacks and desserts commonly found across Southeast Asia, each with its own variations in colour and flavour. Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl" style="font-size:1.15em">1MB</strong> voices speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -505,6 +542,7 @@
               <!-- Model Size Pills -->
               <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-2.5">
                 <span class="text-[10px] sm:text-[11px] font-semibold text-neutral-500 mr-0.5">Model size</span>
+                <button data-size="fast" class="size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[11.5px] sm:text-[12.5px] font-semibold border transition-all bg-[#FFF0EE] text-coral-600 border-coral-500/30">1MB Fast</button>
                 <button data-size="1m" class="size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[11.5px] sm:text-[12.5px] font-semibold border transition-all bg-[#FFF0EE] text-coral-600 border-coral-500/30">1MB</button>
                 <button data-size="2m" class="size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">2MB</button>
                 <button data-size="9m" class="size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">9MB</button>
@@ -587,7 +625,7 @@
                 <input id="hf-token" type="password" class="w-[140px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="HF token (optional)">
               </div>
               -->
-              <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): <span style="font-size:1.15em">1MB</span> ONNX voices (938K stored weights), offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread. Private (audio never leaves your device), free and open source.</p>
+              <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): <span style="font-size:1.15em">1MB</span> ONNX voices, offline after load, 24 kHz streaming playback. <b>Ultra Fast</b> · Yeeling generated speech at 17.4× real time on one browser thread and 34.6× on four in local Chromium tests. Speed varies by device. Private (audio never leaves your device), free and open source.</p>
             </div>
 
             <!--
@@ -747,16 +785,24 @@
       <p class="text-[13px] text-neutral-700 mt-2">One tiny voice that <strong>switches language mid-sentence</strong>, the way Singaporeans and Malaysians actually talk. Type BM, Mandarin, English and Tamil in a single sentence with Yogeshan or Yashini; hear it back in a single voice, generated privately in your browser.</p>
       <p class="text-[12px] text-neutral-600 mt-2 leading-snug"><b style="color:#265c36">Why I created Kuih TTS:</b> I could not find a simple, small and free text-to-speech for Malaysian and Singlish speech that supports switching between languages mid-sentence and speaks the way Malaysians actually speak. So I built Kuih TTS: tiny voices that run on CPU, right in your browser, free and open source.</p>
       <div class="flex flex-wrap gap-1.5 mt-3">
-        <span class="kw-chip">Y-series</span><span class="kw-chip">language switching</span><span class="kw-chip">code-switching</span><span class="kw-chip">English</span><span class="kw-chip">Bahasa Malaysia</span><span class="kw-chip">Mandarin</span><span class="kw-chip">Cantonese</span><span class="kw-chip">Tamil</span><span class="kw-chip">Manglish</span><span class="kw-chip">Singlish</span><span class="kw-chip">Hokkien</span><span class="kw-chip" style="font-size:11.5px">0.986MB</span><span class="kw-chip">works offline</span><span class="kw-chip">private</span><span class="kw-chip">24 kHz</span><span class="kw-chip">no per-character bill</span>
+        <span class="kw-chip">Y-series</span><span class="kw-chip">language switching</span><span class="kw-chip">code-switching</span><span class="kw-chip">English</span><span class="kw-chip">Bahasa Malaysia</span><span class="kw-chip">Mandarin</span><span class="kw-chip">Cantonese</span><span class="kw-chip">Tamil</span><span class="kw-chip">Manglish</span><span class="kw-chip">Singlish</span><span class="kw-chip">Hokkien</span><span class="kw-chip" style="font-size:11.5px">0.987 MB Fast</span><span class="kw-chip">works offline</span><span class="kw-chip">private</span><span class="kw-chip">24 kHz</span><span class="kw-chip">no per-character bill</span>
       </div>
 
       <p class="text-[11px] text-neutral-600 mt-3 leading-snug"><b style="color:#265c36">The Y-series:</b> every Kuih voice name starts with Y: Yeeling, Yiklun, Yamini, Yogesh, Yana, Yazir, Yashini, Yogeshan, Yeelian, Yiklung, Yeeling HK and Yiklung HK. Same Y family, different layers: rojak, Tamil, Hokkien and Cantonese voices.</p>
+<section class="kf-summary" aria-label="Ultra Fast results">
+  <p class="kf-eyebrow">KUIH 1MB FAST · 0.1</p>
+  <h3>Ultra Fast, in your browser</h3>
+  <p>On a mixed Mandarin and Manglish passage, Yeeling delivered the first audio in <strong>168 ms</strong>, down from 563 ms on the same browser thread. That’s a <strong>70% shorter wait</strong> for the first audio buffer.</p>
+  <div class="kf-stats"><div><b>0.987 MB</b>per Fast voice</div><div><b>34.6×</b>browser speed</div><div><b>81.4×</b>native CPU speed</div></div>
+  <p class="kf-note">Speed figures use four threads on a Ryzen 7 7730U. Browser threading depends on the host. The voice download excludes runtime and language files.</p>
+  <p><strong>How we made it faster</strong><br>We profiled the work behind each second of speech and cut repeated calculations across all 12 voices. For longer passages, Yeeling can also start playing the opening sentence while the rest is still being generated.</p>
+</section>
       <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Side by side: what each one actually does</p>
       <table class="w-full text-[11px]" style="border-collapse:collapse;color:#16303d">
         <thead>
           <tr>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)"></th>
-            <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kuih <span style="font-size:1.15em">1MB</span></th>
+            <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kuih <span style="font-size:1.15em">1MB Fast</span></th>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Paradee-8M</th>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kokoro-82M</th>
           </tr>
@@ -775,10 +821,10 @@
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">8 languages, 54 voices, pick one per voice</td>
           </tr>
           <tr>
-            <td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Time to first sound (browser)</td>
-            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>About 0.6s warm here</b>, generation measured 9 to 11x realtime in this tab (live log below)</td>
+            <td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Browser results under different test conditions</td>
+            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>168 ms warm</b> for Yeeling Fast on one thread. See the matched test below.</td>
             <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">3.6s cold on onnxruntime-web (their bench page)</td>
-            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">Below realtime in browser (93MB quantized lane)</td>
+            <td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">First audio time unavailable</td>
           </tr>
           <tr>
             <td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Accent</td>
@@ -812,35 +858,14 @@
       </table>
       <p class="text-[9px] text-neutral-500 mt-1">✓ built in, △ separate model or partial route. Paradee Tamil and Hokkien variants are community models found on Hugging Face, not the main Paradee-8M release.</p>
 
-      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Model file size (smaller is better)</p>
-      <div class="flex flex-col gap-1.5">
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span></span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:1%;min-width:4px;background:#6fbf73"></span></span><b>0.986 MB</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee-8M int8</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:2.7%;min-width:8px;background:#f6c445"></span></span><b>8.46 MB</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M weights</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>312 MB</b></div>
-      </div>
-
-      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Time to first audio (seconds, lower is better)</p>
-      <div class="flex flex-col gap-1.5">
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span> warm (this tab)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:17%;min-width:8px;background:#6fbf73"></span></span><b>0.6s</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee-8M cold (ORT-web)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#f6c445"></span></span><b>3.6s</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M browser</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>below realtime</b></div>
-      </div>
-
-      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">RTF speed factor, graph only (higher is faster)</p>
-      <div class="flex flex-col gap-1.5">
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span> (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:97%;background:#6fbf73"></span></span><b>30x · RTF 0.033</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Paradee Malay merged</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:45%;background:#f6c445"></span></span><b>14x · RTF 0.070</b></div>
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro voice (Elena)*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>31x · RTF 0.032</b></div>
-      </div>
-
+<section class="kf-compare" aria-label="Performance comparisons"><h3>Kuih 1MB vs. 1MB Fast</h3><p>Green bars show Yeeling. Gold labels mark the Fast release. Every scale starts at zero.</p><div class="kf-plot" role="group" aria-label="Generation speed · 1 CPU thread"><h4>Generation speed · 1 CPU thread</h4><small>Native inference · longer is faster</small><div class="kf-row kf-base"><div class="kf-label"><span>Kuih 1MB</span><b>26.8×</b></div><div class="kf-track" aria-hidden="true"><i style="width:53.6000%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Kuih 1MB Fast</span><b>45.6×</b></div><div class="kf-track" aria-hidden="true"><i style="width:91.2000%"></i></div></div><div class="kf-row kf-other"><div class="kf-label"><span>Kokoro · Elena</span><b>31×</b></div><div class="kf-track" aria-hidden="true"><i style="width:62.0000%"></i></div></div><div class="kf-row kf-alt"><div class="kf-label"><span>Paradee Malay</span><b>14×</b></div><div class="kf-track" aria-hidden="true"><i style="width:28.0000%"></i></div></div><div class="kf-scale"><span>0</span><span>50×</span></div></div><div class="kf-plot" role="group" aria-label="Real-time factor · 1 CPU thread"><h4>Real-time factor · 1 CPU thread</h4><small>Seconds of processing per second of speech · shorter is faster</small><div class="kf-row kf-base"><div class="kf-label"><span>Kuih 1MB</span><b>0.037</b></div><div class="kf-track" aria-hidden="true"><i style="width:46.2500%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Kuih 1MB Fast</span><b>0.022</b></div><div class="kf-track" aria-hidden="true"><i style="width:27.5000%"></i></div></div><div class="kf-row kf-other"><div class="kf-label"><span>Kokoro · Elena</span><b>0.032</b></div><div class="kf-track" aria-hidden="true"><i style="width:40.0000%"></i></div></div><div class="kf-row kf-alt"><div class="kf-label"><span>Paradee Malay</span><b>0.070</b></div><div class="kf-track" aria-hidden="true"><i style="width:87.5000%"></i></div></div><div class="kf-scale"><span>0</span><span>0.08</span></div></div><div class="kf-plot" role="group" aria-label="Model file size"><h4>Model file size</h4><small>Decimal megabytes · shorter is smaller</small><div class="kf-row kf-base"><div class="kf-label"><span>Kuih 1MB</span><b>0.986 MB</b></div><div class="kf-track" aria-hidden="true"><i style="width:0.3081%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Kuih 1MB Fast</span><b>0.987 MB</b></div><div class="kf-track" aria-hidden="true"><i style="width:0.3084%"></i></div></div><div class="kf-row kf-other"><div class="kf-label"><span>Kokoro-82M weights</span><b>312 MB</b></div><div class="kf-track" aria-hidden="true"><i style="width:97.5000%"></i></div></div><div class="kf-row kf-alt"><div class="kf-label"><span>Paradee-8M INT8</span><b>8.46 MB</b></div><div class="kf-track" aria-hidden="true"><i style="width:2.6438%"></i></div></div><div class="kf-scale"><span>0</span><span>320 MB</span></div></div><p class="kf-note">At this scale, both Kuih bars are nearly invisible. Fast adds just 1,329 bytes to the original Yeeling graph. Runtime and language files are separate.</p><p class="kf-note">Kuih CPU results use Python ONNX Runtime 1.24.4, five warm rounds and eight prompts. Paradee and Kokoro results come from separate publisher tests on different hardware. The Kokoro speed figure uses the Elena voice in Paradee’s test harness.</p><div class="kf-plot" role="group" aria-label="Compact models · size detail"><h4>Compact models · size detail</h4><small>Same files on a smaller scale · shorter is smaller</small><div class="kf-row kf-base"><div class="kf-label"><span>Kuih 1MB</span><b>0.986 MB</b></div><div class="kf-track" aria-hidden="true"><i style="width:10.9556%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Kuih 1MB Fast</span><b>0.987 MB</b></div><div class="kf-track" aria-hidden="true"><i style="width:10.9667%"></i></div></div><div class="kf-row kf-alt"><div class="kf-label"><span>Paradee-8M INT8</span><b>8.46 MB</b></div><div class="kf-track" aria-hidden="true"><i style="width:94.0000%"></i></div></div><div class="kf-scale"><span>0</span><span>9 MB</span></div></div><h4 class="kf-sub">Browser speed</h4><p>On four threads, Yeeling Fast generated 34.6 seconds of speech per second of processing in local Chromium tests.</p><div class="kf-plot" role="group" aria-label="Browser · 1 thread"><h4>Browser · 1 thread</h4><small>WebAssembly · longer is faster</small><div class="kf-row kf-base"><div class="kf-label"><span>Kuih 1MB</span><b>9.5×</b></div><div class="kf-track" aria-hidden="true"><i style="width:23.7500%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Kuih 1MB Fast</span><b>17.4×</b></div><div class="kf-track" aria-hidden="true"><i style="width:43.5000%"></i></div></div><div class="kf-scale"><span>0</span><span>40×</span></div></div><div class="kf-plot" role="group" aria-label="Browser · 4 threads"><h4>Browser · 4 threads</h4><small>WebAssembly · longer is faster</small><div class="kf-row kf-base"><div class="kf-label"><span>Kuih 1MB</span><b>15.8×</b></div><div class="kf-track" aria-hidden="true"><i style="width:39.5000%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Kuih 1MB Fast</span><b>34.6×</b></div><div class="kf-track" aria-hidden="true"><i style="width:86.5000%"></i></div></div><div class="kf-scale"><span>0</span><span>40×</span></div></div><p class="kf-note">Median of three warm rounds on eight pretokenized prompts. Chromium 160 with ONNX Runtime Web 1.20.1. Four threads require a compatible host.</p><h4 class="kf-sub">How soon does speech start?</h4><div class="kf-plot" role="group" aria-label="First audio · 1 browser thread"><h4>First audio · 1 browser thread</h4><small>Warm start · shorter is faster</small><div class="kf-row kf-base"><div class="kf-label"><span>Kuih 1MB</span><b>563 ms</b></div><div class="kf-track" aria-hidden="true"><i style="width:93.8333%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Kuih 1MB Fast</span><b>343 ms</b></div><div class="kf-track" aria-hidden="true"><i style="width:57.1667%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Fast + early playback</span><b>168 ms</b></div><div class="kf-track" aria-hidden="true"><i style="width:28.0000%"></i></div></div><div class="kf-scale"><span>0</span><span>600 ms</span></div></div><div class="kf-plot" role="group" aria-label="First audio · 4 browser threads"><h4>First audio · 4 browser threads</h4><small>Warm start · shorter is faster</small><div class="kf-row kf-base"><div class="kf-label"><span>Kuih 1MB</span><b>399 ms</b></div><div class="kf-track" aria-hidden="true"><i style="width:66.5000%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Kuih 1MB Fast</span><b>177 ms</b></div><div class="kf-track" aria-hidden="true"><i style="width:29.5000%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Fast + early playback</span><b>82 ms</b></div><div class="kf-track" aria-hidden="true"><i style="width:13.6667%"></i></div></div><div class="kf-scale"><span>0</span><span>600 ms</span></div></div><p class="kf-note">Median of three runs on one Mandarin and Manglish passage. Measured from text processing to the first audio buffer, excluding downloads, startup and speaker delay. Early playback applies to eligible Yeeling Rojak passages and can change pauses.</p><div class="kf-plot" role="group" aria-label="Native CPU · 4 threads"><h4>Native CPU · 4 threads</h4><small>Graph only · longer is faster</small><div class="kf-row kf-base"><div class="kf-label"><span>Kuih 1MB</span><b>41.7×</b></div><div class="kf-track" aria-hidden="true"><i style="width:46.3333%"></i></div></div><div class="kf-row kf-fast"><div class="kf-label"><span>Kuih 1MB Fast</span><b>81.4×</b></div><div class="kf-track" aria-hidden="true"><i style="width:90.4444%"></i></div></div><div class="kf-scale"><span>0</span><span>90×</span></div></div><p class="kf-note">All Kuih measurements used a Ryzen 7 7730U in December 2026. Native CPU figures are separate from browser results. Your device, voice and text affect speed.</p></section>
       <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Naturalness (UTMOS score, 1 to 5, higher is better)</p>
       <div class="flex flex-col gap-1.5">
         <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:90%;background:#ef8a7a"></span></span><b>4.52</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Paradee v1.1</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:88%;background:#f6c445"></span></span><b>4.39</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span></span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:0%;min-width:4px;background:transparent;border-style:dashed"></span></span><b>not measured yet</b></div>
       </div>
-      <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness. Time to first audio: Kuih warm value measured live in this tab (log below); Paradee cold value from its publisher bench page; Kokoro browser lane reported below realtime for a 7 second passage, bar not to scale. UTMOS: published scores for Kokoro-82M and Paradee v1.1 on 200 held-out sentences (3 seeds); Kuih UTMOS not measured yet (Cantonese held-out CER median 0.15 is on the Yeeling HK model card).</p>
-      <p class="text-[11px] mt-2 leading-snug" style="color:#16303d"><b>RTF calculation:</b> RTF = compute seconds / audio seconds (lower is faster). Speed factor = 1 / RTF. Worked example from the bars above: Kuih <span style="font-size:1.15em">1MB</span> RTF 0.033, so 7.17s of speech takes 7.17 x 0.033 = 0.24s (about 30x). Paradee Malay merged RTF 0.070, so 0.50s (about 14x). Kokoro Elena voice RTF 0.032, so 0.23s (about 31x). Warm browser generation in this tab is measured live in the log below (about 9 to 11x, frontend included).</p>
+<p class="text-[11px] text-neutral-500 mt-2">Paradee and Kokoro speed figures come from Paradee Malay bench/speed.json using a 7.17-second clip. File sizes use the Paradee v1.3 INT8 ONNX and Kokoro .pth weights. Published naturalness scores use separate evaluations. Neither Kuih version has a UTMOS score yet.</p>
 
       <p class="text-[11px] font-bold mt-4 mb-1" style="color:#265c36">Time taken for each generation (this tab)</p>
       <div id="genLog"><p class="text-[11px] text-neutral-500">No generations yet in this tab. Press a language pill or Taste the voice, then timings appear here.</p></div>
@@ -905,6 +930,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="module">
+    import { earlyStream } from '../../src/early.mjs';
     import { loadTTS, encodeWav, concatFloat32, VOICES as PKG_VOICES } from '../../src/index.js';
 
     const CHAR = {
@@ -938,18 +964,18 @@
     const kuihFor = (v) => KUIH_ART[v.kuih] || KUIH_ART.lapis;
 
     const VOICES = [
-      { key: 'yiklun', name: 'Yiklun', kuih: 'serimuka', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?', char: ['yiklun', 'yiklung'] },
-      { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1M voice · RTF 0.033 · 30x realtime', lang: 'Mix', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
-      { key: 'yogeshan', name: 'Yogeshan', kuih: 'adirasam', label: 'F-Tamil', chipLabel: 'F-Tamil (Yogeshan)', desc: '1M voice · RTF 0.041 · Tamil', lang: 'Tamil', sample: 'வணக்கம் machan, நாளைக்கு kita jumpa di stesen, boleh吗？' },
-      { key: 'yashini', name: 'Yashini', kuih: 'murukku', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1M voice · RTF 0.033 · Tamil', lang: 'Tamil', sample: 'ஐயோ அம்மா, இன்னைக்கு மழை ரொம்ப ஜாஸ்தி! வணக்கம், நீங்க எப்படி இருக்கீங்க? கொஞ்சம் பொறுங்க, நான் இப்போ வரேன் அம்மா!' },
-      { key: 'yamini', name: 'Yamini', kuih: 'achu', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1M voice · RTF 0.032 · 32x realtime', lang: 'Singlish', sample: 'Aiyoyo lah! Amma said shop closing already leh... You want takeaway or not ah? Confirm nice one lor, very cheap mah! Wah, finish liow meh? Can wait lah, bah! Aiyoyo, amma is calling!' },
-      { key: 'yogesh', name: 'Yogesh', kuih: 'ladu', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
-      { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '9M Hokkien voice · RTF 0.044', lang: 'Hokkien', sample: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？' },
-      { key: 'yiklung', name: 'Yiklung', kuih: 'apam', label: 'M-Hokkien', chipLabel: 'M-Hokkien (Yiklung)', desc: '1M Hokkien voice · RTF 0.056', lang: 'Hokkien', sample: '汝食飽未？若未食，我煮好食的粿條互汝食！我今仔日真歡喜，因為今仔日天氣真好，明仔載我閣欲去巴剎買菜。', char: ['yiklun', 'yiklun'] },
-      { key: 'yeelinghk', name: 'Yeeling HK', kuih: 'eggtart', label: 'F-Cantonese', chipLabel: 'F-Cantonese (Yeeling HK)', desc: '1M Cantonese voice · RTF 0.033', lang: 'Cantonese', sample: '你今日食咗飯未呀？我哋聽日一齊去飲茶，好唔好？呢間茶餐廳啲奶茶好好飲！', char: ['yeeling', 'yeeling1'] },
-      { key: 'yiklunghk', name: 'Yiklung HK', kuih: 'wifecake', label: 'M-Cantonese', chipLabel: 'M-Cantonese (Yiklung HK)', desc: '9M Cantonese voice · RTF 0.053', lang: 'Cantonese', sample: '唔好意思，我遲到咗少少。落雨喇，記得帶遮呀！多謝晒，你真係幫咗我好大忙。', char: ['yiklun', 'yiklun'] },
-      { key: 'yazir', name: 'Yazir', kuih: 'bahulu', label: 'M-Malay', chipLabel: 'M-Malay (Yazir)', desc: '1M voice · RTF 0.040 · 25x realtime', lang: 'Malay', sample: 'Selamat pagi semua! Hari ini cuaca baik, sesuai sangat pekena teh tarik.' },
-      { key: 'yana', name: 'Yana', kuih: 'ondeh', label: 'F-Malay', chipLabel: 'F-Malay (Yana)', desc: '1M voice · RTF 0.034 · 30x realtime', lang: 'Malay', sample: 'Wey bro, jom tapau kuih seri muka! Then lepak mamak later, can?' },
+      { key: 'yiklun', name: 'Yiklun', kuih: 'serimuka', label: 'M-Malay', chipLabel: 'M-Malay (Yiklun)', desc: '1MB Fast available', lang: 'Malay', sample: '我已经send给你了, tolong semak, then reply me okay?', char: ['yiklun', 'yiklung'] },
+      { key: 'yeeling', name: 'Yeeling', kuih: 'lapis', label: 'F-Chinese', chipLabel: 'F-Chinese (Yeeling)', desc: '1MB Fast available', lang: 'Mix', sample: '我帮你check一下，kalau boleh, I call you back later lah.' },
+      { key: 'yogeshan', name: 'Yogeshan', kuih: 'adirasam', label: 'F-Tamil', chipLabel: 'F-Tamil (Yogeshan)', desc: '1MB Fast available', lang: 'Mix', sample: 'வணக்கம் machan, நாளைக்கு kita jumpa di stesen, boleh吗？ Saya dah sampai KL, jalan sikit jem lah. 等一下，我先去买椰浆饭，你要不要一起去？ Confirm sedap lor! Esok kita pergi lagi, okay mah?' },
+      { key: 'yashini', name: 'Yashini', kuih: 'murukku', label: 'F-Tamil', chipLabel: 'F-Tamil (Yashini)', desc: '1MB Fast available', lang: 'Tamil', sample: 'ஐயோ அம்மா, இன்னைக்கு மழை ரொம்ப ஜாஸ்தி! வணக்கம், நீங்க எப்படி இருக்கீங்க? கொஞ்சம் பொறுங்க, நான் இப்போ வரேன் அம்மா!' },
+      { key: 'yamini', name: 'Yamini', kuih: 'achu', label: 'F-Indian', chipLabel: 'F-Indian (Yamini)', desc: '1MB Fast available', lang: 'Singlish', sample: 'Aiyoyo lah! Amma said shop closing already leh... You want takeaway or not ah? Confirm nice one lor, very cheap mah! Wah, finish liow meh? Can wait lah, bah! Aiyoyo, amma is calling!' },
+      { key: 'yogesh', name: 'Yogesh', kuih: 'ladu', label: 'M-Indian', chipLabel: 'M-Indian (Yogesh)', desc: '1MB Fast available', lang: 'Singlish', sample: 'Kalau hujan nanti, saya ambil awak dekat stesen, okay?' },
+      { key: 'yeelian', name: 'Yeelian', kuih: 'angku', label: 'F-Hokkien', chipLabel: 'F-Hokkien (Yeelian)', desc: '1MB Fast available', lang: 'Hokkien', sample: '今仔日早起，我去巴剎買菜。阿婆講魚仔真新鮮，我就買兩尾轉來煮湯，囝仔食甲真歡喜，講明仔載閣欲食！汝今仔日欲去佗位？汝食飽未？' },
+      { key: 'yiklung', name: 'Yiklung', kuih: 'apam', label: 'M-Hokkien', chipLabel: 'M-Hokkien (Yiklung)', desc: '1MB Fast available', lang: 'Hokkien', sample: '汝食飽未？若未食，我煮好食的粿條互汝食！我今仔日真歡喜，因為今仔日天氣真好，明仔載我閣欲去巴剎買菜。', char: ['yiklun', 'yiklun'] },
+      { key: 'yeelinghk', name: 'Yeeling HK', kuih: 'eggtart', label: 'F-Cantonese', chipLabel: 'F-Cantonese (Yeeling HK)', desc: '1MB Fast available', lang: 'Cantonese', sample: '你今日食咗飯未呀？我哋聽日一齊去飲茶，好唔好？呢間茶餐廳啲奶茶好好飲！', char: ['yeeling', 'yeeling1'] },
+      { key: 'yiklunghk', name: 'Yiklung HK', kuih: 'wifecake', label: 'M-Cantonese', chipLabel: 'M-Cantonese (Yiklung HK)', desc: '1MB Fast and 9MB Cantonese', lang: 'Cantonese', sample: '唔好意思，我遲到咗少少。落雨喇，記得帶遮呀！多謝晒，你真係幫咗我好大忙。', char: ['yiklun', 'yiklun'] },
+      { key: 'yazir', name: 'Yazir', kuih: 'bahulu', label: 'M-Malay', chipLabel: 'M-Malay (Yazir)', desc: '1MB Fast available', lang: 'Malay', sample: 'Selamat pagi semua! Hari ini cuaca baik, sesuai sangat pekena teh tarik.' },
+      { key: 'yana', name: 'Yana', kuih: 'ondeh', label: 'F-Malay', chipLabel: 'F-Malay (Yana)', desc: '1MB Fast available', lang: 'Malay', sample: 'Wey bro, jom tapau kuih seri muka! Then lepak mamak later, can?' },
     ];
 
     const LANG_SAMPLES = {
@@ -964,7 +990,7 @@
     };
 
     let currentIndex = 0;
-    let currentSize = '1m';
+    let currentSize = 'fast';
     let isPlaying = false;
     let isMuted = false;
     let userEditedText = false;
@@ -1129,12 +1155,12 @@
              : 'bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100'
         }`;
       });
-      sizeMeta.textContent = `${cfg.bytes.toLocaleString()} bytes · RTF ${cfg.rtf} · ${cfg.speedX}x realtime`;
+      sizeMeta.textContent = currentSize === "fast" ? "987,449 bytes · Fast 0.1" : `${cfg.bytes.toLocaleString()} bytes · RTF ${cfg.rtf} · ${cfg.speedX}x realtime`;
       if (settingsPitch) settingsPitch.value = String(cfg.pitch);
       if (settingsEq) settingsEq.disabled = !cfg.eq;
       syncSettingsLabels();
       const mn = document.getElementById('model-name');
-      if (mn) { const _v = VOICES[currentIndex], _k = kuihFor(_v); mn.innerHTML = `<span class="model-kuih" title="${_k.name}">${_k.svg}</span>${_v.name} · ${currentSize === '1m' ? '<span style="font-size:1.15em">1MB</span>' : currentSize.toUpperCase() + 'B'}`; }
+      if (mn) { const _v = VOICES[currentIndex], _k = kuihFor(_v); mn.innerHTML = `<span class="model-kuih" title="${_k.name}">${_k.svg}</span>${_v.name} · ${currentSize === 'fast' ? '1MB Fast' : currentSize === '1m' ? '<span style="font-size:1.15em">1MB</span>' : currentSize.toUpperCase() + 'B'}`; }
       if (modelUrlInput) modelUrlInput.placeholder = `Model URL (optional), e.g. ${cfg.file}`;
     }
 
@@ -1629,7 +1655,7 @@
         let firstChunk = true;
         let playAt = 0, cumSec = 0;
         const ctx0 = ensureCtx();
-        for await (const pcm of tts.stream(text, { speed: Number(settingsSpeed?.value || 1), pitch: Number(settingsPitch?.value ?? cfg.pitch), range: Number(settingsRange?.value || 1), eq: settingsEq?.value || 'match', volume: Number(settingsVolume?.value || 1.25) })) {
+        for await (const pcm of earlyStream(tts, text, { speed: Number(settingsSpeed?.value || 1), pitch: Number(settingsPitch?.value ?? cfg.pitch), range: Number(settingsRange?.value || 1), eq: settingsEq?.value || 'match', volume: Number(settingsVolume?.value || 1.25) })) {
           if (stopped || myRun !== runId) break;
           // Decouple synthesis from playback: synth runs ahead (max ~2.5s of
           // audio queued) instead of waiting for each chunk to finish playing.
@@ -1755,6 +1781,10 @@
         if (lang === 'Sample') {
           ttsInput.value = VOICES[currentIndex].sample;
           userEditedText = false;
+        } else if (lang === 'Mix' && VOICES[currentIndex].key === 'yogeshan') {
+          // Yogeshan Mix = its all-in-one sample: Malay + Mandarin + Tamil + a bit of Singlish.
+          ttsInput.value = VOICES[currentIndex].sample;
+          userEditedText = false;
         } else if (LANG_SAMPLES[lang]) {
           ttsInput.value = LANG_SAMPLES[lang];
           userEditedText = false;
@@ -1798,7 +1828,7 @@
     }, { passive: true });
 
     document.getElementById('model-badge-btn').addEventListener('click', () => {
-      showToast('kuih tts · 1MB (938K stored weights) offline-ready model; 2M and 9M also available');
+      showToast('kuih tts · 1MB offline-ready model; 2M and 9M also available');
     });
     const searchModal = document.getElementById('searchModal');
     function renderSearchResults() {

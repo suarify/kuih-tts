@@ -17,7 +17,7 @@ Private HF repos: pass `hfToken` (or set `HF_TOKEN` in Node) to download
 from Hugging Face, or supply `modelUrl` / `modelPath`.
 
 Voices: yeeling, yiklun, yamini, yogesh, yana, yazir, yashini, yogeshan, yeelian, yiklung, yeelinghk, yiklunghk.
-Sizes: `1m` (default), `2m` and `9m` for the eight rojak voices; Yeelian/Yiklung are Hokkien (`1m`, `9m`); Yeeling HK is Cantonese (`1m`, `9m`), Yiklung HK is Cantonese (`9m`). HF repos are public.
+Sizes: `fast` (1MB Fast 0.1, every voice), `1m` (default), `2m` and `9m` for the eight rojak voices; Yeelian/Yiklung are Hokkien (`fast`, `1m`, `9m`); Yeeling HK is Cantonese (`fast`, `1m`, `9m`), Yiklung HK is Cantonese (`fast`, `9m`). HF repos are public. For early playback on Yeeling Fast, use `earlyStream(tts, text)` from the main entry or `@suarify/kuih-tts/early`.
 
 Use `stream(text, options)` for incremental playback: each yielded
 `Float32Array` is one sentence at 24 kHz mono, so the browser can queue
