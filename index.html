@@ -487,6 +487,7 @@
               </div>
 
               <!-- Language Pill Toggles -->
+              <svg class="w-full mb-2" height="7" viewBox="0 0 300 7" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4 C 30 1, 55 6, 85 3 S 140 6, 170 2 S 240 5, 298 3" fill="none" stroke="#16303d" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg>
               <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-2.5" id="lang-pills">
                 <button data-lang="English" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">English</button>
                 <button data-lang="Malay" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-[#FFF0EE] text-coral-600 border-coral-500/30">Malay</button>
@@ -498,7 +499,6 @@
                 <button data-lang="Mix" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Mix</button>
                 <button data-lang="Sample" class="lang-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">Sample</button>
               </div>
-              <svg class="w-full mb-2" height="7" viewBox="0 0 300 7" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4 C 30 1, 55 6, 85 3 S 140 6, 170 2 S 240 5, 298 3" fill="none" stroke="#16303d" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg>
 
               <!-- Label & Textarea -->
               <label for="tts-input" class="block text-[10px] sm:text-[11px] font-semibold text-neutral-500 mb-1">
@@ -517,8 +517,6 @@
               <!-- Audio Player Row -->
               <div class="mt-3 flex flex-wrap items-center gap-2">
 
-                <!-- Animated Waveform Visualizer -->
-                <div id="waveform-container" class="flex-1 min-w-[60px] h-7 flex items-center gap-[2px] sm:gap-[3px] px-0.5"></div>
 
                 <!-- Live Timestamp -->
                 <span id="player-timer" class="text-[10px] font-medium text-neutral-500 tabular-nums whitespace-nowrap">
@@ -543,7 +541,8 @@
                   </svg>
                 </button>
               </div>
-              <div class="mt-2 flex items-center justify-end gap-2">
+              <svg class="w-full mt-3 mb-1" height="7" viewBox="0 0 300 7" preserveAspectRatio="none" aria-hidden="true"><path d="M2 3 C 40 6, 90 1, 140 4 S 230 2, 298 4" fill="none" stroke="#16303d" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg>
+              <div class="mt-2 flex items-center gap-2">
                 <button id="play-pause-btn" aria-label="Play or pause speech" class="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-coral-600 hover:bg-coral-700 active:scale-95 text-white flex items-center justify-center shadow-md shadow-coral-500/30 transition-all">
                   <svg id="play-icon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z"/>
@@ -552,6 +551,7 @@
                     <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
                   </svg>
                 </button>
+                <div id="waveform-container" class="flex-1 min-w-[60px] h-7 flex items-center gap-[2px] sm:gap-[3px] px-0.5"></div>
                 <button id="settingsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[11px] font-semibold transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></svg>
                   Settings
