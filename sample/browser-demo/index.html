@@ -402,14 +402,14 @@
         </div>
 
         <!-- Right Headline -->
-        <div class="text-right flex flex-col items-end">
+        <div id="taste-headline" class="text-right flex flex-col items-end" style="cursor:pointer" title="About Kuih TTS">
           <div class="flex items-center gap-1.5">
           <button id="info-btn" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors shrink-0" aria-label="About Kuih TTS">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>
             </svg>
           </button>
-          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-10px;position:relative;top:-7px;z-index:5" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
+          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-10px;position:relative;top:-16px;z-index:5;cursor:pointer" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
             <ellipse cx="75" cy="50" rx="68" ry="6" fill="#ffffff" opacity="0.9"/>
             <g class="splash-kuih">
               <rect x="8" y="14" width="34" height="32" rx="4" fill="#fff" stroke="#16303d" stroke-width="1.8"/>
@@ -1520,7 +1520,10 @@
     const infoModal = document.getElementById('infoModal');
     function openInfo() { renderGenLog(); infoModal.classList.remove('hidden'); infoModal.classList.add('flex'); }
     function closeInfo() { infoModal.classList.add('hidden'); infoModal.classList.remove('flex'); }
-    document.getElementById('info-btn')?.addEventListener('click', openInfo);
+    function toggleInfo() { if (infoModal.classList.contains('hidden')) openInfo(); else closeInfo(); }
+    document.getElementById('info-btn')?.addEventListener('click', toggleInfo);
+    document.getElementById('badgeKuih')?.addEventListener('click', toggleInfo);
+    document.getElementById('taste-headline')?.addEventListener('click', toggleInfo);
     document.getElementById('infoClose')?.addEventListener('click', closeInfo);
     infoModal?.addEventListener('click', (e) => { if (e.target === infoModal) closeInfo(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInfo(); });
