@@ -165,7 +165,11 @@
     .char-kuih{width:44px;height:33px;display:block;line-height:0}
     .char-kuih svg{width:100%;height:100%;display:block}
     .char-face{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;margin-top:-28px;position:relative;z-index:2;box-shadow:0 4px 10px rgba(22,48,61,.28);outline:2px solid rgba(255,255,255,.9)}
-    .voice-chip.bg-white .char-face{width:78px;height:78px;margin-top:-36px}
+    .voice-chip.bg-white .char-face,.voice-current .char-face{width:78px;height:78px;margin-top:-36px}
+    .voice-tiny-face{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:none;box-shadow:0 2px 6px rgba(22,48,61,.25);outline:2px solid rgba(255,255,255,.75)}
+    .voice-tiny-face img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 10%}
+    #character-popup .char-face{margin-top:0}
+    #character-popup .voice-chip{width:100%}
     .char-face img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 8%;transform:scale(1.65);transform-origin:50% 16%}
     #tts-highlight{position:absolute;top:1px;left:1px;right:1px;bottom:1px;overflow:hidden;pointer-events:none;z-index:5;opacity:0;transition:opacity .15s ease}
     #tts-highlight-wrap.hl-on #tts-highlight{opacity:1}
@@ -397,19 +401,19 @@
           <h1 class="font-display text-3xl sm:text-5xl lg:text-[72px] text-neutral-900 leading-[0.88] tracking-tight uppercase">
             KUIH TTS
           </h1>
-          <p class="font-script text-[16px] sm:text-[24px] lg:text-[28px] text-neutral-900 leading-none mt-3 sm:mt-4"><span class="font-display" style="font-size:1.08em;letter-spacing:.02em">1MB</span> AI model. Language switch. Local ASEAN flavor.</p>
-          <p class="text-[9px] text-neutral-500 mt-1">• works offline • 0.986 MB download • 24 kHz audio</p>
+          <p class="font-script text-[16px] sm:text-[24px] lg:text-[28px] text-neutral-900 leading-none mt-3 sm:mt-4"><span class="font-display" style="font-size:1.24em;letter-spacing:.02em">1MB</span> AI model. Language switch. Local ASEAN flavor.</p>
+          <p class="text-[9px] text-neutral-500 mt-1">• works offline • <span style="font-size:1.15em">0.986 MB</span> download • 24 kHz audio</p>
         </div>
 
         <!-- Right Headline -->
-        <div class="text-right flex flex-col items-end">
+        <div id="taste-headline" class="text-right flex flex-col items-end" style="cursor:pointer" title="About Kuih TTS">
           <div class="flex items-center gap-1.5">
           <button id="info-btn" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-neutral-100 text-neutral-600 transition-colors shrink-0" aria-label="About Kuih TTS">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>
             </svg>
           </button>
-          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-10px;position:relative;top:-7px;z-index:5" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
+          <svg id="badgeKuih" class="relative z-10" style="margin-bottom:-10px;position:relative;top:-16px;z-index:5;cursor:pointer" viewBox="0 0 150 56" width="118" height="44" aria-hidden="true">
             <ellipse cx="75" cy="50" rx="68" ry="6" fill="#ffffff" opacity="0.9"/>
             <g class="splash-kuih">
               <rect x="8" y="14" width="34" height="32" rx="4" fill="#fff" stroke="#16303d" stroke-width="1.8"/>
@@ -446,7 +450,7 @@
           </div>
         </div>
       </div>
-      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 mb-3 sm:mb-4">Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
+      <p class="text-left text-[10.5px] sm:text-xs text-neutral-600 max-w-2xl mt-4 mb-3 sm:mb-4">Like kuih, our languages come in layers: <strong class="kw-hl">English</strong>, <strong class="kw-hl">Bahasa Malaysia</strong>, <strong class="kw-hl">Mandarin</strong>, <strong class="kw-hl">Cantonese</strong>, <strong class="kw-hl">Tamil</strong>, <strong class="kw-hl">Manglish</strong>, <strong class="kw-hl">Singlish</strong> and <strong class="kw-hl">Hokkien</strong>, sometimes in a single sentence. Kuih's <strong class="kw-hl" style="font-size:1.15em">1MB</strong> voices (938K stored weights) speak the way you type them, <strong class="kw-hl">privately</strong> in your browser: no server, no GPU, and no per-character bill. Cloud TTS sends every sentence away and charges by the character. <strong class="kw-hl">Free and open source.</strong></p>
     </section>
 
     <!-- 3. MAIN CORAL BANNER (overflow-visible so character overlaps upward cleanly) -->
@@ -465,14 +469,14 @@
           <!-- LEFT COLUMN: TTS Control Box & Audio Player -->
           <div id="tts-box" class="flex-[1.35] min-w-0 flex flex-col gap-3 pb-4 sm:pb-6 z-10">
             <!-- Character Voices Pill Chips Strip -->
-            <div class="px-0.5">
+            <div class="px-0.5 relative" id="character-voices-wrap">
               <p class="text-[11px] sm:text-xs font-semibold text-white/95 mb-1.5">Character Voices <span id="voice-counter" class="font-bold opacity-90">1/10</span></p>
               <div class="flex items-center gap-1.5">
                 <button id="chip-prev" aria-label="Previous voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
 
-                <div id="character-chips" class="flex-1 flex flex-nowrap items-center gap-1 sm:gap-1.5 overflow-x-auto pt-12 pb-1"></div>
+                <div id="character-chips" class="flex-1 flex items-end justify-center gap-1 pt-12 pb-1"></div>
 
                 <button id="chip-next" aria-label="Next voice" class="shrink-0 w-6 h-6 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -494,7 +498,7 @@
               <!-- Model Size Pills -->
               <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-2.5">
                 <span class="text-[10px] sm:text-[11px] font-semibold text-neutral-500 mr-0.5">Model size</span>
-                <button data-size="1m" class="size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-[#FFF0EE] text-coral-600 border-coral-500/30">1MB</button>
+                <button data-size="1m" class="size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[11.5px] sm:text-[12.5px] font-semibold border transition-all bg-[#FFF0EE] text-coral-600 border-coral-500/30">1MB</button>
                 <button data-size="2m" class="size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">2MB</button>
                 <button data-size="9m" class="size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100">9MB</button>
                 <span id="size-meta" class="text-[10px] text-neutral-400 ml-1"></span>
@@ -576,7 +580,7 @@
                 <input id="hf-token" type="password" class="w-[140px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="HF token (optional)">
               </div>
               -->
-              <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): 1MB ONNX voices (938K stored weights), offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread. Private (audio never leaves your device), free and open source.</p>
+              <p class="text-[10px] sm:text-[11px] text-neutral-400 mt-2">Runs fully in-browser (WASM): <span style="font-size:1.15em">1MB</span> ONNX voices (938K stored weights), offline after load, 24 kHz streaming playback. Graph speed measured at 24-31x realtime on 1 CPU thread. Private (audio never leaves your device), free and open source.</p>
             </div>
 
             <!--
@@ -694,7 +698,7 @@
       </div>
       Disclaimer: all character images shown here are AI-generated, and all voices are synthetic mash-ups. Any resemblance to real people is purely coincidental.
       <p class="mt-1.5 text-[9px] leading-snug text-neutral-400">
-        Inspired by kuih, the layered Malaysian rice cakes, where every colour is a layer. Speech in Singapore and Malaysia is layered the same way: English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish and Hokkien can turn up inside a single sentence. Each character here is one layer; switch characters when a line needs another language. Every model is only about 1MB, so switching is quick and light.
+        Inspired by kuih, the layered Malaysian rice cakes, where every colour is a layer. Speech in Singapore and Malaysia is layered the same way: English, Bahasa Malaysia, Mandarin, Tamil, Manglish, Singlish and Hokkien can turn up inside a single sentence. Each character here is one layer; switch characters when a line needs another language. Every model is only about <span style="font-size:1.15em">1MB</span>, so switching is quick and light.
       </p>
       <p class="mt-2 text-[9px] text-neutral-400">© 2026 Suarify Open Source Initiative</p>
     </footer>
@@ -719,7 +723,7 @@
       <p id="searchCount" class="text-xs text-neutral-400 mt-3"></p>
       <div id="searchResults" class="mt-3 grid grid-cols-3 sm:grid-cols-5 gap-2 max-h-[45vh] overflow-y-auto pr-1"></div>
       <p class="mt-4 text-[9px] leading-snug text-neutral-400">
-        Like kuih, languages come in layers. No single character speaks all of them, so switch characters when you need another layer (Yamini for English/BM/Mandarin, Yashini or Yogeshan when Tamil is needed, Yeelian for Hokkien). Each model is only about 1MB, so switching is quick and light.
+        Like kuih, languages come in layers. No single character speaks all of them, so switch characters when you need another layer (Yamini for English/BM/Mandarin, Yashini or Yogeshan when Tamil is needed, Yeelian for Hokkien). Each model is only about <span style="font-size:1.15em">1MB</span>, so switching is quick and light.
       </p>
     </div>
   </div>
@@ -732,10 +736,10 @@
         <h3 id="infoTitle" class="text-xl font-bold text-neutral-900">Why Kuih is different</h3>
         <button type="button" id="infoClose" aria-label="Close" style="font-size:1.4rem;line-height:1;background:none;border:none;cursor:pointer;color:#265c36">×</button>
       </div>
-      <p class="font-script text-xl sm:text-2xl leading-tight mt-1" style="color:#265c36">World-first: Malaysian multilingual under 1MB.</p>
+      <p class="font-script text-xl sm:text-2xl leading-tight mt-1" style="color:#265c36">World-first: Malaysian multilingual under <span style="font-size:1.15em">1MB</span>.</p>
       <p class="text-[13px] text-neutral-700 mt-2">One tiny voice that <strong>switches language mid-sentence</strong>, the way Singaporeans and Malaysians actually talk. Type BM, Mandarin and English in a single sentence; hear it back in a single voice, generated privately in your browser.</p>
       <div class="flex flex-wrap gap-1.5 mt-3">
-        <span class="kw-chip">language switching</span><span class="kw-chip">code-switching</span><span class="kw-chip">English</span><span class="kw-chip">Bahasa Malaysia</span><span class="kw-chip">Mandarin</span><span class="kw-chip">Cantonese</span><span class="kw-chip">Tamil</span><span class="kw-chip">Manglish</span><span class="kw-chip">Singlish</span><span class="kw-chip">Hokkien</span><span class="kw-chip">0.986MB</span><span class="kw-chip">works offline</span><span class="kw-chip">private</span><span class="kw-chip">24 kHz</span><span class="kw-chip">no per-character bill</span>
+        <span class="kw-chip">language switching</span><span class="kw-chip">code-switching</span><span class="kw-chip">English</span><span class="kw-chip">Bahasa Malaysia</span><span class="kw-chip">Mandarin</span><span class="kw-chip">Cantonese</span><span class="kw-chip">Tamil</span><span class="kw-chip">Manglish</span><span class="kw-chip">Singlish</span><span class="kw-chip">Hokkien</span><span class="kw-chip" style="font-size:11.5px">0.986MB</span><span class="kw-chip">works offline</span><span class="kw-chip">private</span><span class="kw-chip">24 kHz</span><span class="kw-chip">no per-character bill</span>
       </div>
 
       <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Side by side: what each one actually does</p>
@@ -743,7 +747,7 @@
         <thead>
           <tr>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)"></th>
-            <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kuih 1MB</th>
+            <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kuih <span style="font-size:1.15em">1MB</span></th>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Paradee-8M</th>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kokoro-82M</th>
           </tr>
@@ -781,7 +785,7 @@
         <thead>
           <tr>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Language</th>
-            <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kuih 1MB</th>
+            <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kuih <span style="font-size:1.15em">1MB</span></th>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Paradee-8M</th>
             <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kokoro-82M</th>
           </tr>
@@ -801,19 +805,19 @@
 
       <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Model file size (smaller is better)</p>
       <div class="flex flex-col gap-1.5">
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:1%;min-width:4px;background:#6fbf73"></span></span><b>0.986 MB</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span></span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:1%;min-width:4px;background:#6fbf73"></span></span><b>0.986 MB</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Paradee-8M int8</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:2.7%;min-width:8px;background:#f6c445"></span></span><b>8.46 MB</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro-82M weights</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#ef8a7a"></span></span><b>312 MB</b></div>
       </div>
 
       <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Speed: time to generate ~7s of speech, 1 CPU thread, graph only (seconds lower is better, RTF factor higher is faster)</p>
       <div class="flex flex-col gap-1.5">
-        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih 1MB (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:47%;background:#6fbf73"></span></span><b>0.24s · 30x</b></div>
+        <div class="info-bar-row"><span class="w-36 shrink-0">Kuih <span style="font-size:1.15em">1MB</span> (Yeeling)</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:47%;background:#6fbf73"></span></span><b>0.24s · 30x</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Paradee Malay merged</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:100%;background:#f6c445"></span></span><b>0.50s · 14x</b></div>
         <div class="info-bar-row"><span class="w-36 shrink-0">Kokoro voice (Elena)*</span><span class="flex-1 min-w-0"><span class="info-bar block" style="width:45%;background:#ef8a7a"></span></span><b>0.23s · 31x</b></div>
       </div>
       <p class="text-[9px] text-neutral-500 mt-1.5">Sources: Kuih measured Dec 2026 (Python ORT, 1 thread; graph RTF table in README). Paradee Malay + Kokoro Elena: Paradee Malay bench/speed.json on Hugging Face (ORT CPU, 1 thread, 7.17s clip). Sizes: HF file sizes fetched 2026-12-23 (Paradee-8M-v1.3 int8 ONNX; Kokoro official .pth). *Kokoro voice measured inside Paradee's bench harness.</p>
-      <p class="text-[11px] mt-2 leading-snug" style="color:#16303d"><b>RTF calculation:</b> RTF = compute seconds / audio seconds (lower is faster). Speed factor = 1 / RTF. Worked example from the bars above: Kuih 1MB RTF 0.033, so 7.17s of speech takes 7.17 x 0.033 = 0.24s (about 30x). Paradee Malay merged RTF 0.070, so 0.50s (about 14x). Kokoro Elena voice RTF 0.032, so 0.23s (about 31x). Warm browser generation in this tab is measured live in the log below (about 9 to 11x, frontend included).</p>
+      <p class="text-[11px] mt-2 leading-snug" style="color:#16303d"><b>RTF calculation:</b> RTF = compute seconds / audio seconds (lower is faster). Speed factor = 1 / RTF. Worked example from the bars above: Kuih <span style="font-size:1.15em">1MB</span> RTF 0.033, so 7.17s of speech takes 7.17 x 0.033 = 0.24s (about 30x). Paradee Malay merged RTF 0.070, so 0.50s (about 14x). Kokoro Elena voice RTF 0.032, so 0.23s (about 31x). Warm browser generation in this tab is measured live in the log below (about 9 to 11x, frontend included).</p>
 
       <p class="text-[11px] font-bold mt-4 mb-1" style="color:#265c36">Time taken for each generation (this tab)</p>
       <div id="genLog"><p class="text-[11px] text-neutral-500">No generations yet in this tab. Press a language pill or Taste the voice, then timings appear here.</p></div>
@@ -1097,7 +1101,7 @@
         const dis = !sizes0[p.dataset.size];
         p.disabled = dis;
         p.style.opacity = dis ? '.45' : '1';
-        p.className = `size-pill px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold border transition-all ${
+        p.className = `size-pill px-2.5 py-0.5 sm:py-1 rounded-full ${p.dataset.size === '1m' ? 'text-[11.5px] sm:text-[12.5px]' : 'text-[10px] sm:text-[11px]'} font-semibold border transition-all ${
           on ? 'bg-[#FFF0EE] text-coral-600 border-coral-500/30'
              : 'bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100'
         }`;
@@ -1107,7 +1111,7 @@
       if (settingsEq) settingsEq.disabled = !cfg.eq;
       syncSettingsLabels();
       const mn = document.getElementById('model-name');
-      if (mn) { const _v = VOICES[currentIndex], _k = kuihFor(_v); mn.innerHTML = `<span class="model-kuih" title="${_k.name}">${_k.svg}</span>${_v.name} · ${currentSize.toUpperCase()}B`; }
+      if (mn) { const _v = VOICES[currentIndex], _k = kuihFor(_v); mn.innerHTML = `<span class="model-kuih" title="${_k.name}">${_k.svg}</span>${_v.name} · ${currentSize === '1m' ? '<span style="font-size:1.15em">1MB</span>' : currentSize.toUpperCase() + 'B'}`; }
       if (modelUrlInput) modelUrlInput.placeholder = `Model URL (optional), e.g. ${cfg.file}`;
     }
 
@@ -1115,16 +1119,26 @@
       const active = VOICES[currentIndex];
       const vc = document.getElementById('voice-counter');
       if (vc) vc.textContent = `${currentIndex + 1}/${VOICES.length}`;
-      characterChipsEl.innerHTML = VOICES.map((v, idx) => {
+      const chipHtml = (v, idx, extraClass) => {
         const isActive = idx === currentIndex;
         return `
-          <button data-index="${idx}" title="${v.chipLabel}" class="voice-chip shrink-0 inline-flex flex-col items-center gap-0.5 p-1.5 rounded-2xl text-[9px] sm:text-[10px] font-semibold transition-all ${
+          <button data-index="${idx}" title="${v.chipLabel}" class="${extraClass} shrink-0 inline-flex flex-col items-center gap-0.5 p-1.5 rounded-2xl text-[9px] sm:text-[10px] font-semibold transition-all ${
             isActive ? 'bg-white text-coral-600 shadow-[0_12px_28px_rgba(22,48,61,0.38)] scale-[1.15] relative z-10' : 'bg-white/25 text-white hover:bg-white/40'
           }">
             <span class="char-face"><img src="${still(v)}" alt=""></span><span class="char-kuih" title="${kuihFor(v).name}">${kuihFor(v).svg}</span>${v.name}
           </button>
         `;
-      }).join('');
+      };
+      const tinyHtml = (v, idx) => `
+          <button data-index="${idx}" title="${v.chipLabel}" class="voice-chip shrink-0 inline-flex flex-col items-center gap-0.5 p-1 rounded-xl text-[8px] font-semibold text-white bg-white/20 hover:bg-white/40 transition-all">
+            <span class="voice-tiny-face"><img src="${still(v)}" alt=""></span><span class="whitespace-nowrap">${v.name}</span>
+          </button>`;
+      const wrapIdx = (i) => ((i % VOICES.length) + VOICES.length) % VOICES.length;
+      const leftTinies = [-5, -4, -3, -2, -1].map((d) => { const idx = wrapIdx(currentIndex + d); return tinyHtml(VOICES[idx], idx); }).join('');
+      const rightTinies = [1, 2, 3, 4, 5, 6].map((d) => { const idx = wrapIdx(currentIndex + d); return tinyHtml(VOICES[idx], idx); }).join('');
+      characterChipsEl.innerHTML = leftTinies + chipHtml(active, currentIndex, 'voice-current') + rightTinies;
+      const curBtn = characterChipsEl.querySelector('.voice-current');
+      if (curBtn) curBtn.id = 'character-current-chip';
 
       if (voiceListEl) voiceListEl.innerHTML = VOICES.map((v, idx) => {
         const isActive = idx === currentIndex;
@@ -1156,14 +1170,14 @@
         el.addEventListener('click', () => {
           const idx = parseInt(el.dataset.index, 10);
           selectVoice(idx, el.classList.contains('voice-row'));
+          if (el.closest('#character-popup')) closeCharacterPopup();
         });
       });
 
       featuredAvatar.innerHTML = avatarImg(active);
       featuredName.textContent = `${active.name} - ${active.label}`;
       featuredDesc.textContent = active.desc;
-      const actChip = characterChipsEl.querySelector(`[data-index="${currentIndex}"]`);
-      if (actChip) characterChipsEl.scrollTo({ left: actChip.offsetLeft - characterChipsEl.clientWidth / 2 + actChip.clientWidth / 2, behavior: 'smooth' });
+
     }
 
     function ensureCtx() {
@@ -1520,7 +1534,8 @@
     const infoModal = document.getElementById('infoModal');
     function openInfo() { renderGenLog(); infoModal.classList.remove('hidden'); infoModal.classList.add('flex'); }
     function closeInfo() { infoModal.classList.add('hidden'); infoModal.classList.remove('flex'); }
-    document.getElementById('info-btn')?.addEventListener('click', openInfo);
+    function toggleInfo() { if (infoModal.classList.contains('hidden')) openInfo(); else closeInfo(); }
+    document.getElementById('taste-headline')?.addEventListener('click', toggleInfo);
     document.getElementById('infoClose')?.addEventListener('click', closeInfo);
     infoModal?.addEventListener('click', (e) => { if (e.target === infoModal) closeInfo(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInfo(); });
@@ -1736,14 +1751,8 @@
 
     document.getElementById('swipe-prev').addEventListener('click', () => selectVoice(currentIndex - 1));
     document.getElementById('swipe-next').addEventListener('click', () => selectVoice(currentIndex + 1));
-    document.getElementById('chip-prev').addEventListener('click', () => {
-      if (characterChipsEl.scrollLeft <= 10) characterChipsEl.scrollTo({ left: characterChipsEl.scrollWidth, behavior: 'smooth' });
-      else characterChipsEl.scrollBy({ left: -180, behavior: 'smooth' });
-    });
-    document.getElementById('chip-next').addEventListener('click', () => {
-      if (characterChipsEl.scrollLeft + characterChipsEl.clientWidth >= characterChipsEl.scrollWidth - 10) characterChipsEl.scrollTo({ left: 0, behavior: 'smooth' });
-      else characterChipsEl.scrollBy({ left: 180, behavior: 'smooth' });
-    });
+    document.getElementById('chip-prev').addEventListener('click', () => selectVoice(currentIndex - 1));
+    document.getElementById('chip-next').addEventListener('click', () => selectVoice(currentIndex + 1));
 
     document.addEventListener('keydown', (e) => {
       if (document.activeElement === ttsInput) return;
