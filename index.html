@@ -607,6 +607,12 @@
               </svg>
             </button>
 
+            <!-- Character name header + capability subheading -->
+            <div class="relative z-10 text-center mb-1 px-2">
+              <h2 id="char-big-name" class="font-display text-3xl sm:text-4xl lg:text-[42px] text-neutral-900 leading-none uppercase tracking-tight">Yiklun</h2>
+              <p id="char-capability" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-white/85 text-neutral-800 text-[10px] sm:text-[11px] font-bold shadow-sm">Multilingual</p>
+            </div>
+
             <!-- Seamless Cutout Character Container (NO box, NO border, NO tinted card background) -->
             <div id="active-character-stage" class="character-stage relative w-full h-[270px] sm:h-[360px] lg:h-[430px] flex items-end justify-center pointer-events-none">
               <!-- Inline SVG character portrait injected here -->
@@ -950,10 +956,22 @@
       yazir: [1, 1, 1, 0, 0, 0], yashini: [1, 1, 1, 1, 0, 0], yogeshan: [1, 1, 1, 1, 0, 0],
       yeelinghk: [0, 0, 0, 0, 0, 1], yiklunghk: [0, 0, 0, 0, 0, 1],
     };
+    function capabilityText(active, sup) {
+      if (active.key.endsWith('hk')) return 'Cantonese only (Hong Kong)';
+      if (sup[4] && !sup[0]) return 'Hokkien only';
+      const parts = ['English', 'BM', 'Mandarin'];
+      if (sup[3]) parts.push('Tamil');
+      parts.push('Manglish', 'Singlish');
+      return 'Multilingual · ' + parts.join(' / ');
+    }
     function renderLangTicks(active) {
+      const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0, 0];
+      const bigName = document.getElementById('char-big-name');
+      if (bigName) bigName.textContent = active.name;
+      const cap = document.getElementById('char-capability');
+      if (cap) cap.textContent = capabilityText(active, sup);
       const el = document.getElementById('supported-langs');
       if (!el) return;
-      const sup = LANG_SUPPORT[active.key] || [1, 1, 1, 0, 0, 0];
       el.innerHTML = `<span class="text-neutral-500 font-semibold text-[11px]">${active.name} supports:</span>` + LANG_LIST.map(([code, label], i) => sup[i]
         ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF0EE] text-coral-600 border border-coral-500/30 text-[10px] font-semibold">✓ ${label}</span>`
         : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-50 text-neutral-400 border border-neutral-200 text-[10px] font-semibold">✕ ${label}</span>`).join('');
