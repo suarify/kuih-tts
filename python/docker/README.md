@@ -81,6 +81,7 @@ state.
 | `GET /health` | Liveness probe. Returns `{"status": "ok", "service": "kuih-tts"}` |
 | `GET /` | Service info JSON with pointers to docs and health |
 | `GET /v1/models` | All 43 voice and size combinations as OpenAI model objects |
+| `GET /v1/models/{model_id}` | One model by id such as `yana-fast`. Unknown ids return 404 `model_not_found` |
 | `POST /v1/audio/speech` | Synthesize speech and return audio bytes |
 | `GET /docs` | Interactive API documentation from FastAPI |
 
@@ -159,6 +160,162 @@ Hanzi. Cantonese is not mixed into the rojak voices.
 | `flac` | `audio/flac` | Lossless FLAC |
 | `opus` | `audio/ogg` | Ogg Opus |
 | `pcm` | `audio/pcm` | Raw 16-bit little-endian samples, no container |
+
+## Explicit curl examples (localhost, after deploying)
+
+Every request below assumes the server is deployed at
+`http://localhost:8000` with no `API_KEY` set, unless a step says
+otherwise. Add `-i` to any curl to also print response status and
+headers. Audio file sizes vary with text length and voice. Check a
+WAV with `file out.wav` (expect RIFF) or `head -c4 out.wav`.
+
+1. Health and service root:
+
+```bash
+curl -s http://localhost:8000/health
+# {"status":"ok","service":"kuih-tts"}
+curl -s http://localhost:8000/
+# {"service":"kuih-tts","openai_compatible":true,"docs":"/docs","health":"/health"}
+```
+
+2. List models, then retrieve one model and an unknown model:
+
+```bash
+curl -s http://localhost:8000/v1/models
+# {"object":"list","data":[{"id":"yeeling-fast","object":"model","created":0,"owned_by":"suarify"}, ... 43 entries total ...]}
+curl -s -i http://localhost:8000/v1/models/yana-fast
+# HTTP 200 with {"id":"yana-fast","object":"model","created":0,"owned_by":"suarify"}
+curl -s -i http://localhost:8000/v1/models/nope
+# HTTP 404 with error code model_not_found
+```
+
+3. Minimal speech request. Only `input` is sent, so the defaults are
+model `kuih-tts` (Yeeling Fast), voice from the model, WAV format:
+
+```bash
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"input":"Selamat pagi, saya dari Kuala Lumpur."}' \
+  --output out.wav
+file out.wav   # RIFF WAVE, 24 kHz mono
+```
+
+4. OpenAI alias values, exactly as an OpenAI client sends them:
+
+```bash
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"tts-1","voice":"alloy","input":"Selamat pagi, saya dari Kuala Lumpur.","response_format":"wav"}' \
+  --output out.wav
+```
+
+`tts-1` plus `alloy` means Yeeling Fast. `tts-1-hd` means Yeeling 9M.
+
+5. Named Kuih voice and size as MP3, with `speed`, `pitch` and
+`volume` (the last two are Kuih extensions):
+
+```bash
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"yana-fast","voice":"yana","input":"我帮你check一下，kalau boleh, I call you back later lah.","response_format":"mp3","speed":1.1,"pitch":1,"volume":1.25}' \
+  --output out.mp3
+```
+
+6. FLAC and Opus formats:
+
+```bash
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"yeeling-fast","input":"Selamat pagi semua.","response_format":"flac"}' \
+  --output out.flac
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"yeeling-fast","input":"Selamat pagi semua.","response_format":"opus"}' \
+  --output out.opus
+```
+
+7. Raw PCM (no container). The file length is always a multiple of 4
+bytes (16-bit samples). Play it with
+`ffplay -f s16le -ar 24000 -ac 1 out.pcm`:
+
+```bash
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"yeeling-fast","input":"Selamat pagi semua.","response_format":"pcm"}' \
+  --output out.pcm
+```
+
+8. Streaming delivery (`-N` disables curl buffering):
+
+```bash
+curl -s -N -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"tts-1","voice":"alloy","input":"Selamat pagi semua. Hari ini cuaca baik, sesuai sangat pekena teh tarik.","response_format":"mp3","stream":true}' \
+  --output streamed.mp3
+```
+
+9. Language-specific voices:
+
+```bash
+# Tamil-aware rojak voice, Tamil script input
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"yashini-fast","voice":"yashini","input":"வணக்கம், நீங்க எப்படி இருக்கீங்க?","response_format":"wav"}' \
+  --output yashini.wav
+# Hokkien only
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"yeelian-fast","voice":"yeelian","input":"汝食飽未？","response_format":"wav"}' \
+  --output yeelian.wav
+# Cantonese only, 9M size
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"yeelinghk-9m","voice":"yeelinghk","input":"你今日食咗飯未呀？","response_format":"wav"}' \
+  --output yeelinghk.wav
+```
+
+10. Voice overrides the model voice, size is kept from the model.
+Here `alloy` wins over `yana`, at the 9m size from the model:
+
+```bash
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"yana-9m","voice":"alloy","input":"Selamat pagi semua.","response_format":"wav"}' \
+  --output override.wav
+```
+
+11. With `API_KEY` set on the server, requests without the header
+fail and requests with it succeed:
+
+```bash
+curl -s -i http://localhost:8000/v1/models
+# HTTP 401, error code invalid_api_key
+curl -s http://localhost:8000/v1/models/yana-fast \
+  -H "Authorization: Bearer secret"
+# HTTP 200 with the model object
+```
+
+12. Error responses (all return the OpenAI error shape shown under
+Errors below):
+
+```bash
+# Unknown model: HTTP 400, code invalid_request_error
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"nope","input":"test"}'
+# Unknown voice: HTTP 400
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"tts-1","voice":"nope","input":"test"}'
+# Empty input: HTTP 400
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"tts-1","input":""}'
+# Unsupported format: HTTP 400
+curl -s -X POST http://localhost:8000/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model":"tts-1","input":"test","response_format":"aac"}'
+```
 
 ## Examples
 

@@ -118,6 +118,25 @@ def list_models(request: Request):
     return {"object": "list", "data": data}
 
 
+@app.get("/v1/models/{model_id}")
+def retrieve_model(model_id: str, request: Request):
+    if not _authed(request):
+        return _error(401, "Incorrect API key provided.", "invalid_api_key")
+    for v in list_voices():
+        for size_key in v["sizes"]:
+            if _model_id(v["key"], size_key) == model_id:
+                return {"id": model_id, "object": "model", "created": 0, "owned_by": "suarify"}
+    return JSONResponse(
+        status_code=404,
+        content={"error": {
+            "message": f"The model '{model_id}' does not exist",
+            "type": "invalid_request_error",
+            "param": None,
+            "code": "model_not_found",
+        }},
+    )
+
+
 @app.post("/v1/audio/speech")
 def speech(payload: dict, request: Request):
     if not _authed(request):
