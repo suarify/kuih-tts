@@ -1164,6 +1164,9 @@
       if (modelUrlInput) modelUrlInput.placeholder = `Model URL (optional), e.g. ${cfg.file}`;
     }
 
+    // Pure-language voices show a bracket label, e.g. "Yeelian (Hokkien)".
+    const bracketLabel = (v) => (v.label === 'Hokkien' || v.label === 'Cantonese') ? `${v.name} (${v.label})` : v.name;
+
     function renderVoiceSelectors() {
       const active = VOICES[currentIndex];
       const vc = document.getElementById('voice-counter');
@@ -1174,7 +1177,7 @@
           <button data-index="${idx}" title="${v.chipLabel}" class="${extraClass} shrink-0 inline-flex flex-col items-center gap-0.5 p-1.5 rounded-2xl text-[9px] sm:text-[10px] font-semibold transition-all ${
             isActive ? 'bg-white text-coral-600 shadow-[0_12px_28px_rgba(22,48,61,0.38)] scale-[1.15] relative z-10' : 'bg-white/25 text-white hover:bg-white/40'
           }">
-            <span class="char-face"><img src="${still(v)}" alt=""></span><span class="char-kuih" title="${kuihFor(v).name}">${kuihFor(v).svg}</span>${v.name}
+            <span class="char-face"><img src="${still(v)}" alt=""></span><span class="char-kuih" title="${kuihFor(v).name}">${kuihFor(v).svg}</span>${bracketLabel(v)}
           </button>
         `;
       };
@@ -1224,7 +1227,7 @@
       });
 
       featuredAvatar.innerHTML = avatarImg(active);
-      featuredName.textContent = `${active.name} - ${active.label}`;
+      featuredName.textContent = (active.label === 'Hokkien' || active.label === 'Cantonese') ? bracketLabel(active) : `${active.name} - ${active.label}`;
       featuredDesc.textContent = active.desc;
 
     }
@@ -1845,8 +1848,8 @@
       document.getElementById('searchResults').innerHTML = matches.length ? matches.map(({ v, idx }) => `
         <button data-index="${idx}" class="search-result flex flex-col items-center gap-1 p-1.5 rounded-2xl border-2 border-transparent hover:border-[#16303d] hover:bg-[#FFF0EE] transition-all">
           <img src="${still(v)}" class="w-full h-20 object-cover rounded-xl" style="object-position:50% 12%" alt="">
-          <span class="text-[11px] font-semibold text-neutral-800 leading-tight">${v.name}</span>
-          <span class="text-[9px] text-neutral-400 leading-tight">${v.label}</span>
+          <span class="text-[11px] font-semibold text-neutral-800 leading-tight">${bracketLabel(v)}</span>
+          <span class="text-[9px] text-neutral-400 leading-tight">${(v.label === 'Hokkien' || v.label === 'Cantonese') ? '' : v.label}</span>
         </button>`).join('')
         : '<p class="col-span-full text-sm text-neutral-500 py-4 text-center">No character speaks all selected languages yet. Try fewer ticks.</p>';
       document.querySelectorAll('.search-result').forEach((el) => el.addEventListener('click', () => {
