@@ -9,6 +9,11 @@ voices. No Python server.
 
 ![Kuih TTS demo](https://suarify-kuih-tts.static.hf.space/docs/screenshot-kuih.jpg)
 
+Try the main demo at https://suarify.github.io/kuih-tts/ and the pure
+in-browser WebGPU voice-bot test tool (LFM2 custom kernels / WebLLM +
+Scicom ASR + Kuih TTS) at
+https://suarify.github.io/kuih-tts/webgpu/ (source: [`webgpu/`](webgpu/README.md)).
+
 ## Install
 
 ```bash
