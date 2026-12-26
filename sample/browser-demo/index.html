@@ -620,6 +620,26 @@
                   Settings
                 </button>
               </div>
+              <!-- Download row -->
+              <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                <button id="download-btn" type="button" disabled class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-neutral-100 text-neutral-800 border-[1.5px] border-[#16303d] text-[11px] sm:text-xs font-semibold shadow-sm transition-all disabled:opacity-40">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+                  <span id="download-btn-text">Download WAV</span>
+                </button>
+                <span id="download-hint" class="text-[10px] text-neutral-400">Generate a take first, then save the 24 kHz WAV.</span>
+              </div>
+              <!-- Optional noise filter (in-browser, off by default, like Kapas TTS) -->
+              <div class="mt-2.5 rounded-xl border border-neutral-200 bg-neutral-50/70 p-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="inline-flex items-center gap-1.5 text-[11px] font-bold cursor-pointer" style="color:#265c36">
+                    <input id="dn-opt" type="checkbox" class="accent-[#E05244]"> Optional noise filter
+                  </label>
+                  <button id="dn-apply-btn" type="button" disabled class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-neutral-100 text-neutral-800 border-[1.5px] border-[#16303d] text-[10px] font-semibold transition-all disabled:opacity-40">Apply noise filter</button>
+                  <a href="https://speech-enhance.suarify.my/" target="_blank" rel="noopener" class="text-[10px] text-neutral-500 underline hover:text-neutral-800">Full VoiceFixer restore in SpeechEnhance</a>
+                  <span id="dn-status" class="text-[10px] text-neutral-400">Off by default. Runs locally, no upload.</span>
+                </div>
+                <audio id="dn-after" controls preload="none" class="hidden w-full mt-2"></audio>
+              </div>
               <!-- Model URL + HF token fields (hidden; models are public):
               <div class="mt-2.5 flex flex-wrap items-center gap-2">
                 <input id="model-url" type="url" class="flex-1 min-w-[150px] rounded-lg border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:border-coral-500 outline-none px-2 py-1 text-[11px]" placeholder="Model URL (optional)">
@@ -868,6 +888,24 @@
       </div>
 <p class="text-[11px] text-neutral-500 mt-2">Paradee and Kokoro speed figures come from Paradee Malay bench/speed.json using a 7.17-second clip. File sizes use the Paradee v1.3 INT8 ONNX and Kokoro .pth weights. Published naturalness scores use separate evaluations. Neither Kuih version has a UTMOS score yet.</p>
 
+      <p class="text-[11px] font-bold mt-4 mb-1.5" style="color:#265c36">Phonon comparison (published figures)</p>
+      <table class="w-full text-[11px]" style="border-collapse:collapse;color:#16303d">
+        <thead><tr>
+          <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)"></th>
+          <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Kuih <span style="font-size:1.15em">1MB Fast</span></th>
+          <th class="text-left p-1.5" style="border:1px solid rgba(38,92,54,.3);background:rgba(255,255,255,.6)">Phonon 31M (Gradium)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Voice size</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>0.987 MB</b> ONNX per voice</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">64.5 MB q8 GGUF (41 MB q4f16 ONNX)</td></tr>
+          <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Languages</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>BM, English, Mandarin, Tamil, Hokkien, Cantonese</b> in one voice</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">English only (40M adds 5 European languages, CC BY-NC)</td></tr>
+          <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">1-thread CPU generation</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>45.6×</b> realtime (RTF 0.022, Ryzen 7 7730U)</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">19× f32 (RTF 0.053), 23× q8 (4-thread laptop CPU)</td></tr>
+          <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Browser generation</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>17.4×</b> 1 thread, 34.6× 4 threads (WASM)</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">about 4× to 9× WASM on M3 Max (Transformers.js ONNX)</td></tr>
+          <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">First audio</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">168 ms warm 1 thread, 82 ms 4 threads (early playback)</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)"><b>19 to 28 ms</b> CPU streaming, 5 ms ONNX M5 Pro</td></tr>
+          <tr><td class="p-1.5 font-bold" style="border:1px solid rgba(38,92,54,.3)">Published quality</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">UTMOS not measured yet</td><td class="p-1.5" style="border:1px solid rgba(38,92,54,.3)">Elo 2098, Seed-TTS LLM WER 0.51%</td></tr>
+        </tbody>
+      </table>
+      <p class="text-[9px] text-neutral-500 mt-1">Phonon figures come from <a href="https://huggingface.co/gradium/phonon-31m-en" target="_blank" rel="noopener">gradium/phonon-31m-en</a>, the HF Phonon blog and independent GGUF/ONNX benchmarks. Hardware, test passages and timing boundaries differ, so these are directional published numbers, not one matched bench. Phonon streams frames from a flow-matching Mimi codec, which is why its first audio is far lower; Kuih is about 65× smaller and speaks Malaysian languages in a single voice. Kuih UTMOS is not measured yet.</p>
+
       <p class="text-[11px] font-bold mt-4 mb-1" style="color:#265c36">Time taken for each generation (this tab)</p>
       <div id="genLog"><p class="text-[11px] text-neutral-500">No generations yet in this tab. Press a language pill or Taste the voice, then timings appear here.</p></div>
 
@@ -997,6 +1035,7 @@
     let userEditedText = false;
     let actx = null, masterGain = null, sources = [], chunks = [];
     let streaming = false, stopped = false, streamedSec = 0, wavUrl = null, runId = 0;
+    let lastTake = null, lastFiltered = null, filteredAudioUrl = null;
     let pendingDir = 1, pendingDelta = 0, slotEls = null, carouselTimer = null, carouselFinish = null;
     const SLOT_T = { main: 'translateX(0%) scale(1)', prev: 'translateX(-20%) translateY(-25%) scale(0.62)', next: 'translateX(20%) translateY(-25%) scale(0.62)' };
     let scrollFrame = -1;
@@ -1683,8 +1722,13 @@
         synthDoneAt = performance.now();
         hlRebuildTimeline();
         if (!stopped && myRun === runId && chunks.length) {
-          const wav = encodeWav(concatFloat32(chunks), 24000);
-          const newUrl = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+          const pcmFinal = concatFloat32(chunks);
+          const wav = encodeWav(pcmFinal, 24000);
+          const rawBlob = new Blob([wav], { type: 'audio/wav' });
+          lastTake = { pcm: pcmFinal, blob: rawBlob, voice: active.name, size: currentSize.toUpperCase() };
+          lastFiltered = null;
+          updateDownloadUi();
+          const newUrl = URL.createObjectURL(rawBlob);
           audioEl.src = newUrl;
           if (wavUrl) URL.revokeObjectURL(wavUrl);
           wavUrl = newUrl;
@@ -1923,6 +1967,87 @@
           }
         } });
     }
+
+    // Download the finished take, plus an optional in-browser noise filter.
+    const downloadBtn = document.getElementById('download-btn');
+    const downloadBtnText = document.getElementById('download-btn-text');
+    const downloadHint = document.getElementById('download-hint');
+    const dnOpt = document.getElementById('dn-opt');
+    const dnApplyBtn = document.getElementById('dn-apply-btn');
+    const dnStatus = document.getElementById('dn-status');
+    const dnAfter = document.getElementById('dn-after');
+
+    function filterNoise(pcm, sr) {
+      const out = new Float32Array(pcm.length);
+      const dt = 1 / sr;
+      const aHP = (1 / (2 * Math.PI * 85)) / ((1 / (2 * Math.PI * 85)) + dt);
+      const aLP = dt / ((1 / (2 * Math.PI * 11000)) + dt);
+      let hpPrevX = 0, hpPrevY = 0, lpPrev = 0, env = 0, peak = 0;
+      for (let i = 0; i < pcm.length; i++) peak = Math.max(peak, Math.abs(pcm[i]));
+      const floor = Math.max(0.0015, peak * 0.008);
+      const rel = Math.exp(-1 / (0.03 * sr));
+      for (let i = 0; i < pcm.length; i++) {
+        const yHP = aHP * (hpPrevY + pcm[i] - hpPrevX);
+        hpPrevX = pcm[i]; hpPrevY = yHP;
+        const yLP = lpPrev + aLP * (yHP - lpPrev);
+        lpPrev = yLP;
+        env = Math.max(Math.abs(yLP), env * rel);
+        const gate = env < floor ? 0 : Math.min(1, (env - floor) / (floor * 3));
+        out[i] = yLP * gate;
+      }
+      return out;
+    }
+
+    function updateDownloadUi() {
+      const ready = !!lastTake;
+      if (downloadBtn) downloadBtn.disabled = !ready;
+      if (dnApplyBtn) dnApplyBtn.disabled = !ready || !dnOpt?.checked;
+      if (downloadBtnText) downloadBtnText.textContent = lastFiltered ? 'Download filtered WAV' : 'Download WAV';
+      if (downloadHint) downloadHint.textContent = ready
+        ? `Ready: ${lastTake.voice} (${lastTake.size}), ${Math.round((lastFiltered?.blob || lastTake.blob).size / 1024)} kB`
+        : 'Generate a take first, then save the 24 kHz WAV.';
+      if (!lastFiltered) {
+        if (filteredAudioUrl) { URL.revokeObjectURL(filteredAudioUrl); filteredAudioUrl = null; }
+        if (dnAfter) { dnAfter.removeAttribute('src'); dnAfter.classList.add('hidden'); }
+        if (dnStatus) dnStatus.textContent = 'Off by default. Runs locally, no upload.';
+      }
+    }
+
+    if (downloadBtn) downloadBtn.addEventListener('click', () => {
+      const chosen = lastFiltered?.blob || lastTake?.blob;
+      if (!chosen) return;
+      const suffix = lastFiltered ? '-filtered' : '';
+      const name = `kuih-${(lastTake.voice || 'voice').toLowerCase()}-${(lastTake.size || 'fast').toLowerCase()}${suffix}.wav`;
+      const url = URL.createObjectURL(chosen);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      showToast(`Saved ${name}`);
+    });
+
+    if (dnOpt) dnOpt.addEventListener('change', () => {
+      if (!dnOpt.checked) lastFiltered = null;
+      updateDownloadUi();
+    });
+    if (dnApplyBtn) dnApplyBtn.addEventListener('click', () => {
+      if (!lastTake?.pcm) return;
+      const t0 = performance.now();
+      const clean = filterNoise(lastTake.pcm, 24000);
+      const blob = new Blob([encodeWav(clean, 24000)], { type: 'audio/wav' });
+      const ms = Math.round(performance.now() - t0);
+      lastFiltered = { blob, kind: 'filtered' };
+      if (filteredAudioUrl) URL.revokeObjectURL(filteredAudioUrl);
+      filteredAudioUrl = URL.createObjectURL(blob);
+      if (dnAfter) { dnAfter.src = filteredAudioUrl; dnAfter.classList.remove('hidden'); }
+      updateDownloadUi();
+      if (dnStatus) dnStatus.textContent = `Filtered locally in ${ms} ms (high-pass, low-pass, noise gate), ${Math.round(blob.size / 1024)} kB. Play it or download.`;
+      showToast('Noise filter applied');
+    });
+    updateDownloadUi();
 
     buildBackgroundWaves();
     buildCreatorAvatars();
