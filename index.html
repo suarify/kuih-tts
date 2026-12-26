@@ -940,6 +940,27 @@
             <option value="off">off</option>
           </select>
         </div>
+        <div class="sm:col-span-2 rounded-xl border border-neutral-200 bg-neutral-50/60 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-sm">3-band parametric EQ</span>
+            <button id="eqReset" type="button" class="text-[11px] font-semibold text-coral-600 underline">Reset</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <div class="flex justify-between items-baseline"><label for="eqBass" class="font-bold text-xs">Bass (120 Hz)</label><span id="eqBassVal" class="text-[11px] font-bold text-coral-600">0 dB</span></div>
+              <input id="eqBass" type="range" min="-12" max="12" step="1" value="0" class="w-full" style="accent-color:#E05244">
+            </div>
+            <div>
+              <div class="flex justify-between items-baseline"><label for="eqMid" class="font-bold text-xs">Middle (1 kHz)</label><span id="eqMidVal" class="text-[11px] font-bold text-coral-600">0 dB</span></div>
+              <input id="eqMid" type="range" min="-12" max="12" step="1" value="0" class="w-full" style="accent-color:#E05244">
+            </div>
+            <div>
+              <div class="flex justify-between items-baseline"><label for="eqTreble" class="font-bold text-xs">Treble (6 kHz)</label><span id="eqTrebleVal" class="text-[11px] font-bold text-coral-600">0 dB</span></div>
+              <input id="eqTreble" type="range" min="-12" max="12" step="1" value="0" class="w-full" style="accent-color:#E05244">
+            </div>
+          </div>
+          <p class="text-[10px] text-neutral-400 mt-1">Applied to playback and the downloaded WAV.</p>
+        </div>
         <div>
           <div class="flex justify-between items-baseline"><label for="settingsVolume" class="font-bold text-sm">Volume</label><span id="volumeVal" class="text-sm text-coral-600 font-bold">125%</span></div>
           <input id="settingsVolume" type="range" min="0.5" max="1.5" step="0.05" value="1.25" class="w-full" style="accent-color:#E05244">
@@ -1442,6 +1463,60 @@
       });
     }
 
+    // 3-band parametric EQ (RBJ biquads), stateful across streamed chunks
+    // so playback and the downloaded WAV match exactly.
+    function makeBiquad(type, sr, freq, Q, gainDb) {
+      const A = Math.pow(10, gainDb / 40);
+      const w0 = 2 * Math.PI * freq / sr;
+      const cos = Math.cos(w0), sin = Math.sin(w0);
+      const alpha = sin / (2 * Q), sqA = 2 * Math.sqrt(A) * alpha;
+      let b0, b1, b2, a0, a1, a2;
+      if (type === 'lowshelf') {
+        b0 = A * ((A + 1) - (A - 1) * cos + sqA);
+        b1 = 2 * A * ((A - 1) - (A + 1) * cos);
+        b2 = A * ((A + 1) - (A - 1) * cos - sqA);
+        a0 = (A + 1) + (A - 1) * cos + sqA;
+        a1 = -2 * ((A - 1) + (A + 1) * cos);
+        a2 = (A + 1) + (A - 1) * cos - sqA;
+      } else if (type === 'highshelf') {
+        b0 = A * ((A + 1) + (A - 1) * cos + sqA);
+        b1 = -2 * A * ((A - 1) + (A + 1) * cos);
+        b2 = A * ((A + 1) + (A - 1) * cos - sqA);
+        a0 = (A + 1) - (A - 1) * cos + sqA;
+        a1 = 2 * ((A - 1) - (A + 1) * cos);
+        a2 = (A + 1) - (A - 1) * cos - sqA;
+      } else {
+        b0 = 1 + alpha * A; b1 = -2 * cos; b2 = 1 - alpha * A;
+        a0 = 1 + alpha / A; a1 = -2 * cos; a2 = 1 - alpha / A;
+      }
+      b0 /= a0; b1 /= a0; b2 /= a0; a1 /= a0; a2 /= a0;
+      let z1 = 0, z2 = 0;
+      return (x) => {
+        const y = b0 * x + z1;
+        z1 = b1 * x - a1 * y + z2;
+        z2 = b2 * x - a2 * y;
+        return y;
+      };
+    }
+    function makeEqChain(sr) {
+      const g = (id) => Number(document.getElementById(id)?.value || 0);
+      const bass = g('eqBass'), mid = g('eqMid'), treble = g('eqTreble');
+      const filters = [];
+      if (bass) filters.push(makeBiquad('lowshelf', sr, 120, 0.707, bass));
+      if (mid) filters.push(makeBiquad('peaking', sr, 1000, 1.0, mid));
+      if (treble) filters.push(makeBiquad('highshelf', sr, 6000, 0.707, treble));
+      return (pcm) => {
+        if (!filters.length) return pcm;
+        let x = pcm;
+        for (const f of filters) {
+          const out = new Float32Array(x.length);
+          for (let i = 0; i < x.length; i++) out[i] = f(x[i]);
+          x = out;
+        }
+        return x;
+      };
+    }
+
     function playChunk(pcm, when) {
       if (!pcm || !pcm.length) return Promise.resolve();
       const ctx = ensureCtx();
@@ -1604,6 +1679,10 @@
       if (pv && settingsPitch) { const v = Number(settingsPitch.value); pv.textContent = (v > 0 ? '+' : '') + v.toFixed(1); }
       if (rv && settingsRange) rv.textContent = Number(settingsRange.value).toFixed(2) + '×';
       if (vv && settingsVolume) vv.textContent = Math.round(Number(settingsVolume.value) * 100) + '%';
+      for (const [id, valId] of [['eqBass', 'eqBassVal'], ['eqMid', 'eqMidVal'], ['eqTreble', 'eqTrebleVal']]) {
+        const el = document.getElementById(id), out = document.getElementById(valId);
+        if (el && out) out.textContent = (Number(el.value) > 0 ? '+' : '') + Number(el.value) + ' dB';
+      }
     }
     function openSettings() { syncSettingsLabels(); settingsModal.classList.remove('hidden'); settingsModal.classList.add('flex'); }
     function closeSettings() { settingsModal.classList.add('hidden'); settingsModal.classList.remove('flex'); }
@@ -1613,6 +1692,11 @@
     settingsModal?.addEventListener('click', (e) => { if (e.target === settingsModal) closeSettings(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
     for (const el of [settingsSpeed, settingsPitch, settingsRange, settingsVolume]) el?.addEventListener('input', syncSettingsLabels);
+    for (const id of ['eqBass', 'eqMid', 'eqTreble']) document.getElementById(id)?.addEventListener('input', syncSettingsLabels);
+    document.getElementById('eqReset')?.addEventListener('click', () => {
+      for (const id of ['eqBass', 'eqMid', 'eqTreble']) { const el = document.getElementById(id); if (el) el.value = '0'; }
+      syncSettingsLabels();
+    });
     syncSettingsLabels();
 
     const genLog = [];
@@ -1698,6 +1782,7 @@
         let firstChunk = true;
         let playAt = 0, cumSec = 0;
         const ctx0 = ensureCtx();
+        const eqChain = makeEqChain(24000);
         for await (const pcm of earlyStream(tts, text, { speed: Number(settingsSpeed?.value || 1), pitch: Number(settingsPitch?.value ?? cfg.pitch), range: Number(settingsRange?.value || 1), eq: settingsEq?.value || 'match', volume: Number(settingsVolume?.value || 1.25) })) {
           if (stopped || myRun !== runId) break;
           // Decouple synthesis from playback: synth runs ahead (max ~2.5s of
@@ -1708,15 +1793,16 @@
           }
           if (stopped || myRun !== runId) break;
           if (firstChunk) { firstChunk = false; firstAt = performance.now(); hideLoading(); } // model loaded: hand over to streaming playback
-          chunks.push(pcm);
-          const dur = pcm.length / 24000;
+          const shaped = eqChain(pcm);
+          chunks.push(shaped);
+          const dur = shaped.length / 24000;
           cumSec += dur; streamedSec = cumSec;
           const startAt = Math.max(ctx0.currentTime + 0.06, playAt);
-          lastEndPlay = playChunk(pcm, startAt);
-          hlOnChunk(pcm, startAt, dur);
+          lastEndPlay = playChunk(shaped, startAt);
+          hlOnChunk(shaped, startAt, dur);
           playAt = startAt + dur;
           const delayMs = Math.max(0, (startAt - ctx0.currentTime) * 1000);
-          const pcmCopy = pcm, cumCopy = cumSec;
+          const pcmCopy = shaped, cumCopy = cumSec;
           setTimeout(() => { if (myRun === runId && !stopped) { updateBars(pcmCopy); updateTimerDisplay(cumCopy, cumCopy); } }, delayMs);
         }
         synthDoneAt = performance.now();
@@ -1977,26 +2063,98 @@
     const dnStatus = document.getElementById('dn-status');
     const dnAfter = document.getElementById('dn-after');
 
-    function filterNoise(pcm, sr) {
-      const out = new Float32Array(pcm.length);
-      const dt = 1 / sr;
-      const aHP = (1 / (2 * Math.PI * 85)) / ((1 / (2 * Math.PI * 85)) + dt);
-      const aLP = dt / ((1 / (2 * Math.PI * 11000)) + dt);
-      let hpPrevX = 0, hpPrevY = 0, lpPrev = 0, env = 0, peak = 0;
-      for (let i = 0; i < pcm.length; i++) peak = Math.max(peak, Math.abs(pcm[i]));
-      const floor = Math.max(0.0015, peak * 0.008);
-      const rel = Math.exp(-1 / (0.03 * sr));
-      for (let i = 0; i < pcm.length; i++) {
-        const yHP = aHP * (hpPrevY + pcm[i] - hpPrevX);
-        hpPrevX = pcm[i]; hpPrevY = yHP;
-        const yLP = lpPrev + aLP * (yHP - lpPrev);
-        lpPrev = yLP;
-        env = Math.max(Math.abs(yLP), env * rel);
-        const gate = env < floor ? 0 : Math.min(1, (env - floor) / (floor * 3));
-        out[i] = yLP * gate;
+    function fftInPlace(re, im, inverse) {
+      const n = re.length;
+      for (let i = 1, j = 0; i < n; i++) {
+        let bit = n >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) {
+          const tr = re[i]; re[i] = re[j]; re[j] = tr;
+          const ti = im[i]; im[i] = im[j]; im[j] = ti;
+        }
       }
-      return out;
+      for (let len = 2; len <= n; len <<= 1) {
+        const ang = (inverse ? 2 : -2) * Math.PI / len;
+        const wr = Math.cos(ang), wi = Math.sin(ang);
+        for (let i = 0; i < n; i += len) {
+          let cr = 1, ci = 0;
+          for (let k = 0; k < len / 2; k++) {
+            const ur = re[i + k], ui = im[i + k];
+            const vr = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci;
+            const vi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr;
+            re[i + k] = ur + vr; im[i + k] = ui + vi;
+            re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi;
+            const ncr = cr * wr - ci * wi;
+            ci = cr * wi + ci * wr; cr = ncr;
+          }
+        }
+      }
+      if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
     }
+    function filterNoise(pcm, sr) {
+      const N = 1024, HOP = 256, BINS = N / 2 + 1;
+      const win = new Float32Array(N);
+      for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+      const frames = Math.max(1, Math.ceil((pcm.length + N) / HOP));
+      const specRe = [], specIm = [], mags = [], noise = new Float32Array(BINS);
+      const scratch = [];
+      for (let f = 0; f < frames; f++) {
+        const re = new Float64Array(N), im = new Float64Array(N);
+        const start = f * HOP - Math.floor((N - HOP) / 2);
+        for (let i = 0; i < N; i++) {
+          const idx = start + i;
+          re[i] = (idx >= 0 && idx < pcm.length ? pcm[idx] : 0) * win[i];
+        }
+        fftInPlace(re, im, false);
+        const mag = new Float32Array(BINS);
+        for (let k = 0; k < BINS; k++) mag[k] = Math.hypot(re[k], im[k]);
+        specRe.push(re); specIm.push(im); mags.push(mag);
+      }
+      // Robust noise profile: 15th percentile per frequency bin (quiet frames).
+      for (let k = 0; k < BINS; k++) {
+        scratch.length = 0;
+        for (let f = 0; f < frames; f++) scratch.push(mags[f][k]);
+        scratch.sort((a, b) => a - b);
+        noise[k] = scratch[Math.min(scratch.length - 1, Math.floor((frames - 1) * 0.15))];
+      }
+      const OVERSUB = 2.4, FLOOR = 0.035;
+      const out = new Float32Array(pcm.length + N), norm = new Float32Array(pcm.length + N);
+      const prevGain = new Float32Array(BINS).fill(1);
+      for (let f = 0; f < frames; f++) {
+        const re = specRe[f], im = specIm[f], mag = mags[f];
+        for (let k = 0; k < BINS; k++) {
+          let g = mag[k] > 1e-9 ? 1 - OVERSUB * noise[k] / mag[k] : FLOOR;
+          g = Math.max(FLOOR, Math.min(1, g));
+          const a = g < prevGain[k] ? 0.7 : 0.16;
+          g = prevGain[k] + a * (g - prevGain[k]);
+          prevGain[k] = g;
+          re[k] *= g; im[k] *= g;
+        }
+        for (let k = 1; k < N / 2; k++) { re[N - k] = re[k]; im[N - k] = -im[k]; }
+        fftInPlace(re, im, true);
+        const start = f * HOP - Math.floor((N - HOP) / 2);
+        for (let i = 0; i < N; i++) {
+          const idx = start + i;
+          if (idx >= 0 && idx < out.length) {
+            out[idx] += re[i] * win[i];
+            norm[idx] += win[i] * win[i];
+          }
+        }
+      }
+      const aHP = (1 / (2 * Math.PI * 80)) / ((1 / (2 * Math.PI * 80)) + 1 / sr);
+      let px = 0, py = 0, peak = 0;
+      for (let i = 0; i < pcm.length; i++) {
+        const v = norm[i] > 1e-6 ? out[i] / norm[i] : 0;
+        const y = aHP * (py + v - px);
+        px = v; py = y; out[i] = y;
+        peak = Math.max(peak, Math.abs(y));
+      }
+      const scale = peak > 0.98 ? 0.98 / peak : 1;
+      if (scale !== 1) for (let i = 0; i < pcm.length; i++) out[i] *= scale;
+      return out.subarray(0, pcm.length);
+    }
+    window.__kuihDenoise = filterNoise;
 
     function updateDownloadUi() {
       const ready = !!lastTake;
@@ -2044,7 +2202,7 @@
       filteredAudioUrl = URL.createObjectURL(blob);
       if (dnAfter) { dnAfter.src = filteredAudioUrl; dnAfter.classList.remove('hidden'); }
       updateDownloadUi();
-      if (dnStatus) dnStatus.textContent = `Filtered locally in ${ms} ms (high-pass, low-pass, noise gate), ${Math.round(blob.size / 1024)} kB. Play it or download.`;
+      if (dnStatus) dnStatus.textContent = `Filtered locally in ${ms} ms (STFT spectral noise suppression + 80 Hz high-pass), ${Math.round(blob.size / 1024)} kB. Play it or download.`;
       showToast('Noise filter applied');
     });
     updateDownloadUi();
