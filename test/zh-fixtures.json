@@ -1,0 +1,2372 @@
+[
+  {
+    "text": "我帮你check一下",
+    "result": "我3/ㄅㄤ1/ㄋㄧ3❓ㄧ2ㄒ压4",
+    "tokens": [
+      {
+        "text": "我",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3"
+      },
+      {
+        "text": "帮",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄅㄤ1"
+      },
+      {
+        "text": "你",
+        "tag": "r",
+        "whitespace": "",
+        "phonemes": "ㄋㄧ3"
+      },
+      {
+        "text": "check",
+        "tag": "eng",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "一下",
+        "tag": "m",
+        "whitespace": "",
+        "phonemes": "ㄧ2ㄒ压4"
+      }
+    ]
+  },
+  {
+    "text": "明天早上十点，我们在楼下见，可以吗？",
+    "result": "ㄇ应2ㄊ言1/ㄗㄠ3ㄕㄤ4/ㄕ十2ㄉ言3❓我3ㄇㄣ5/ㄗㄞ4/ㄌㄡ2ㄒ压5/ㄐ言4❓ㄎㄜ2ㄧ3/ㄇㄚ5❓",
+    "tokens": [
+      {
+        "text": "明天",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄇ应2ㄊ言1"
+      },
+      {
+        "text": "早上",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄗㄠ3ㄕㄤ4"
+      },
+      {
+        "text": "十点",
+        "tag": "m",
+        "whitespace": "",
+        "phonemes": "ㄕ十2ㄉ言3"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "我们",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3ㄇㄣ5"
+      },
+      {
+        "text": "在",
+        "tag": "p",
+        "whitespace": "/",
+        "phonemes": "ㄗㄞ4"
+      },
+      {
+        "text": "楼下",
+        "tag": "s",
+        "whitespace": "/",
+        "phonemes": "ㄌㄡ2ㄒ压5"
+      },
+      {
+        "text": "见",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄐ言4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "可以",
+        "tag": "c",
+        "whitespace": "/",
+        "phonemes": "ㄎㄜ2ㄧ3"
+      },
+      {
+        "text": "吗",
+        "tag": "y",
+        "whitespace": "",
+        "phonemes": "ㄇㄚ5"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "这个周末我们一起去吃海南鸡饭吧。",
+    "result": "ㄓㄜ4ㄍㄜ5/ㄓㄡ1ㄇㄛ4/我3ㄇㄣ5/ㄧ4ㄑㄧ3/ㄑㄩ4/ㄔ十1/ㄏㄞ3ㄋㄢ2/ㄐㄧ1/ㄈㄢ4/ㄅㄚ5❓",
+    "tokens": [
+      {
+        "text": "这个",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄓㄜ4ㄍㄜ5"
+      },
+      {
+        "text": "周末",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄓㄡ1ㄇㄛ4"
+      },
+      {
+        "text": "我们",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3ㄇㄣ5"
+      },
+      {
+        "text": "一起",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄧ4ㄑㄧ3"
+      },
+      {
+        "text": "去",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄑㄩ4"
+      },
+      {
+        "text": "吃",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄔ十1"
+      },
+      {
+        "text": "海南",
+        "tag": "ns",
+        "whitespace": "/",
+        "phonemes": "ㄏㄞ3ㄋㄢ2"
+      },
+      {
+        "text": "鸡",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄐㄧ1"
+      },
+      {
+        "text": "饭",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄈㄢ4"
+      },
+      {
+        "text": "吧",
+        "tag": "y",
+        "whitespace": "",
+        "phonemes": "ㄅㄚ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "请问你们几点开门？",
+    "result": "ㄑ应3文4/ㄋㄧ3ㄇㄣ5/ㄐㄧ2ㄉ言3/ㄎㄞ1ㄇㄣ2❓",
+    "tokens": [
+      {
+        "text": "请问",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄑ应3文4"
+      },
+      {
+        "text": "你们",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄋㄧ3ㄇㄣ5"
+      },
+      {
+        "text": "几点",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄐㄧ2ㄉ言3"
+      },
+      {
+        "text": "开门",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄎㄞ1ㄇㄣ2"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "这个地方很cantik，下次我们再来。",
+    "result": "ㄓㄜ4ㄍㄜ5/ㄉㄧ4ㄈㄤ5/ㄏㄣ3❓❓ㄒ压4ㄘㄭ4/我3ㄇㄣ5/ㄗㄞ4/ㄌㄞ2❓",
+    "tokens": [
+      {
+        "text": "这个",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄓㄜ4ㄍㄜ5"
+      },
+      {
+        "text": "地方",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄉㄧ4ㄈㄤ5"
+      },
+      {
+        "text": "很",
+        "tag": "d",
+        "whitespace": "",
+        "phonemes": "ㄏㄣ3"
+      },
+      {
+        "text": "cantik",
+        "tag": "eng",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "下次",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄒ压4ㄘㄭ4"
+      },
+      {
+        "text": "我们",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3ㄇㄣ5"
+      },
+      {
+        "text": "再",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄗㄞ4"
+      },
+      {
+        "text": "来",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄌㄞ2"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "你好，请问去茨厂街怎么走？",
+    "result": "ㄋㄧ2ㄏㄠ3❓ㄑ应3文4/ㄑㄩ4/ㄘㄭ2ㄔㄤ3/ㄐㄝ1/ㄗㄣ3ㄇㄜ5/ㄗㄡ3❓",
+    "tokens": [
+      {
+        "text": "你好",
+        "tag": "l",
+        "whitespace": "",
+        "phonemes": "ㄋㄧ2ㄏㄠ3"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "请问",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄑ应3文4"
+      },
+      {
+        "text": "去",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄑㄩ4"
+      },
+      {
+        "text": "茨厂",
+        "tag": "ns",
+        "whitespace": "/",
+        "phonemes": "ㄘㄭ2ㄔㄤ3"
+      },
+      {
+        "text": "街",
+        "tag": "s",
+        "whitespace": "/",
+        "phonemes": "ㄐㄝ1"
+      },
+      {
+        "text": "怎么",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄗㄣ3ㄇㄜ5"
+      },
+      {
+        "text": "走",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄗㄡ3"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "我想买一杯teh tarik，不要太甜。",
+    "result": "我3ㄒ阳2ㄇㄞ3/ㄧ4ㄅㄟ1❓ ❓❓ㄅㄨ2要4/ㄊㄞ4ㄊ言2❓",
+    "tokens": [
+      {
+        "text": "我想买",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3ㄒ阳2ㄇㄞ3"
+      },
+      {
+        "text": "一杯",
+        "tag": "m",
+        "whitespace": "",
+        "phonemes": "ㄧ4ㄅㄟ1"
+      },
+      {
+        "text": "teh",
+        "tag": "eng",
+        "whitespace": " ",
+        "phonemes": null
+      },
+      {
+        "text": "tarik",
+        "tag": "eng",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "不要",
+        "tag": "df",
+        "whitespace": "/",
+        "phonemes": "ㄅㄨ2要4"
+      },
+      {
+        "text": "太甜",
+        "tag": "nr",
+        "whitespace": "",
+        "phonemes": "ㄊㄞ4ㄊ言2"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "今天天气很热，我们喝点冰水吧。",
+    "result": "ㄐ阴1ㄊ言1ㄊ言1ㄑㄧ4/ㄏㄣ3/ㄖㄜ4❓我3ㄇㄣ5/ㄏㄜ1/ㄉ言3/ㄅ应1ㄕ为3/ㄅㄚ5❓",
+    "tokens": [
+      {
+        "text": "今天天气",
+        "tag": "i",
+        "whitespace": "/",
+        "phonemes": "ㄐ阴1ㄊ言1ㄊ言1ㄑㄧ4"
+      },
+      {
+        "text": "很",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄏㄣ3"
+      },
+      {
+        "text": "热",
+        "tag": "a",
+        "whitespace": "",
+        "phonemes": "ㄖㄜ4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "我们",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3ㄇㄣ5"
+      },
+      {
+        "text": "喝",
+        "tag": "vg",
+        "whitespace": "/",
+        "phonemes": "ㄏㄜ1"
+      },
+      {
+        "text": "点",
+        "tag": "q",
+        "whitespace": "/",
+        "phonemes": "ㄉ言3"
+      },
+      {
+        "text": "冰水",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄅ应1ㄕ为3"
+      },
+      {
+        "text": "吧",
+        "tag": "y",
+        "whitespace": "",
+        "phonemes": "ㄅㄚ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "他昨天去了夜市，买了很多东西。",
+    "result": "ㄊㄚ1/ㄗ我2ㄊ言1/ㄑㄩ4/ㄌㄜ5/ㄝ4ㄕ十4❓ㄇㄞ3/ㄌㄜ5/ㄏㄣ3ㄉ我1/ㄉ中1ㄒㄧ5❓",
+    "tokens": [
+      {
+        "text": "他",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄊㄚ1"
+      },
+      {
+        "text": "昨天",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄗ我2ㄊ言1"
+      },
+      {
+        "text": "去",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄑㄩ4"
+      },
+      {
+        "text": "了",
+        "tag": "ul",
+        "whitespace": "/",
+        "phonemes": "ㄌㄜ5"
+      },
+      {
+        "text": "夜市",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄝ4ㄕ十4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "买",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄇㄞ3"
+      },
+      {
+        "text": "了",
+        "tag": "ul",
+        "whitespace": "/",
+        "phonemes": "ㄌㄜ5"
+      },
+      {
+        "text": "很多",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄏㄣ3ㄉ我1"
+      },
+      {
+        "text": "东西",
+        "tag": "ns",
+        "whitespace": "",
+        "phonemes": "ㄉ中1ㄒㄧ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "你不喜欢吃辣吗？",
+    "result": "ㄋㄧ3/ㄅㄨ4ㄒㄧ3ㄏ万5/ㄔ十1ㄌㄚ4/ㄇㄚ5❓",
+    "tokens": [
+      {
+        "text": "你",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄋㄧ3"
+      },
+      {
+        "text": "不喜欢",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄅㄨ4ㄒㄧ3ㄏ万5"
+      },
+      {
+        "text": "吃辣",
+        "tag": "a",
+        "whitespace": "/",
+        "phonemes": "ㄔ十1ㄌㄚ4"
+      },
+      {
+        "text": "吗",
+        "tag": "y",
+        "whitespace": "",
+        "phonemes": "ㄇㄚ5"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "我昨天不合格，今天要再试一次。",
+    "result": "我3/ㄗ我2ㄊ言1/ㄅㄨ4ㄏㄜ2ㄍㄜ2❓ㄐ阴1ㄊ言1/要4/ㄗㄞ4ㄕ十4ㄧ2ㄘㄭ4❓",
+    "tokens": [
+      {
+        "text": "我",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3"
+      },
+      {
+        "text": "昨天",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄗ我2ㄊ言1"
+      },
+      {
+        "text": "不合格",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄅㄨ4ㄏㄜ2ㄍㄜ2"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "今天",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄐ阴1ㄊ言1"
+      },
+      {
+        "text": "要",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "要4"
+      },
+      {
+        "text": "再试一次",
+        "tag": "i",
+        "whitespace": "",
+        "phonemes": "ㄗㄞ4ㄕ十4ㄧ2ㄘㄭ4"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "一块钱三个，买两个比较便宜。",
+    "result": "ㄧ2ㄎ外4ㄑ言2/ㄙㄢ1ㄍㄜ5❓ㄇㄞ2ㄌ阳3ㄍㄜ5/ㄅㄧ3ㄐ要4/ㄆ言2ㄧ5❓",
+    "tokens": [
+      {
+        "text": "一块钱",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄧ2ㄎ外4ㄑ言2"
+      },
+      {
+        "text": "三个",
+        "tag": "m",
+        "whitespace": "",
+        "phonemes": "ㄙㄢ1ㄍㄜ5"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "买两个",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄇㄞ2ㄌ阳3ㄍㄜ5"
+      },
+      {
+        "text": "比较",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄅㄧ3ㄐ要4"
+      },
+      {
+        "text": "便宜",
+        "tag": "a",
+        "whitespace": "",
+        "phonemes": "ㄆ言2ㄧ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "她给我们介绍了几家好吃的餐厅。",
+    "result": "ㄊㄚ1/ㄍㄟ2我3ㄇㄣ5/ㄐㄝ4ㄕㄠ5/ㄌㄜ5/ㄐㄧ3ㄐ压1/ㄏㄠ3ㄔ十1/ㄉㄜ5/ㄘㄢ1ㄊ应1❓",
+    "tokens": [
+      {
+        "text": "她",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄊㄚ1"
+      },
+      {
+        "text": "给我们",
+        "tag": "p",
+        "whitespace": "/",
+        "phonemes": "ㄍㄟ2我3ㄇㄣ5"
+      },
+      {
+        "text": "介绍",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄐㄝ4ㄕㄠ5"
+      },
+      {
+        "text": "了",
+        "tag": "ul",
+        "whitespace": "/",
+        "phonemes": "ㄌㄜ5"
+      },
+      {
+        "text": "几家",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄐㄧ3ㄐ压1"
+      },
+      {
+        "text": "好吃",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄏㄠ3ㄔ十1"
+      },
+      {
+        "text": "的",
+        "tag": "uj",
+        "whitespace": "/",
+        "phonemes": "ㄉㄜ5"
+      },
+      {
+        "text": "餐厅",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄘㄢ1ㄊ应1"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "放学以后，我在图书馆等你。",
+    "result": "ㄈㄤ4ㄒ月2/ㄧ3ㄏㄡ4❓我3/ㄗㄞ4/ㄊㄨ2ㄕㄨ1ㄍ万3/ㄉㄥ2ㄋㄧ3❓",
+    "tokens": [
+      {
+        "text": "放学",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄈㄤ4ㄒ月2"
+      },
+      {
+        "text": "以后",
+        "tag": "f",
+        "whitespace": "",
+        "phonemes": "ㄧ3ㄏㄡ4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "我",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3"
+      },
+      {
+        "text": "在",
+        "tag": "p",
+        "whitespace": "/",
+        "phonemes": "ㄗㄞ4"
+      },
+      {
+        "text": "图书馆",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄊㄨ2ㄕㄨ1ㄍ万3"
+      },
+      {
+        "text": "等你",
+        "tag": "u",
+        "whitespace": "",
+        "phonemes": "ㄉㄥ2ㄋㄧ3"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "这个电影我看过两遍了。",
+    "result": "ㄓㄜ4ㄍㄜ5/ㄉ言4应3我3/ㄎㄢ4ㄍ我4/ㄌ阳3ㄅ言4/ㄌㄜ5❓",
+    "tokens": [
+      {
+        "text": "这个",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄓㄜ4ㄍㄜ5"
+      },
+      {
+        "text": "电影我",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄉ言4应3我3"
+      },
+      {
+        "text": "看过",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄎㄢ4ㄍ我4"
+      },
+      {
+        "text": "两遍",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄌ阳3ㄅ言4"
+      },
+      {
+        "text": "了",
+        "tag": "ul",
+        "whitespace": "",
+        "phonemes": "ㄌㄜ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "老板，这盘炒粿条多少钱？",
+    "result": "ㄌㄠ2ㄅㄢ3❓ㄓㄜ4/ㄆㄢ2/ㄔㄠ2ㄍ我3/ㄊ要2/ㄉ我1ㄕㄠ5/ㄑ言2❓",
+    "tokens": [
+      {
+        "text": "老板",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄌㄠ2ㄅㄢ3"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "这",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄓㄜ4"
+      },
+      {
+        "text": "盘",
+        "tag": "q",
+        "whitespace": "/",
+        "phonemes": "ㄆㄢ2"
+      },
+      {
+        "text": "炒粿",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄔㄠ2ㄍ我3"
+      },
+      {
+        "text": "条",
+        "tag": "q",
+        "whitespace": "/",
+        "phonemes": "ㄊ要2"
+      },
+      {
+        "text": "多少",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄉ我1ㄕㄠ5"
+      },
+      {
+        "text": "钱",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄑ言2"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "我们坐地铁去，比较不会塞车。",
+    "result": "我3ㄇㄣ5/ㄗ我4ㄉㄧ4ㄊㄝ3/ㄑㄩ4❓ㄅㄧ3ㄐ要4/ㄅㄨ2ㄏ为4/ㄙㄞ1ㄔㄜ1❓",
+    "tokens": [
+      {
+        "text": "我们",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3ㄇㄣ5"
+      },
+      {
+        "text": "坐地铁",
+        "tag": "i",
+        "whitespace": "/",
+        "phonemes": "ㄗ我4ㄉㄧ4ㄊㄝ3"
+      },
+      {
+        "text": "去",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄑㄩ4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "比较",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄅㄧ3ㄐ要4"
+      },
+      {
+        "text": "不会",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄅㄨ2ㄏ为4"
+      },
+      {
+        "text": "塞车",
+        "tag": "ns",
+        "whitespace": "",
+        "phonemes": "ㄙㄞ1ㄔㄜ1"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "别急，慢慢来，时间还早。",
+    "result": "ㄅㄝ2ㄐㄧ2❓ㄇㄢ4ㄇㄢ4ㄌㄞ2❓ㄕ十2ㄐ言1/ㄏㄞ2/ㄗㄠ3❓",
+    "tokens": [
+      {
+        "text": "别急",
+        "tag": "a",
+        "whitespace": "",
+        "phonemes": "ㄅㄝ2ㄐㄧ2"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "慢慢来",
+        "tag": "b",
+        "whitespace": "",
+        "phonemes": "ㄇㄢ4ㄇㄢ4ㄌㄞ2"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "时间",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄕ十2ㄐ言1"
+      },
+      {
+        "text": "还",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄏㄞ2"
+      },
+      {
+        "text": "早",
+        "tag": "a",
+        "whitespace": "",
+        "phonemes": "ㄗㄠ3"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "姐姐的小孩儿很可爱。",
+    "result": "ㄐㄝ3ㄐㄝ5/ㄉㄜ5/ㄒ要3ㄏㄞR2/ㄏㄣ2ㄎㄜ3ㄞ4❓",
+    "tokens": [
+      {
+        "text": "姐姐",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄐㄝ3ㄐㄝ5"
+      },
+      {
+        "text": "的",
+        "tag": "uj",
+        "whitespace": "/",
+        "phonemes": "ㄉㄜ5"
+      },
+      {
+        "text": "小孩儿",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄒ要3ㄏㄞR2"
+      },
+      {
+        "text": "很可爱",
+        "tag": "zg",
+        "whitespace": "",
+        "phonemes": "ㄏㄣ2ㄎㄜ3ㄞ4"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "他走路不太方便，你去帮帮他。",
+    "result": "ㄊㄚ1/ㄗㄡ3ㄌㄨ4/ㄅㄨ2ㄊㄞ4/ㄈㄤ1ㄅ言4❓ㄋㄧ3/ㄑㄩ4/ㄅㄤ1ㄅㄤ5/ㄊㄚ1❓",
+    "tokens": [
+      {
+        "text": "他",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄊㄚ1"
+      },
+      {
+        "text": "走路",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄗㄡ3ㄌㄨ4"
+      },
+      {
+        "text": "不太",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄅㄨ2ㄊㄞ4"
+      },
+      {
+        "text": "方便",
+        "tag": "a",
+        "whitespace": "",
+        "phonemes": "ㄈㄤ1ㄅ言4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "你",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄋㄧ3"
+      },
+      {
+        "text": "去",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄑㄩ4"
+      },
+      {
+        "text": "帮帮",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄅㄤ1ㄅㄤ5"
+      },
+      {
+        "text": "他",
+        "tag": "r",
+        "whitespace": "",
+        "phonemes": "ㄊㄚ1"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "明天可能会下雨，记得带伞。",
+    "result": "ㄇ应2ㄊ言1/ㄎㄜ3ㄋㄥ2/ㄏ为4/ㄒ压4ㄩ3❓ㄐㄧ4ㄉㄜ5/ㄉㄞ4/ㄙㄢ3❓",
+    "tokens": [
+      {
+        "text": "明天",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄇ应2ㄊ言1"
+      },
+      {
+        "text": "可能",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄎㄜ3ㄋㄥ2"
+      },
+      {
+        "text": "会",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄏ为4"
+      },
+      {
+        "text": "下雨",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄒ压4ㄩ3"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "记得",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄐㄧ4ㄉㄜ5"
+      },
+      {
+        "text": "带",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄉㄞ4"
+      },
+      {
+        "text": "伞",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄙㄢ3"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "你们几个人一起来的？",
+    "result": "ㄋㄧ3ㄇㄣ5/ㄐㄧ3ㄍㄜ5/ㄖㄣ2/ㄧ4ㄑㄧ3ㄌㄞ5/ㄉㄜ5❓",
+    "tokens": [
+      {
+        "text": "你们",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄋㄧ3ㄇㄣ5"
+      },
+      {
+        "text": "几个",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄐㄧ3ㄍㄜ5"
+      },
+      {
+        "text": "人",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄖㄣ2"
+      },
+      {
+        "text": "一起来",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄧ4ㄑㄧ3ㄌㄞ5"
+      },
+      {
+        "text": "的",
+        "tag": "uj",
+        "whitespace": "",
+        "phonemes": "ㄉㄜ5"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "我听不懂，可以再说一遍吗？",
+    "result": "我3/ㄊ应1ㄅㄨ5ㄉ中3❓ㄎㄜ2ㄧ3/ㄗㄞ4ㄕ我1/ㄧ2ㄅ言4/ㄇㄚ5❓",
+    "tokens": [
+      {
+        "text": "我",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3"
+      },
+      {
+        "text": "听不懂",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄊ应1ㄅㄨ5ㄉ中3"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "可以",
+        "tag": "c",
+        "whitespace": "/",
+        "phonemes": "ㄎㄜ2ㄧ3"
+      },
+      {
+        "text": "再说",
+        "tag": "c",
+        "whitespace": "/",
+        "phonemes": "ㄗㄞ4ㄕ我1"
+      },
+      {
+        "text": "一遍",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄧ2ㄅ言4"
+      },
+      {
+        "text": "吗",
+        "tag": "y",
+        "whitespace": "",
+        "phonemes": "ㄇㄚ5"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "这家店的咖喱面很好吃，下次带朋友来。",
+    "result": "ㄓㄜ4ㄐ压1/ㄉ言4/ㄉㄜ5/ㄍㄚ1ㄌㄧ5/ㄇ言4/ㄏㄣ2ㄏㄠ3ㄔ十1❓ㄒ压4ㄘㄭ4/ㄉㄞ4/ㄆㄥ2又5/ㄌㄞ2❓",
+    "tokens": [
+      {
+        "text": "这家",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄓㄜ4ㄐ压1"
+      },
+      {
+        "text": "店",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄉ言4"
+      },
+      {
+        "text": "的",
+        "tag": "uj",
+        "whitespace": "/",
+        "phonemes": "ㄉㄜ5"
+      },
+      {
+        "text": "咖喱",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄍㄚ1ㄌㄧ5"
+      },
+      {
+        "text": "面",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄇ言4"
+      },
+      {
+        "text": "很好吃",
+        "tag": "d",
+        "whitespace": "",
+        "phonemes": "ㄏㄣ2ㄏㄠ3ㄔ十1"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "下次",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄒ压4ㄘㄭ4"
+      },
+      {
+        "text": "带",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄉㄞ4"
+      },
+      {
+        "text": "朋友",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄆㄥ2又5"
+      },
+      {
+        "text": "来",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄌㄞ2"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "生日快乐！祝你身体健康，万事如意。",
+    "result": "ㄕㄥ1ㄖ十4ㄎ外4ㄌㄜ4❓ㄓㄨ4/ㄋㄧ3/ㄕㄣ1ㄊㄧ3ㄐ言4ㄎㄤ1❓万4ㄕ十4ㄖㄨ2ㄧ4❓",
+    "tokens": [
+      {
+        "text": "生日快乐",
+        "tag": "l",
+        "whitespace": "",
+        "phonemes": "ㄕㄥ1ㄖ十4ㄎ外4ㄌㄜ4"
+      },
+      {
+        "text": "！",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "祝",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄓㄨ4"
+      },
+      {
+        "text": "你",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄋㄧ3"
+      },
+      {
+        "text": "身体健康",
+        "tag": "l",
+        "whitespace": "",
+        "phonemes": "ㄕㄣ1ㄊㄧ3ㄐ言4ㄎㄤ1"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "万事如意",
+        "tag": "i",
+        "whitespace": "",
+        "phonemes": "万4ㄕ十4ㄖㄨ2ㄧ4"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "我本来不想去，后来还是去了。",
+    "result": "我2ㄅㄣ3ㄌㄞ2/ㄅㄨ4ㄒ阳3/ㄑㄩ4❓ㄏㄡ4ㄌㄞ2/ㄏㄞ2ㄕ十4/ㄑㄩ4/ㄌㄜ5❓",
+    "tokens": [
+      {
+        "text": "我本来",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我2ㄅㄣ3ㄌㄞ2"
+      },
+      {
+        "text": "不想",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄅㄨ4ㄒ阳3"
+      },
+      {
+        "text": "去",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄑㄩ4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "后来",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄏㄡ4ㄌㄞ2"
+      },
+      {
+        "text": "还是",
+        "tag": "c",
+        "whitespace": "/",
+        "phonemes": "ㄏㄞ2ㄕ十4"
+      },
+      {
+        "text": "去",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄑㄩ4"
+      },
+      {
+        "text": "了",
+        "tag": "ul",
+        "whitespace": "",
+        "phonemes": "ㄌㄜ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "请你帮我把这个文件发给经理。",
+    "result": "ㄑ应2ㄋㄧ3/ㄅㄤ1/我2ㄅㄚ3/ㄓㄜ4ㄍㄜ5/文2ㄐ言4/ㄈㄚ1ㄍㄟ3/ㄐ应1ㄌㄧ3❓",
+    "tokens": [
+      {
+        "text": "请你",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄑ应2ㄋㄧ3"
+      },
+      {
+        "text": "帮",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄅㄤ1"
+      },
+      {
+        "text": "我把",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我2ㄅㄚ3"
+      },
+      {
+        "text": "这个",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄓㄜ4ㄍㄜ5"
+      },
+      {
+        "text": "文件",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "文2ㄐ言4"
+      },
+      {
+        "text": "发给",
+        "tag": "vn",
+        "whitespace": "/",
+        "phonemes": "ㄈㄚ1ㄍㄟ3"
+      },
+      {
+        "text": "经理",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄐ应1ㄌㄧ3"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "周末我们一家去云顶玩，好不好？",
+    "result": "ㄓㄡ1ㄇㄛ4/我3ㄇㄣ5/ㄧ4ㄐ压1/ㄑㄩ4/云2ㄉ应3/万2❓ㄏㄠ3ㄅㄨ5ㄏㄠ3❓",
+    "tokens": [
+      {
+        "text": "周末",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄓㄡ1ㄇㄛ4"
+      },
+      {
+        "text": "我们",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3ㄇㄣ5"
+      },
+      {
+        "text": "一家",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄧ4ㄐ压1"
+      },
+      {
+        "text": "去",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄑㄩ4"
+      },
+      {
+        "text": "云顶",
+        "tag": "ns",
+        "whitespace": "/",
+        "phonemes": "云2ㄉ应3"
+      },
+      {
+        "text": "玩",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "万2"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "好不好",
+        "tag": "l",
+        "whitespace": "",
+        "phonemes": "ㄏㄠ3ㄅㄨ5ㄏㄠ3"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "他一边吃饭一边看手机，不太好。",
+    "result": "ㄊㄚ1/ㄧ4ㄅ言1/ㄔ十1ㄈㄢ4/ㄧ4ㄅ言1/ㄎㄢ4/ㄕㄡ3ㄐㄧ1❓ㄅㄨ2ㄊㄞ4ㄏㄠ3❓",
+    "tokens": [
+      {
+        "text": "他",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄊㄚ1"
+      },
+      {
+        "text": "一边",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄧ4ㄅ言1"
+      },
+      {
+        "text": "吃饭",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄔ十1ㄈㄢ4"
+      },
+      {
+        "text": "一边",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄧ4ㄅ言1"
+      },
+      {
+        "text": "看",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄎㄢ4"
+      },
+      {
+        "text": "手机",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄕㄡ3ㄐㄧ1"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "不太好",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄅㄨ2ㄊㄞ4ㄏㄠ3"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "今天星期几？我忘记了。",
+    "result": "ㄐ阴1ㄊ言1/ㄒ应1ㄑㄧ1/ㄐㄧ3❓我3/王4ㄐㄧ4/ㄌㄜ5❓",
+    "tokens": [
+      {
+        "text": "今天",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄐ阴1ㄊ言1"
+      },
+      {
+        "text": "星期",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄒ应1ㄑㄧ1"
+      },
+      {
+        "text": "几",
+        "tag": "m",
+        "whitespace": "",
+        "phonemes": "ㄐㄧ3"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "我",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3"
+      },
+      {
+        "text": "忘记",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "王4ㄐㄧ4"
+      },
+      {
+        "text": "了",
+        "tag": "ul",
+        "whitespace": "",
+        "phonemes": "ㄌㄜ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "嗯，我想想，大概是可以的。",
+    "result": "ㄋ2❓我3ㄒ阳2ㄒ阳3❓ㄉㄚ4ㄍㄞ4/ㄕ十4/ㄎㄜ2ㄧ3/ㄉㄜ5❓",
+    "tokens": [
+      {
+        "text": "嗯",
+        "tag": "e",
+        "whitespace": "",
+        "phonemes": "ㄋ2"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "我想想",
+        "tag": "r",
+        "whitespace": "",
+        "phonemes": "我3ㄒ阳2ㄒ阳3"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "大概",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄉㄚ4ㄍㄞ4"
+      },
+      {
+        "text": "是",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄕ十4"
+      },
+      {
+        "text": "可以",
+        "tag": "c",
+        "whitespace": "/",
+        "phonemes": "ㄎㄜ2ㄧ3"
+      },
+      {
+        "text": "的",
+        "tag": "uj",
+        "whitespace": "",
+        "phonemes": "ㄉㄜ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "不客气，有需要再找我。",
+    "result": "ㄅㄨ2ㄎㄜ4ㄑㄧ5❓又3/ㄒㄩ1要4/ㄗㄞ4/ㄓㄠ2我3❓",
+    "tokens": [
+      {
+        "text": "不客气",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄅㄨ2ㄎㄜ4ㄑㄧ5"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "有",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "又3"
+      },
+      {
+        "text": "需要",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄒㄩ1要4"
+      },
+      {
+        "text": "再",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄗㄞ4"
+      },
+      {
+        "text": "找我",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄓㄠ2我3"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "老板，可以刷卡吗？我现金不够。",
+    "result": "ㄌㄠ2ㄅㄢ3❓ㄎㄜ2ㄧ3/ㄕ穵1ㄎㄚ3/ㄇㄚ5❓我3/ㄒ言4ㄐ阴1/ㄅㄨ2ㄍㄡ4❓",
+    "tokens": [
+      {
+        "text": "老板",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄌㄠ2ㄅㄢ3"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "可以",
+        "tag": "c",
+        "whitespace": "/",
+        "phonemes": "ㄎㄜ2ㄧ3"
+      },
+      {
+        "text": "刷卡",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄕ穵1ㄎㄚ3"
+      },
+      {
+        "text": "吗",
+        "tag": "y",
+        "whitespace": "",
+        "phonemes": "ㄇㄚ5"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "我",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3"
+      },
+      {
+        "text": "现金",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄒ言4ㄐ阴1"
+      },
+      {
+        "text": "不够",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄅㄨ2ㄍㄡ4"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "这个价格太贵了，能不能便宜一点？",
+    "result": "ㄓㄜ4ㄍㄜ5/ㄐ压4ㄍㄜ2/ㄊㄞ4ㄍ为4/ㄌㄜ5❓ㄋㄥ2/ㄅㄨ4ㄋㄥ2/ㄆ言2ㄧ5/ㄧ4ㄉ言3❓",
+    "tokens": [
+      {
+        "text": "这个",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄓㄜ4ㄍㄜ5"
+      },
+      {
+        "text": "价格",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄐ压4ㄍㄜ2"
+      },
+      {
+        "text": "太贵",
+        "tag": "nr",
+        "whitespace": "/",
+        "phonemes": "ㄊㄞ4ㄍ为4"
+      },
+      {
+        "text": "了",
+        "tag": "ul",
+        "whitespace": "",
+        "phonemes": "ㄌㄜ5"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "能",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄋㄥ2"
+      },
+      {
+        "text": "不能",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄅㄨ4ㄋㄥ2"
+      },
+      {
+        "text": "便宜",
+        "tag": "a",
+        "whitespace": "/",
+        "phonemes": "ㄆ言2ㄧ5"
+      },
+      {
+        "text": "一点",
+        "tag": "m",
+        "whitespace": "",
+        "phonemes": "ㄧ4ㄉ言3"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "我们先坐下来，慢慢聊吧。",
+    "result": "我3ㄇㄣ5/ㄒ言1/ㄗ我4ㄒ压4/ㄌㄞ2❓ㄇㄢ4ㄇㄢ4/ㄌ要2/ㄅㄚ5❓",
+    "tokens": [
+      {
+        "text": "我们",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3ㄇㄣ5"
+      },
+      {
+        "text": "先",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄒ言1"
+      },
+      {
+        "text": "坐下",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄗ我4ㄒ压4"
+      },
+      {
+        "text": "来",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄌㄞ2"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "慢慢",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄇㄢ4ㄇㄢ4"
+      },
+      {
+        "text": "聊",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄌ要2"
+      },
+      {
+        "text": "吧",
+        "tag": "y",
+        "whitespace": "",
+        "phonemes": "ㄅㄚ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "一点儿也不难。",
+    "result": "ㄧ4ㄉ言R3/ㄝ3/ㄅㄨ4ㄋㄢ2❓",
+    "tokens": [
+      {
+        "text": "一点儿",
+        "tag": "m",
+        "whitespace": "/",
+        "phonemes": "ㄧ4ㄉ言R3"
+      },
+      {
+        "text": "也",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄝ3"
+      },
+      {
+        "text": "不难",
+        "tag": "d",
+        "whitespace": "",
+        "phonemes": "ㄅㄨ4ㄋㄢ2"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "小伙儿长得挺精神。",
+    "result": "ㄒ要3ㄏ我R5/ㄓㄤ3/ㄉㄜ5/ㄊ应3/ㄐ应1ㄕㄣ5❓",
+    "tokens": [
+      {
+        "text": "小伙儿",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "ㄒ要3ㄏ我R5"
+      },
+      {
+        "text": "长",
+        "tag": "a",
+        "whitespace": "/",
+        "phonemes": "ㄓㄤ3"
+      },
+      {
+        "text": "得",
+        "tag": "ud",
+        "whitespace": "/",
+        "phonemes": "ㄉㄜ5"
+      },
+      {
+        "text": "挺",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄊ应3"
+      },
+      {
+        "text": "精神",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "ㄐ应1ㄕㄣ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "好不好？行不行？",
+    "result": "ㄏㄠ3ㄅㄨ5ㄏㄠ3❓ㄒ应2ㄅㄨ5ㄒ应2❓",
+    "tokens": [
+      {
+        "text": "好不好",
+        "tag": "l",
+        "whitespace": "",
+        "phonemes": "ㄏㄠ3ㄅㄨ5ㄏㄠ3"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "行不行",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄒ应2ㄅㄨ5ㄒ应2"
+      },
+      {
+        "text": "？",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "我要一份nasi lemak，再加一杯kopi。",
+    "result": "我3/要4/ㄧ2ㄈㄣ4❓ ❓❓ㄗㄞ4/ㄐ压1/ㄧ4ㄅㄟ1❓❓",
+    "tokens": [
+      {
+        "text": "我",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3"
+      },
+      {
+        "text": "要",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "要4"
+      },
+      {
+        "text": "一份",
+        "tag": "m",
+        "whitespace": "",
+        "phonemes": "ㄧ2ㄈㄣ4"
+      },
+      {
+        "text": "nasi",
+        "tag": "eng",
+        "whitespace": " ",
+        "phonemes": null
+      },
+      {
+        "text": "lemak",
+        "tag": "eng",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "再",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄗㄞ4"
+      },
+      {
+        "text": "加",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄐ压1"
+      },
+      {
+        "text": "一杯",
+        "tag": "m",
+        "whitespace": "",
+        "phonemes": "ㄧ4ㄅㄟ1"
+      },
+      {
+        "text": "kopi",
+        "tag": "eng",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "明天见，拜拜！",
+    "result": "ㄇ应2ㄊ言1/ㄐ言4❓ㄅㄞ4ㄅㄞ5❓",
+    "tokens": [
+      {
+        "text": "明天",
+        "tag": "t",
+        "whitespace": "/",
+        "phonemes": "ㄇ应2ㄊ言1"
+      },
+      {
+        "text": "见",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄐ言4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "拜拜",
+        "tag": "ns",
+        "whitespace": "",
+        "phonemes": "ㄅㄞ4ㄅㄞ5"
+      },
+      {
+        "text": "！",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "这儿有个小院儿，挺安静的。",
+    "result": "ㄓㄦ4/又3ㄍㄜ5/ㄒ要3元R4❓ㄊ应3/ㄢ1ㄐ应4/ㄉㄜ5❓",
+    "tokens": [
+      {
+        "text": "这儿",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄓㄦ4"
+      },
+      {
+        "text": "有个",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "又3ㄍㄜ5"
+      },
+      {
+        "text": "小院儿",
+        "tag": "nr",
+        "whitespace": "",
+        "phonemes": "ㄒ要3元R4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "挺",
+        "tag": "d",
+        "whitespace": "/",
+        "phonemes": "ㄊ应3"
+      },
+      {
+        "text": "安静",
+        "tag": "nr",
+        "whitespace": "/",
+        "phonemes": "ㄢ1ㄐ应4"
+      },
+      {
+        "text": "的",
+        "tag": "uj",
+        "whitespace": "",
+        "phonemes": "ㄉㄜ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "嗯……我不知道，你问问别人吧。",
+    "result": "ㄋ2……我3/ㄅㄨ4ㄓ十1ㄉㄠ4❓ㄋㄧ3/文4文5/ㄅㄝ2ㄖㄣ5/ㄅㄚ5❓",
+    "tokens": [
+      {
+        "text": "嗯",
+        "tag": "e",
+        "whitespace": "",
+        "phonemes": "ㄋ2"
+      },
+      {
+        "text": "…",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": "…"
+      },
+      {
+        "text": "…",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": "…"
+      },
+      {
+        "text": "我",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "我3"
+      },
+      {
+        "text": "不知道",
+        "tag": "v",
+        "whitespace": "",
+        "phonemes": "ㄅㄨ4ㄓ十1ㄉㄠ4"
+      },
+      {
+        "text": "，",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      },
+      {
+        "text": "你",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄋㄧ3"
+      },
+      {
+        "text": "问问",
+        "tag": "n",
+        "whitespace": "/",
+        "phonemes": "文4文5"
+      },
+      {
+        "text": "别人",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄅㄝ2ㄖㄣ5"
+      },
+      {
+        "text": "吧",
+        "tag": "y",
+        "whitespace": "",
+        "phonemes": "ㄅㄚ5"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  },
+  {
+    "text": "他买了个暖和的外套儿。",
+    "result": "ㄊㄚ1/ㄇㄞ3/ㄌㄜ5/ㄍㄜ5/ㄋ万3ㄏ我5/ㄉㄜ5/外4ㄊㄠR4❓",
+    "tokens": [
+      {
+        "text": "他",
+        "tag": "r",
+        "whitespace": "/",
+        "phonemes": "ㄊㄚ1"
+      },
+      {
+        "text": "买",
+        "tag": "v",
+        "whitespace": "/",
+        "phonemes": "ㄇㄞ3"
+      },
+      {
+        "text": "了",
+        "tag": "ul",
+        "whitespace": "/",
+        "phonemes": "ㄌㄜ5"
+      },
+      {
+        "text": "个",
+        "tag": "q",
+        "whitespace": "/",
+        "phonemes": "ㄍㄜ5"
+      },
+      {
+        "text": "暖和",
+        "tag": "a",
+        "whitespace": "/",
+        "phonemes": "ㄋ万3ㄏ我5"
+      },
+      {
+        "text": "的",
+        "tag": "uj",
+        "whitespace": "/",
+        "phonemes": "ㄉㄜ5"
+      },
+      {
+        "text": "外套儿",
+        "tag": "n",
+        "whitespace": "",
+        "phonemes": "外4ㄊㄠR4"
+      },
+      {
+        "text": "。",
+        "tag": "x",
+        "whitespace": "",
+        "phonemes": null
+      }
+    ]
+  }
+]

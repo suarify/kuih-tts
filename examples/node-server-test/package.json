@@ -1,0 +1,16 @@
+{
+  "name": "kuih-node-server-test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Smoke test: load every Kuih voice/size from the published @suarify/kuih-tts npm package and synthesize a sample.",
+  "scripts": {
+    "test": "node test-all-voices.mjs"
+  },
+  "dependencies": {
+    "@suarify/kuih-tts": "^0.4.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
